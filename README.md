@@ -45,6 +45,7 @@ uv venv --python python3.12 .venv
 uv pip install --python .venv/bin/python -r requirements-dev.txt
 .venv/bin/python -u -m scripts.prepare_picai --workers 4
 .venv/bin/python -u -m scripts.verify_picai
+.venv/bin/python -u -m scripts.download_provicnet
 .venv/bin/python -m pytest -q
 .venv/bin/ruff check scripts tests
 ```

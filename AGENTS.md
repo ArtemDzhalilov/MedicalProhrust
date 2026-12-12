@@ -43,6 +43,7 @@ Use Python 3.12 from the repository root:
 uv pip install --python .venv/bin/python -r requirements-dev.txt
 .venv/bin/python -m scripts.prepare_picai --workers 4
 .venv/bin/python -m scripts.verify_picai
+.venv/bin/python -m scripts.download_provicnet
 .venv/bin/python -m pytest -q
 .venv/bin/ruff check scripts tests
 .venv/bin/ruff format scripts tests
