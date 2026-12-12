@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "paper_content_max_score": 0,
+  "reviewed_at": "2026-10-31",
+  "report": "docs/paper_review_round3.md",
+  "scope": "Paper mathematical mechanisms and feature visibility; no clinical test evaluation or claim of completed full-cohort execution",
+  "reviewed_sha256": {
+    "medicalprohrust/experiments/extensions.py": "350c696542ca773dd6f24898c0c1d80ee250235fe24c36743bcfdc22b252d1ef",
+    "medicalprohrust/experiments/alignment_cache.py": "64218b7fb35543805585993b05218f404f7f87acf117daa07f52d56db5292f44",
+    "medicalprohrust/experiments/fusion.py": "f35f3b7f7d4701aa9e69cb85bbcad924406cd58c6e6c6350487ec47b672dfd9d",
+    "medicalprohrust/experiments/alignment.py": "91a40c38b7718f60574eff8ba312457ef07e90c2c94f7eb1efe3c7dcfc30067b",
+    "medicalprohrust/experiments/classical.py": "344e637c9d61a5bcf0049bb304bb453567e6b25f442cd60e511dda086e0672d0",
+    "medicalprohrust/experiments/metrics.py": "555f2da55e97d928faf13a2e3f098b9e4d32ec79be3315b452d1243ea7b7fcc9",
+    "medicalprohrust/experiments/features.py": "27321f7d35ff45a583f676e39f51ae37bccc12c0a991dbed86362c53f24795e6",
+    "medicalprohrust/experiments/data.py": "72e93ff9e9182b66e81823b109d1791c9b330039a2b9c9071f6b1b7471499588",
+    "docs/extensions_implementation.md": "c22150e2778910e777d624eb7b4bf56ae7820ccb70ea51c8b2d1c84bc7d08ad1",
+    "docs/alignment_implementation.md": "6ec0857556eb18da1bc69058d1006bc7caa15d75ac6ff8a4dc568a8151cd219d",
+    "docs/fusion_implementation.md": "2dc6ae4051e53526b2bfe129670d6d1dea85bba0564015cc421d24da1df6cb5c",
+    "tests/test_extensions.py": "680d21ff24155c70af2cf6f35aca9a9293ac3599f233040a6ae81049e1399b31",
+    "tests/test_fusion.py": "561e2761b915479c133093fceaa066c67986908f0c9f6a76b8955dbe0b701c11",
+    "tests/test_alignment.py": "bef238d2207913740d0b9d9ea243276c879eda1cb3b054ea2d7bc6e836a0eb4f",
+    "tests/test_alignment_anisotropic.py": "45f12b6443eacbc0d47cf491be931acefaad685546e6e5a4efb3f78c6580e067",
+    "outputs/reference_audit/lluna_decision.json": "f246db4019f48e167af1e9907531a02b163032e36a1abc8e1d2ecb95345e9ad5"
+  },
+  "executed_tests": [
+    "tests/test_extensions.py",
+    "tests/test_fusion.py",
+    "tests/test_alignment.py",
+    "tests/test_alignment_anisotropic.py"
+  ],
+  "findings": [],
+  "previous_findings_closed": [
+    "round1 HeMIS sample variance",
+    "round3 center-specific learned-family selection"
+  ],
+  "clinical_test_metrics_computed": false,
+  "tests_passed": 47
+}

@@ -1,0 +1,54 @@
+{
+  "status": "FAIL_REMEDIATION_REQUIRED",
+  "paper_content_max_score": 4,
+  "reviewed_at": "2026-11-11",
+  "report": "docs/practical_paper_review_final.md",
+  "scope": "Full new practical campaign H1/H2/H3: protocol, mathematical mapping, labels/data budgets, frozen heads, selection/evaluation/report wiring, statistical interpretation and historical report integration; semantic review only, project-structure gate still required",
+  "paper": "https://arxiv.org/html/2602.06205v2#A2",
+  "reviewed_sha256": {
+    "AGENTS.md": "8e66b03a720f48650ae3f8dd2e39cb106cf511d58f5be8c40954d73beadbab15",
+    "docs/practical_experiments_protocol.md": "5624dce172e8fc70b5c925b25f27ea6197ff28a94e9df684512ebd282c8357a2",
+    "docs/onboarding_mapping.md": "23c462dd08099ceebb7f5aa35681e8a0923de02f0a30791837f5aaddba9c144c",
+    "configs/practical_experiments.json": "f4bbf16997de907a3a1d561de3fb1abf3f9bae101fc8b757763ea59f76394852",
+    "medicalprohrust/practical/data.py": "603ccc2d86dc6e862217f39c347aaf8f161947296f82ea923e18b66c6394ad4c",
+    "medicalprohrust/practical/onboarding.py": "bd6d3ab40a2af37056431938b6f3399a48e4d6c8ff35db9adbcc98780ce89143",
+    "medicalprohrust/practical/runner.py": "a9238d12dd2a1804c08e39918c5dbaaf19398f795c30c74a81a38555bc573463",
+    "medicalprohrust/practical/statistics.py": "3e51b999497fba48016cb59aa9043dbba9aa9b231d4470e0381103fd16ec1e1f",
+    "medicalprohrust/practical/summary.py": "a1d4de92b2af1c3a81d33c2b0543ba2175d734236ec17d7664744787af725dad",
+    "scripts/run_practical_experiments.py": "8447e3f6f0790aa7d7962168db3883d1efc3c22e9bd631befccc42d87b38b490",
+    "tests/test_onboarding.py": "3bb9c6481d78fd5eab5fc15a307220611418c7918011ffff8a82348e3f34e01a",
+    "tests/test_practical_data.py": "978525fe861929c1031a51559f0fece417d0a43e98333d69fd99e9d9e5664807",
+    "tests/test_practical_runner.py": "d40de5148f55b392ba83f3f19b0eee28f9d53444750a9900c5d27776a438e78f",
+    "tests/test_practical_statistics.py": "4e18dcac5f2e68639959173cda0b1b5494eb6758959c03368254b03059782099",
+    "medicalprohrust/experiments/alignment.py": "91a40c38b7718f60574eff8ba312457ef07e90c2c94f7eb1efe3c7dcfc30067b",
+    "medicalprohrust/experiments/classical.py": "344e637c9d61a5bcf0049bb304bb453567e6b25f442cd60e511dda086e0672d0",
+    "medicalprohrust/experiments/metrics.py": "555f2da55e97d928faf13a2e3f098b9e4d32ec79be3315b452d1243ea7b7fcc9",
+    "medicalprohrust/experiments/runner.py": "21cd42478bdb372118a2972b1ced7f61a22bde5a6cd5b6c8382f49d1b75bfc46",
+    "docs/experiment_results_2026-10-31.md": "f33b510da92142430fba51f9c729525ceaf0ec60d88b16f33d30df5c9fd44946",
+    "data/model_sources/multiway_alignment/gpa.py": "15a2fcb2e7980f168e0fc7f329880b82ff34451e9120575cc9bc391611072c11"
+  },
+  "executed_tests": [
+    ".venv/bin/python -m pytest -q tests/test_onboarding.py tests/test_practical_data.py tests/test_practical_runner.py tests/test_practical_statistics.py"
+  ],
+  "tests_passed": 39,
+  "clinical_fitting_or_evaluation_performed": false,
+  "findings": [
+    {
+      "id": "P1",
+      "score": 4,
+      "title": "Promised pairwise Procrustes control is absent",
+      "locations": [
+        "docs/practical_experiments_protocol.md:69-70",
+        "medicalprohrust/practical/runner.py:268-284"
+      ],
+      "detail": "H1 promises direct Procrustes into an old space. The implemented method matrix contains only mean-old-universe GPA/FULL/LIFT, ridge, reduced/GPA16 and shuffled variants; NO_ALIGNMENT_OLD0 is not a fitted pairwise map. Thus this promised comparison cannot be reported, and an eventual advantage over few-shot LR cannot establish added value of the multi-way reference over simple pairwise transfer.",
+      "remediation": "Before clinical selection/lock, implement an anchor-only target-to-old0 Procrustes control composed with the frozen old0-to-universe rotation and evaluated by exactly the same native source head, with a same-rank LIFT variant if comparing low-rank mean-reference benefits. Alternatively explicitly narrow the registered protocol to omit the promised pairwise comparison, and restrict scientific claims accordingly; do not silently call current GPA_ADD_FULL a pairwise control."
+    }
+  ],
+  "remaining_gates": [
+    "Resolve P1 and independently re-review changed files/hashes",
+    "Independent project-structure review",
+    "Clinical selection/lock/evaluate/report only after both gates pass",
+    "Post-execution results/provenance audit"
+  ]
+}

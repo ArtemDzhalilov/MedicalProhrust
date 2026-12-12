@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medicalprohrust"
+version = "0.1.0"
+description = "Compact PI-CAI preparation and sequence-specific frozen medical-image encoders"
+requires-python = ">=3.11,<3.15"
+dependencies = ["numpy==2.5.4", "Pillow==12.3.0", "SimpleITK==2.5.3", "requests==2.32.5"]
+
+[project.optional-dependencies]
+models = ["torch==2.8.0"]
+experiments = ["torch==2.8.0", "scikit-learn==1.9.1", "scipy==1.18.1", "matplotlib==3.11.2", "joblib==1.6.0", "threadpoolctl==3.7.0"]
+
+[tool.setuptools.packages.find]
+include = ["medicalprohrust*"]
+
+[tool.setuptools.package-data]
+"medicalprohrust.experiments" = ["licenses/*.txt"]
+"medicalprohrust.models" = ["checkpoints.json", "licenses/*.txt"]
+"medicalprohrust.models._dinov2" = ["LICENSE", "SOURCE.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["medicalprohrust/models/_dinov2"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

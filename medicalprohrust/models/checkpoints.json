@@ -1,0 +1,25 @@
+{
+  "hf_repository": "pimed/ProViCNet",
+  "hf_revision": "f9702f7cdb95eb43e2edb1b90148f0c0358a7757",
+  "code_revision": "1b016ac90e4eb57f34114b33914f21ff079894f9",
+  "checkpoints": [
+    {
+      "sequence": "t2w",
+      "filename": "T2_best.pth",
+      "bytes": 179832263,
+      "sha256": "8433944d3ed684f90da064625d3fadf7f2501c17c94b9b9376206bff3b1078bb"
+    },
+    {
+      "sequence": "hbv",
+      "filename": "DWI_best.pth",
+      "bytes": 179832469,
+      "sha256": "7ba99717cb635b6af2488971756948cc3f9ab9e087c505b1dc15ac178292a75f"
+    },
+    {
+      "sequence": "adc",
+      "filename": "ADC_best.pth",
+      "bytes": 179832469,
+      "sha256": "13b99e9e0e3b38d5fec6f1350d670bcc30d9b7d9d6a6b40975b7ac21fddb0059"
+    }
+  ]
+}

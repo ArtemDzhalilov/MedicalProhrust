@@ -1,0 +1,1782 @@
+{
+  "status": "inventory_from_authoritative_completed_old_artifacts",
+  "date": "2026-11-11",
+  "old_human_report": "docs/experiment_results_2026-10-31.md",
+  "artifacts": [
+    {
+      "id": "old_sanity",
+      "path": "outputs/experiments/A/sanity_metrics.csv",
+      "description": "Проверка признаков и простых probes по validation и центрам",
+      "sha256": "f8b4ba27732986a8b90d2a749576f6d6df855e713861fd4e67aba224e49cc419",
+      "rows": 40,
+      "columns": [
+        "split",
+        "center",
+        "method",
+        "patients",
+        "positives",
+        "auroc",
+        "auprc",
+        "brier",
+        "log_loss",
+        "sensitivity",
+        "specificity",
+        "threshold"
+      ],
+      "methods": [
+        "adc",
+        "all_sequence_ensemble",
+        "concatenation_LR",
+        "hbv",
+        "t2w"
+      ]
+    },
+    {
+      "id": "old_unimodal",
+      "path": "outputs/experiments/results/unimodal/unimodal_metrics.csv",
+      "description": "Отдельные последовательности и dummy-reference на исходном test",
+      "sha256": "640b40e899e79b0b5dd4a86d1e11e47c1b8e11cb5827bb2cea0ac7548511c381",
+      "rows": 4,
+      "columns": [
+        "sequence",
+        "patients",
+        "auroc",
+        "auprc",
+        "brier",
+        "log_loss",
+        "sensitivity",
+        "specificity",
+        "threshold"
+      ],
+      "methods": [
+        "adc",
+        "hbv",
+        "t2w",
+        "train_prevalence_dummy"
+      ]
+    },
+    {
+      "id": "old_main",
+      "path": "outputs/experiments/results/summary_metrics.csv",
+      "description": "18 исходных методов, raw и calibrated; Mean-Missing и полный набор",
+      "sha256": "aaa022b3f3a2e6c04c353fec28b38563a94c0924630a7dc29c3f7595cff97301",
+      "rows": 36,
+      "columns": [
+        "method",
+        "seeds",
+        "patients",
+        "mean_missing_auroc",
+        "mean_missing_seed_sd",
+        "full_auroc",
+        "macro7_auroc",
+        "worst_subset_auroc",
+        "mean_missing_auroc_ci_low",
+        "mean_missing_auroc_ci_high",
+        "full_auroc_ci_low",
+        "full_auroc_ci_high",
+        "mean_missing_auprc",
+        "full_auprc",
+        "mean_missing_brier",
+        "full_brier",
+        "mean_missing_log_loss",
+        "full_log_loss",
+        "mean_missing_auprc_ci_low",
+        "mean_missing_auprc_ci_high"
+      ],
+      "methods": [
+        "E",
+        "E1",
+        "E1_calibrated",
+        "E2",
+        "E2_calibrated",
+        "E3",
+        "E3_calibrated",
+        "E_calibrated",
+        "F1",
+        "F1_calibrated",
+        "F2",
+        "F2_calibrated",
+        "GCCA",
+        "GCCA_calibrated",
+        "GCPA",
+        "GCPA_E1",
+        "GCPA_E1_calibrated",
+        "GCPA_E3",
+        "GCPA_E3_calibrated",
+        "GCPA_RESCALE",
+        "GCPA_RESCALE_calibrated",
+        "GCPA_calibrated",
+        "GPA",
+        "GPA_UNIT",
+        "GPA_UNIT_calibrated",
+        "GPA_calibrated",
+        "H",
+        "H_calibrated",
+        "O",
+        "O_calibrated",
+        "PW",
+        "PW_calibrated",
+        "RAW",
+        "RAW_calibrated",
+        "S",
+        "S_calibrated"
+      ]
+    },
+    {
+      "id": "old_seven_subsets",
+      "path": "outputs/experiments/results/subset_metrics.csv",
+      "description": "Семь сочетаний входов и individual seeds; не независимые пациенты",
+      "sha256": "1050a143c67aef8725e75b9bd8d29d3fc357cfd01f995df9d207c7409f763824",
+      "rows": 700,
+      "columns": [
+        "method",
+        "seed",
+        "available_set",
+        "auroc",
+        "auprc",
+        "brier",
+        "log_loss",
+        "sensitivity",
+        "specificity",
+        "threshold"
+      ],
+      "methods": [
+        "E",
+        "E1",
+        "E1_calibrated",
+        "E2",
+        "E2_calibrated",
+        "E3",
+        "E3_calibrated",
+        "E_calibrated",
+        "F1",
+        "F1_calibrated",
+        "F2",
+        "F2_calibrated",
+        "GCCA",
+        "GCCA_calibrated",
+        "GCPA",
+        "GCPA_E1",
+        "GCPA_E1_calibrated",
+        "GCPA_E3",
+        "GCPA_E3_calibrated",
+        "GCPA_RESCALE",
+        "GCPA_RESCALE_calibrated",
+        "GCPA_calibrated",
+        "GPA",
+        "GPA_UNIT",
+        "GPA_UNIT_calibrated",
+        "GPA_calibrated",
+        "H",
+        "H_calibrated",
+        "O",
+        "O_calibrated",
+        "PW",
+        "PW_calibrated",
+        "RAW",
+        "RAW_calibrated",
+        "S",
+        "S_calibrated"
+      ]
+    },
+    {
+      "id": "old_primary_contrasts",
+      "path": "outputs/experiments/results/paired_effects_ci.csv",
+      "description": "Три заранее заданных сравнения GCPA, парные CI и Holm",
+      "sha256": "4251e82337197d5cc037f06f60c1de1ea1f859b34e739291690d25c908f5f9ae",
+      "rows": 3,
+      "columns": [
+        "method",
+        "reference",
+        "difference_ci_low",
+        "difference_ci_high",
+        "difference",
+        "p_value",
+        "permutations",
+        "holm_p_value"
+      ],
+      "methods": [
+        "GCPA"
+      ]
+    },
+    {
+      "id": "old_negative_transfer",
+      "path": "outputs/experiments/results/negative_transfer.csv",
+      "description": "Отрицательный перенос относительно validation-selected singleton",
+      "sha256": "2ea6376faf5b31e01ba1b00561d96425bff70bcaec57fa7b8614d1c0b3cff7d1",
+      "rows": 252,
+      "columns": [
+        "method",
+        "available_set",
+        "validation_selected_singleton",
+        "delta_auroc",
+        "delta_ci_low",
+        "delta_ci_high",
+        "comparison"
+      ],
+      "methods": [
+        "E",
+        "E1",
+        "E1_calibrated",
+        "E2",
+        "E2_calibrated",
+        "E3",
+        "E3_calibrated",
+        "E_calibrated",
+        "F1",
+        "F1_calibrated",
+        "F2",
+        "F2_calibrated",
+        "GCCA",
+        "GCCA_calibrated",
+        "GCPA",
+        "GCPA_E1",
+        "GCPA_E1_calibrated",
+        "GCPA_E3",
+        "GCPA_E3_calibrated",
+        "GCPA_RESCALE",
+        "GCPA_RESCALE_calibrated",
+        "GCPA_calibrated",
+        "GPA",
+        "GPA_UNIT",
+        "GPA_UNIT_calibrated",
+        "GPA_calibrated",
+        "H",
+        "H_calibrated",
+        "O",
+        "O_calibrated",
+        "PW",
+        "PW_calibrated",
+        "RAW",
+        "RAW_calibrated",
+        "S",
+        "S_calibrated"
+      ]
+    },
+    {
+      "id": "old_head_transfer",
+      "path": "outputs/experiments/results/secondary/transfer_summary.csv",
+      "description": "42 method/direction группы; 66 fits, шесть направлений без target-head refit",
+      "sha256": "93944aee03efbabc7c45a9325065e1c9ab948895aa0cb4b96c5f30722dba2dd9",
+      "rows": 42,
+      "columns": [
+        "experiment",
+        "group",
+        "scenario",
+        "method",
+        "source",
+        "target",
+        "patients",
+        "seeds",
+        "available_states",
+        "primary_metric",
+        "primary_auroc",
+        "primary_seed_sd",
+        "primary_auroc_ci_low",
+        "primary_auroc_ci_high",
+        "mean_missing_auroc",
+        "mean_missing_auprc",
+        "full_auroc",
+        "full_auroc_ci_low",
+        "full_auroc_ci_high",
+        "macro_auroc",
+        "worst_subset_auroc",
+        "validation_source_auroc"
+      ],
+      "methods": [
+        "GCCA",
+        "GCPA",
+        "GPA",
+        "RAW",
+        "cca",
+        "procrustes",
+        "ridge"
+      ]
+    },
+    {
+      "id": "old_extensions",
+      "path": "outputs/experiments/results/secondary/extension_summary.csv",
+      "description": "36 сценариев, 128 method/scenario summary-групп,356 fits",
+      "sha256": "84bde3f08e6c8cd4d82cf6979ec9ded648382ec149b9c3640dfabf1810c714f8",
+      "rows": 128,
+      "columns": [
+        "experiment",
+        "scenario",
+        "group",
+        "method",
+        "alignment_pairs",
+        "corruption",
+        "pca_dimension",
+        "heldout_center",
+        "source_only",
+        "patients",
+        "seeds",
+        "available_states",
+        "primary_metric",
+        "primary_auroc",
+        "primary_seed_sd",
+        "primary_auroc_ci_low",
+        "primary_auroc_ci_high",
+        "mean_missing_auroc",
+        "mean_missing_auprc",
+        "full_auroc",
+        "full_auroc_ci_low",
+        "full_auroc_ci_high",
+        "macro_auroc",
+        "worst_subset_auroc"
+      ],
+      "methods": [
+        "DISTILL",
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "MIL",
+        "RAW"
+      ]
+    },
+    {
+      "id": "old_extension_subsets",
+      "path": "outputs/experiments/results/secondary/extension_subset_ci.csv",
+      "description": "Сопоставимые available subsets; K3 и K7 не смешивать",
+      "sha256": "c90694985d93edf0db56f492c2299382138b3718b4c27d01c7398f81ecb06636",
+      "rows": 832,
+      "columns": [
+        "experiment",
+        "scenario",
+        "group",
+        "method",
+        "alignment_pairs",
+        "corruption",
+        "pca_dimension",
+        "heldout_center",
+        "source_only",
+        "available_set",
+        "auroc",
+        "auprc",
+        "brier",
+        "log_loss",
+        "sensitivity",
+        "specificity",
+        "auroc_ci_low",
+        "auroc_ci_high",
+        "auprc_ci_low",
+        "auprc_ci_high",
+        "brier_ci_low",
+        "brier_ci_high",
+        "log_loss_ci_low",
+        "log_loss_ci_high"
+      ],
+      "methods": [
+        "DISTILL",
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "MIL",
+        "RAW"
+      ]
+    },
+    {
+      "id": "old_quality",
+      "path": "outputs/experiments/quality_stress/summary.csv",
+      "description": "Feature-noise HBV stress, raw/calibrated, парные отличия от clean",
+      "sha256": "429ddd9c86ad67502cdc2af021c664058744dff85ee46701cf57099db76cd3be",
+      "rows": 48,
+      "columns": [
+        "alpha",
+        "method",
+        "mode",
+        "patients",
+        "seeds",
+        "mean_missing_auroc",
+        "mean_missing_ci_low",
+        "mean_missing_ci_high",
+        "mean_missing_seed_sd",
+        "full_auroc",
+        "full_ci_low",
+        "full_ci_high",
+        "delta_vs_clean",
+        "delta_ci_low",
+        "delta_ci_high"
+      ],
+      "methods": [
+        "E",
+        "E1",
+        "E3",
+        "GCPA",
+        "GPA",
+        "GPA_UNIT"
+      ]
+    },
+    {
+      "id": "old_geometry",
+      "path": "outputs/experiments/results/diagnostics/representation_stats_summary.csv",
+      "description": "Effective rank, норма, внутрипространственная CKA и geometry drift",
+      "sha256": "ac3558e5adb1e220519f6ede12baf58f4e81f2b6eecd8b44b2a299d70e47bfea",
+      "rows": 30,
+      "columns": [
+        "condition",
+        "method",
+        "split",
+        "sequence",
+        "seeds",
+        "norm_mean_mean",
+        "norm_mean_seed_sd",
+        "norm_mean_defined_seeds",
+        "covariance_entropy_effective_rank_mean",
+        "covariance_entropy_effective_rank_seed_sd",
+        "covariance_entropy_effective_rank_defined_seeds",
+        "linear_cka_original_to_aligned_mean",
+        "linear_cka_original_to_aligned_seed_sd",
+        "linear_cka_original_to_aligned_defined_seeds",
+        "geometry_drift_mean_mean",
+        "geometry_drift_mean_seed_sd",
+        "geometry_drift_mean_defined_seeds"
+      ],
+      "methods": [
+        "GCPA",
+        "GPA",
+        "RAW"
+      ]
+    },
+    {
+      "id": "old_retrieval",
+      "path": "outputs/experiments/results/diagnostics/retrieval_summary.csv",
+      "description": "Поиск парного пациента между пространствами, не диагностика рака",
+      "sha256": "19bdbee5109f252a85daf4c400ad21cce4e9b248d6ada2744f7f2d5bcdb7dc1a",
+      "rows": 60,
+      "columns": [
+        "condition",
+        "method",
+        "split",
+        "source",
+        "target",
+        "seeds",
+        "recall_at_1_mean",
+        "recall_at_1_seed_sd",
+        "recall_at_1_defined_seeds",
+        "recall_at_5_mean",
+        "recall_at_5_seed_sd",
+        "recall_at_5_defined_seeds",
+        "mrr_mean",
+        "mrr_seed_sd",
+        "mrr_defined_seeds"
+      ],
+      "methods": [
+        "GCPA",
+        "GPA",
+        "RAW"
+      ]
+    },
+    {
+      "id": "old_parameter_complexity",
+      "path": "outputs/experiments/results/secondary/all_pipeline_parameter_counts.csv",
+      "description": "472 исходных fitted pipeline; NN/LR/maps/normalization отдельно",
+      "sha256": "1704c1768295c4633baa1d98ffe45fa66170080400ab247e54f9eb6d8f04fa38",
+      "rows": 472,
+      "columns": [
+        "pipeline_id",
+        "section",
+        "method",
+        "seed",
+        "object_type",
+        "metadata_sha256",
+        "source_checkpoint",
+        "source_checkpoint_sha256",
+        "nn_parameter_elements_stored",
+        "nn_parameter_elements_requires_grad",
+        "nn_buffer_elements",
+        "logistic_coefficient_elements",
+        "logistic_intercept_elements",
+        "stored_map_scalar_entries",
+        "preprocessing_stat_scalar_entries",
+        "fusion_weight_scalar_entries",
+        "other_stored_numeric_array_entries",
+        "logistic_parameter_elements",
+        "nn_parameter_elements_frozen_or_inactive"
+      ],
+      "methods": [
+        "DISTILL",
+        "E1",
+        "E2",
+        "E3",
+        "F1",
+        "GCCA",
+        "GCPA",
+        "GCPA_E1",
+        "GCPA_E3",
+        "GCPA_RESCALE",
+        "GPA",
+        "GPA_UNIT",
+        "LEARNED",
+        "MIL",
+        "O",
+        "PW",
+        "RAW",
+        "cca",
+        "concat_mlp",
+        "embracenet",
+        "hemis",
+        "procrustes",
+        "ridge",
+        "sfusion"
+      ]
+    }
+  ],
+  "json_artifacts": [
+    {
+      "id": "old_balanced_loss",
+      "path": "outputs/experiments/balanced_loss/summary.json",
+      "description": "Exploratory post-test balanced-loss supplementary, six rows including unweighted references",
+      "sha256": "0d611f3a2b872e58ccdc984129dc3d87c8bad9e3383ca5cf93e254aa759d30b4"
+    },
+    {
+      "id": "old_memory_replay",
+      "path": "outputs/experiments/results/secondary/memory_benchmark.json",
+      "description": "10 post-test isolated CPU2 replay families, not historical RAM reconstruction",
+      "sha256": "2b83279d0df7cfc20eee9557b7d9151a72e71811625a7fe9608fca1dad2f8542"
+    },
+    {
+      "id": "old_runtime",
+      "path": "outputs/experiments/results/secondary/cost_report.json",
+      "description": "Recorded runtime/latency/storage scope; unavailable original RSS remains unknown",
+      "sha256": "e3697fe7d5f9585894fc5a85e62e81da4e4d8b588af26bc1546c7c1f99e9fc4a"
+    },
+    {
+      "id": "old_dataset",
+      "path": "data/processed/picai/verification_report.json",
+      "description": "Проверка1476 пациентов/22140 срезов, не клинический результат",
+      "sha256": "0278eb0691b26dbae56cf3937618ccef183e1535df86cd54a29e60fb17a45eb3"
+    }
+  ],
+  "old_extension_scenarios": [
+    {
+      "id": "budget_50",
+      "group": "budget",
+      "configuration": {
+        "id": "budget_50",
+        "group": "budget",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": 50,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "budget_100",
+      "group": "budget",
+      "configuration": {
+        "id": "budget_100",
+        "group": "budget",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": 100,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "budget_250",
+      "group": "budget",
+      "configuration": {
+        "id": "budget_250",
+        "group": "budget",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": 250,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "budget_500",
+      "group": "budget",
+      "configuration": {
+        "id": "budget_500",
+        "group": "budget",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": 500,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "budget_885",
+      "group": "budget",
+      "configuration": {
+        "id": "budget_885",
+        "group": "budget",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": 885,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "noise_0",
+      "group": "correspondence",
+      "configuration": {
+        "id": "noise_0",
+        "group": "correspondence",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "noise_0.1",
+      "group": "correspondence",
+      "configuration": {
+        "id": "noise_0.1",
+        "group": "correspondence",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.1,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "noise_0.25",
+      "group": "correspondence",
+      "configuration": {
+        "id": "noise_0.25",
+        "group": "correspondence",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.25,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "noise_0.5",
+      "group": "correspondence",
+      "configuration": {
+        "id": "noise_0.5",
+        "group": "correspondence",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.5,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "noise_1",
+      "group": "correspondence",
+      "configuration": {
+        "id": "noise_1",
+        "group": "correspondence",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 1.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "without_trust",
+      "group": "trust",
+      "configuration": {
+        "id": "without_trust",
+        "group": "trust",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.0,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "with_trust",
+      "group": "trust",
+      "configuration": {
+        "id": "with_trust",
+        "group": "trust",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 6,
+      "methods": [
+        "GCPA",
+        "GPA"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "pca_64",
+      "group": "dimension",
+      "configuration": {
+        "id": "pca_64",
+        "group": "dimension",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": 64,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "pca_128",
+      "group": "dimension",
+      "configuration": {
+        "id": "pca_128",
+        "group": "dimension",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": 128,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "pca_384",
+      "group": "dimension",
+      "configuration": {
+        "id": "pca_384",
+        "group": "dimension",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "spaces_t2w_hbv",
+      "group": "spaces",
+      "configuration": {
+        "id": "spaces_t2w_hbv",
+        "group": "spaces",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "spaces_t2w_adc",
+      "group": "spaces",
+      "configuration": {
+        "id": "spaces_t2w_adc",
+        "group": "spaces",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "spaces_t2w_hbv_adc",
+      "group": "spaces",
+      "configuration": {
+        "id": "spaces_t2w_hbv_adc",
+        "group": "spaces",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "no_positions",
+      "group": "positions",
+      "configuration": {
+        "id": "no_positions",
+        "group": "positions",
+        "positions": false,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "with_positions",
+      "group": "positions",
+      "configuration": {
+        "id": "with_positions",
+        "group": "positions",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "mean_pooling",
+      "group": "slice_pooling",
+      "configuration": {
+        "id": "mean_pooling",
+        "group": "slice_pooling",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "max_pooling",
+      "group": "slice_pooling",
+      "configuration": {
+        "id": "max_pooling",
+        "group": "slice_pooling",
+        "positions": true,
+        "pooling": "max",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "levels_1",
+      "group": "slice_levels",
+      "configuration": {
+        "id": "levels_1",
+        "group": "slice_levels",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 1,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "levels_3",
+      "group": "slice_levels",
+      "configuration": {
+        "id": "levels_3",
+        "group": "slice_levels",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 3,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "levels_5",
+      "group": "slice_levels",
+      "configuration": {
+        "id": "levels_5",
+        "group": "slice_levels",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "matched_mean_mlp",
+      "group": "capacity",
+      "configuration": {
+        "id": "matched_mean_mlp",
+        "group": "capacity",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "mean_mlp",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 15,
+      "methods": [
+        "GCPA",
+        "GPA",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "attention_mil",
+      "group": "attention_mil",
+      "configuration": {
+        "id": "attention_mil",
+        "group": "attention_mil",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "attention_mil",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 5,
+      "methods": [
+        "MIL"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "mean_mil_control",
+      "group": "attention_mil",
+      "configuration": {
+        "id": "mean_mil_control",
+        "group": "attention_mil",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "mean_mil",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 5,
+      "methods": [
+        "MIL"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "incomplete_0.3",
+      "group": "incomplete_train",
+      "configuration": {
+        "id": "incomplete_0.3",
+        "group": "incomplete_train",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.3,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "incomplete_0.6",
+      "group": "incomplete_train",
+      "configuration": {
+        "id": "incomplete_0.6",
+        "group": "incomplete_train",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.6,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "incomplete_0.9",
+      "group": "incomplete_train",
+      "configuration": {
+        "id": "incomplete_0.9",
+        "group": "incomplete_train",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.9,
+        "heldout_center": null
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "center_PCNN",
+      "group": "center_holdout",
+      "configuration": {
+        "id": "center_PCNN",
+        "group": "center_holdout",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": "PCNN"
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "center_RUMC",
+      "group": "center_holdout",
+      "configuration": {
+        "id": "center_RUMC",
+        "group": "center_holdout",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": "RUMC"
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "center_ZGT",
+      "group": "center_holdout",
+      "configuration": {
+        "id": "center_ZGT",
+        "group": "center_holdout",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": false,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": "ZGT"
+      },
+      "fits": 13,
+      "methods": [
+        "E1",
+        "GCPA",
+        "GPA",
+        "LEARNED",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "t2_training_only_auxiliary",
+      "group": "training_only",
+      "configuration": {
+        "id": "t2_training_only_auxiliary",
+        "group": "training_only",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": true,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 7,
+      "methods": [
+        "GCPA",
+        "GPA",
+        "RAW"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    },
+    {
+      "id": "t2_teacher_distillation",
+      "group": "distillation",
+      "configuration": {
+        "id": "t2_teacher_distillation",
+        "group": "distillation",
+        "positions": true,
+        "pooling": "mean",
+        "levels": 5,
+        "sequence_indices": [
+          0,
+          1,
+          2
+        ],
+        "alignment_pairs": null,
+        "corruption": 0.0,
+        "pca_dim": null,
+        "gcpa_lambda": 0.7,
+        "gcpa_epochs": 200,
+        "source_only": true,
+        "head": "linear",
+        "incomplete_fraction": 0.0,
+        "heldout_center": null
+      },
+      "fits": 5,
+      "methods": [
+        "DISTILL"
+      ],
+      "authoritative_table": "outputs/experiments/results/secondary/extension_summary.csv",
+      "subset_table": "outputs/experiments/results/secondary/extension_subset_ci.csv"
+    }
+  ],
+  "old_extension_scenario_count": 36,
+  "old_extension_fits": 356,
+  "new_campaign": {
+    "protocol": "docs/practical_experiments_protocol.md",
+    "config": "configs/practical_experiments.json",
+    "outputs": "outputs/practical_experiments",
+    "status": "preparation_not_new_test_results",
+    "hypotheses": [
+      "H1_new_encoder_onboarding",
+      "H2_related_tasks_and_mixed_anchors",
+      "H3_replacement_addition_fixed_vs_refit_head"
+    ]
+  },
+  "report_rules": [
+    "Keep primary old locked experiments distinct from post-test supplements and new exploratory hypotheses",
+    "Report all36 old scenarios without selecting only favorable results",
+    "A short main table can use all method/scenario summaries; point to exact CSV for patient/seed/subset details",
+    "Use matched no-alignment/Procrustes contrasts and state when head/data/label budgets differ",
+    "Old test already examined; no fresh confirmatory-test claim for new campaign",
+    "Current new file contains no invented or placeholder clinical metrics"
+  ]
+}

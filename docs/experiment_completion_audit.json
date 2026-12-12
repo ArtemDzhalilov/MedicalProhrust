@@ -1,0 +1,1007 @@
+{
+  "audited_at_utc": "2026-10-31T14:23:48.169715+00:00",
+  "pretest_lock_sha256": "c3a373af1b71b8d0fdad43eebc1a4cc7cde41e6fd284083e260f1cbbabe9770a",
+  "checks": {
+    "cohort": {
+      "patients": 1476,
+      "splits": {
+        "train": 885,
+        "val": 295,
+        "test": 296
+      },
+      "positive_patients": {
+        "train": 250,
+        "val": 79,
+        "test": 90
+      },
+      "feature_shape": [
+        1476,
+        3,
+        5,
+        384
+      ],
+      "feature_dtype": "float32",
+      "verified_extraction": {
+        "verification_report_sha256": "76836905363609b39bf41f091211ef578fb9c4987a3e99c9209f4ca7535e06d6",
+        "protocol_sha256": "78e0fa8e339d4f4175ce4b4fab138e72915e6165f6c3a78265225eb0520cf935",
+        "index_sha256": "397bbdc74d81273546fdf827256c463a40224483a9f003a5c3096ce078ae69ad",
+        "source_hashes_sha256": "2298b96d856c32e70d3b2ee4028488163910a0febef48f9a368fba18cd01b839"
+      }
+    },
+    "lock": {
+      "package_and_selected_artifacts_current": true,
+      "reviewed_files": 55,
+      "core_bundles": 30,
+      "neural_final_fits": 20,
+      "transfer_bundles": 66,
+      "extension_bundles": 356,
+      "strongest_learned_fusion": "E",
+      "primary_comparisons": [
+        "GPA",
+        "E3",
+        "E"
+      ],
+      "selected_artifacts_sha256_checked": 2658
+    },
+    "B": {
+      "methods": 18,
+      "raw_calibrated_summary_rows": 36,
+      "per_seed_subset_rows": 700,
+      "patient_prediction_rows": 207200,
+      "all_array_seed_patient_subset_shapes_verified": true,
+      "all_mean_missing_points_recomputed": true
+    },
+    "primary_inference": {
+      "comparisons": [
+        {
+          "method": "GCPA",
+          "reference": "GPA",
+          "difference_ci_low": "-0.01658791801510224",
+          "difference_ci_high": "0.01525355088097806",
+          "difference": "-0.0010427903631786695",
+          "p_value": "0.9062187562487503",
+          "permutations": "5000",
+          "holm_p_value": "1.0"
+        },
+        {
+          "method": "GCPA",
+          "reference": "E3",
+          "difference_ci_low": "-0.023476132686084148",
+          "difference_ci_high": "0.023013574253865576",
+          "difference": "-0.0005843221862636971",
+          "p_value": "0.9686062787442512",
+          "permutations": "5000",
+          "holm_p_value": "1.0"
+        },
+        {
+          "method": "GCPA",
+          "reference": "E",
+          "difference_ci_low": "0.0022569669183745127",
+          "difference_ci_high": "0.04568869111830296",
+          "difference": "0.024243078029485998",
+          "p_value": "0.05858828234353129",
+          "permutations": "5000",
+          "holm_p_value": "0.17576484703059386"
+        }
+      ],
+      "holm_independently_verified": true,
+      "bootstrap_repeats": 5000,
+      "independently_recomputed_permutations": [
+        {
+          "reference": "GPA",
+          "difference": -0.0010427903631786695,
+          "p_value": 0.9062187562487503,
+          "permutations": 5000
+        },
+        {
+          "reference": "E3",
+          "difference": -0.0005843221862636971,
+          "p_value": 0.9686062787442512,
+          "permutations": 5000
+        },
+        {
+          "reference": "E",
+          "difference": 0.024243078029485998,
+          "p_value": 0.05858828234353129,
+          "permutations": 5000
+        }
+      ]
+    },
+    "negative_transfer": {
+      "rows": 252,
+      "validation_selected_references_match_lock": true
+    },
+    "extensions": {
+      "scenarios": 36,
+      "condition_seed_records": 356,
+      "summary_groups": 128,
+      "scenario_record_counts": {
+        "attention_mil": 5,
+        "budget_100": 6,
+        "budget_250": 6,
+        "budget_50": 6,
+        "budget_500": 6,
+        "budget_885": 6,
+        "center_PCNN": 13,
+        "center_RUMC": 13,
+        "center_ZGT": 13,
+        "incomplete_0.3": 13,
+        "incomplete_0.6": 13,
+        "incomplete_0.9": 13,
+        "levels_1": 13,
+        "levels_3": 13,
+        "levels_5": 13,
+        "matched_mean_mlp": 15,
+        "max_pooling": 13,
+        "mean_mil_control": 5,
+        "mean_pooling": 13,
+        "no_positions": 13,
+        "noise_0": 6,
+        "noise_0.1": 6,
+        "noise_0.25": 6,
+        "noise_0.5": 6,
+        "noise_1": 6,
+        "pca_128": 13,
+        "pca_384": 13,
+        "pca_64": 13,
+        "spaces_t2w_adc": 13,
+        "spaces_t2w_hbv": 13,
+        "spaces_t2w_hbv_adc": 13,
+        "t2_teacher_distillation": 5,
+        "t2_training_only_auxiliary": 7,
+        "with_positions": 13,
+        "with_trust": 6,
+        "without_trust": 6
+      },
+      "evaluation_patients": {
+        "attention_mil": 296,
+        "budget_100": 296,
+        "budget_250": 296,
+        "budget_50": 296,
+        "budget_500": 296,
+        "budget_885": 296,
+        "center_PCNN": 338,
+        "center_RUMC": 792,
+        "center_ZGT": 346,
+        "incomplete_0.3": 296,
+        "incomplete_0.6": 296,
+        "incomplete_0.9": 296,
+        "levels_1": 296,
+        "levels_3": 296,
+        "levels_5": 296,
+        "matched_mean_mlp": 296,
+        "max_pooling": 296,
+        "mean_mil_control": 296,
+        "mean_pooling": 296,
+        "no_positions": 296,
+        "noise_0": 296,
+        "noise_0.1": 296,
+        "noise_0.25": 296,
+        "noise_0.5": 296,
+        "noise_1": 296,
+        "pca_128": 296,
+        "pca_384": 296,
+        "pca_64": 296,
+        "spaces_t2w_adc": 296,
+        "spaces_t2w_hbv": 296,
+        "spaces_t2w_hbv_adc": 296,
+        "t2_teacher_distillation": 296,
+        "t2_training_only_auxiliary": 296,
+        "with_positions": 296,
+        "with_trust": 296,
+        "without_trust": 296
+      },
+      "incomplete_training": {
+        "incomplete_0.3": {
+          "fraction_requested": 0.3,
+          "complete_bags": 619,
+          "observed_sequence_counts": [
+            744,
+            768,
+            747
+          ],
+          "alignment_pair_count": 619,
+          "visibility_sha256": "0e9a3a0f25032b0fe5127ed653e741707ed07145fefacf0c524e4d8a7ee13ecb",
+          "available_pair_counts": {
+            "t2w+hbv": 668,
+            "t2w+adc": 658,
+            "hbv+adc": 667
+          },
+          "incomplete_bags": 266,
+          "actual_incomplete_fraction": 0.30056497175141245
+        },
+        "incomplete_0.6": {
+          "fraction_requested": 0.6,
+          "complete_bags": 354,
+          "observed_sequence_counts": [
+            616,
+            618,
+            620
+          ],
+          "alignment_pair_count": 354,
+          "visibility_sha256": "55be3e57e60befc55621963bc6b08748eb6349d83fb126977d539d533345f9bb",
+          "available_pair_counts": {
+            "t2w+hbv": 443,
+            "t2w+adc": 442,
+            "hbv+adc": 438
+          },
+          "incomplete_bags": 531,
+          "actual_incomplete_fraction": 0.6
+        },
+        "incomplete_0.9": {
+          "fraction_requested": 0.9,
+          "complete_bags": 89,
+          "observed_sequence_counts": [
+            481,
+            476,
+            498
+          ],
+          "alignment_pair_count": 89,
+          "visibility_sha256": "8a5734232bae98e02a98f0e3989f022dc110ef239f9ec0a609d5941051a35113",
+          "available_pair_counts": {
+            "t2w+hbv": 214,
+            "t2w+adc": 229,
+            "hbv+adc": 216
+          },
+          "incomplete_bags": 796,
+          "actual_incomplete_fraction": 0.8994350282485876
+        }
+      },
+      "nested_budget_indices_verified": true,
+      "identical_deranged_corruption_across_methods_seeds_verified": true,
+      "trust_geometry": [
+        {
+          "scenario": "without_trust",
+          "seed": 11,
+          "geometry_drift": 0.0497168574232657,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 22.009172439575195
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.862149238586426
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 20.205049514770508
+            }
+          ]
+        },
+        {
+          "scenario": "without_trust",
+          "seed": 23,
+          "geometry_drift": 0.05053093162604553,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.641630172729492
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.734206199645996
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 20.114765167236328
+            }
+          ]
+        },
+        {
+          "scenario": "without_trust",
+          "seed": 47,
+          "geometry_drift": 0.05264141010599419,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.12804412841797
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.352557182312012
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 19.7684268951416
+            }
+          ]
+        },
+        {
+          "scenario": "without_trust",
+          "seed": 71,
+          "geometry_drift": 0.05164727343924063,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.594043731689453
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.35838794708252
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 19.591238021850586
+            }
+          ]
+        },
+        {
+          "scenario": "without_trust",
+          "seed": 101,
+          "geometry_drift": 0.0548809887885379,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.004133224487305
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.801441192626953
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 19.995014190673828
+            }
+          ]
+        },
+        {
+          "scenario": "with_trust",
+          "seed": 11,
+          "geometry_drift": 0.04509198835431234,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.745607376098633
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.808306694030762
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 20.60686492919922
+            }
+          ]
+        },
+        {
+          "scenario": "with_trust",
+          "seed": 23,
+          "geometry_drift": 0.045646138534997265,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.764917373657227
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.654862403869629
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 20.309162139892578
+            }
+          ]
+        },
+        {
+          "scenario": "with_trust",
+          "seed": 47,
+          "geometry_drift": 0.04279983009336626,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.562747955322266
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.5977201461792
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 20.534931182861328
+            }
+          ]
+        },
+        {
+          "scenario": "with_trust",
+          "seed": 71,
+          "geometry_drift": 0.04517476083738212,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.491167068481445
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.372966766357422
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 20.250083923339844
+            }
+          ]
+        },
+        {
+          "scenario": "with_trust",
+          "seed": 101,
+          "geometry_drift": 0.0452058036313482,
+          "observed_training_geometry": [
+            {
+              "sequence": "t2w",
+              "mean_norm": 1.0,
+              "effective_rank": 21.756418228149414
+            },
+            {
+              "sequence": "hbv",
+              "mean_norm": 1.0,
+              "effective_rank": 13.668545722961426
+            },
+            {
+              "sequence": "adc",
+              "mean_norm": 1.0,
+              "effective_rank": 20.341602325439453
+            }
+          ]
+        }
+      ]
+    },
+    "C": {
+      "selected_fits": 66,
+      "direction_method_groups": 42,
+      "patient_prediction_rows": 19536,
+      "all_six_directions": [
+        [
+          "adc",
+          "hbv"
+        ],
+        [
+          "adc",
+          "t2w"
+        ],
+        [
+          "hbv",
+          "adc"
+        ],
+        [
+          "hbv",
+          "t2w"
+        ],
+        [
+          "t2w",
+          "adc"
+        ],
+        [
+          "t2w",
+          "hbv"
+        ]
+      ]
+    },
+    "quality": {
+      "levels": [
+        0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "summary_rows": 48,
+      "subset_rows": 336,
+      "methods": [
+        "E",
+        "E1",
+        "E3",
+        "GCPA",
+        "GPA",
+        "GPA_UNIT"
+      ],
+      "bootstrap_repeats": 5000,
+      "gcpa_spot_points": [
+        {
+          "alpha": 0,
+          "mean_missing_auroc": 0.6913700107874867
+        },
+        {
+          "alpha": 0.1,
+          "mean_missing_auroc": 0.6934789644012948
+        },
+        {
+          "alpha": 0.25,
+          "mean_missing_auroc": 0.6969147788565266
+        },
+        {
+          "alpha": 0.5,
+          "mean_missing_auroc": 0.7019741100323625
+        }
+      ]
+    },
+    "precision_amendment": {
+      "committed": true,
+      "rows": 66,
+      "changed_loss_cells": 96,
+      "max_abs_loss_delta": 8.704832543671159e-08,
+      "only_two_loss_fields_changed": true,
+      "predictions_hash_unchanged": true,
+      "reviewed_script_sha256": "5052395450c1765a18a699a54567db8a1ac831fcef224a16c9c83799cfa9663f"
+    },
+    "secondary_bootstrap": {
+      "arrays": 510,
+      "all_replicates": 5000,
+      "input_hashes_verified": true
+    },
+    "locked_thresholds": {
+      "raw_B_and_source_C_thresholds_recomputed": 116,
+      "B_validation_macro7_sensitivity_at_least_0_9": true,
+      "thresholds_unchanged_since_lock": true
+    },
+    "current_storage": {
+      "apparent_bytes": {
+        "data": 3789045892,
+        "outputs": 4035819210,
+        ".venv": 829728407
+      },
+      "total_bytes": 8654593509,
+      "data_outputs_bytes": 7824865102,
+      "under_15_decimal_GB_including_venv": true
+    },
+    "balanced_supplement": {
+      "verified": true,
+      "selected_heads": 7,
+      "summary_rows": 7,
+      "subset_rows": 49,
+      "paired_delta_rows": 9,
+      "bootstrap_repeats": 5000,
+      "independent_review_sha256": "0836e2a8a0b6657aa394c23dcfced115740098c1e199da84909a6fd073adb28c",
+      "supplemental_lock_sha256": "2a1b8cf8047e7723726d8fce31e9ab0757c3ba64df7f23f8c6794db066ae9040",
+      "method_spot_checks": [
+        {
+          "method": "RAW",
+          "seeds": [
+            11
+          ],
+          "balanced_mean_missing_auroc": 0.6673858324343761,
+          "unweighted_primary_max_abs_probability_difference": 0.0
+        },
+        {
+          "method": "GPA",
+          "seeds": [
+            11
+          ],
+          "balanced_mean_missing_auroc": 0.6887090974469615,
+          "unweighted_primary_max_abs_probability_difference": 0.0
+        },
+        {
+          "method": "GCPA",
+          "seeds": [
+            11,
+            23,
+            47,
+            71,
+            101
+          ],
+          "balanced_mean_missing_auroc": 0.6858054656598347,
+          "unweighted_primary_max_abs_probability_difference": 0.0
+        }
+      ],
+      "disclosure": "Implemented after the primary test was opened; balanced loss was prespecified in experiment_plan.md section 9. This is an exploratory supplemental analysis and does not modify the original primary comparisons."
+    },
+    "parameter_ledger": {
+      "pipelines": 472,
+      "section_counts": {
+        "B_core": 30,
+        "C": 66,
+        "extensions": 356,
+        "B_neural": 20
+      },
+      "all_checkpoint_metadata_hashes_verified": true,
+      "NN_metadata_matches": 20,
+      "direct_manual_spots": [
+        {
+          "pipeline_id": "B/core/RAW/seed_11",
+          "logistic_parameters": 385,
+          "stored_NN_parameters": 0
+        },
+        {
+          "pipeline_id": "B/core/GCPA/seed_11",
+          "logistic_parameters": 385,
+          "stored_NN_parameters": 739584
+        },
+        {
+          "pipeline_id": "C/cca/0_to_1/seed_11",
+          "logistic_parameters": 129,
+          "stored_NN_parameters": 0
+        },
+        {
+          "pipeline_id": "B/core/O/seed_11",
+          "logistic_parameters": 4615,
+          "stored_NN_parameters": 0
+        }
+      ]
+    },
+    "memory_replay": {
+      "workers": 10,
+      "families": [
+        "RAW",
+        "GPA",
+        "GCPA",
+        "F1",
+        "E1",
+        "E3",
+        "concat_mlp",
+        "hemis",
+        "embracenet",
+        "sfusion"
+      ],
+      "all_selected_configs_match": true,
+      "all_validation_probabilities_exact_match": true,
+      "test_patients_used": 0,
+      "peak_rss_range_bytes": [
+        699170816,
+        790216704
+      ],
+      "scope": "Supplemental isolated process RSS from fresh CPU2 workers. Original run RAM remains unknown where it was not recorded. No clinical model/result was replaced."
+    },
+    "diagnostics_executed": {
+      "representation_summary_rows": 30,
+      "retrieval_summary_rows": 60,
+      "label_free": true,
+      "output_hashes_verified": true,
+      "UMAP": "not run; optional visualization"
+    },
+    "human_report": {
+      "numerically_verified_table_rows": {
+        "main": 18,
+        "subsets": 7,
+        "transfer": 7,
+        "centers": 3,
+        "T2_only": 4,
+        "representation": 3
+      },
+      "rounding": "3 decimal places",
+      "CKA_reference_clarified": true,
+      "original_vs_replay_and_missing_duration_latency_scope_disclosed": true,
+      "balanced_posttest_exploratory_and_precision_amendment_disclosed": true,
+      "source_sha256": "f33b510da92142430fba51f9c729525ceaf0ec60d88b16f33d30df5c9fd44946"
+    }
+  },
+  "spot_checks": [
+    {
+      "experiment": "B",
+      "method": "E",
+      "seeds": [
+        11,
+        23,
+        47,
+        71,
+        101
+      ],
+      "patients": 296,
+      "observed_mean_missing_auroc": 0.6671269327580007,
+      "full_auroc": 0.6930528586839266,
+      "mean_missing_auprc": 0.45097087551835263,
+      "recomputed_5000_ci": [
+        0.6104044857964761,
+        0.7223661003236245
+      ]
+    },
+    {
+      "experiment": "B",
+      "method": "E3",
+      "seeds": [
+        11
+      ],
+      "patients": 296,
+      "observed_mean_missing_auroc": 0.6919543329737504,
+      "full_auroc": 0.7141316073354909,
+      "mean_missing_auprc": 0.49010782012506887,
+      "recomputed_5000_ci": [
+        0.6353825062927004,
+        0.7476179881337648
+      ]
+    },
+    {
+      "experiment": "B",
+      "method": "GCPA",
+      "seeds": [
+        11,
+        23,
+        47,
+        71,
+        101
+      ],
+      "patients": 296,
+      "observed_mean_missing_auroc": 0.6913700107874867,
+      "full_auroc": 0.7127939590075513,
+      "mean_missing_auprc": 0.48954585577401716,
+      "recomputed_5000_ci": [
+        0.6353598975188781,
+        0.7454135203164328
+      ]
+    },
+    {
+      "experiment": "extension",
+      "scenario": "spaces_t2w_adc",
+      "method": "GCPA",
+      "patients": 296,
+      "states": 3,
+      "seeds": 5,
+      "observed_primary_auroc": 0.6932901833872707,
+      "recomputed_5000_ci": [
+        0.6388454692556634,
+        0.7470823894282632
+      ]
+    },
+    {
+      "experiment": "extension",
+      "scenario": "center_RUMC",
+      "method": "LEARNED",
+      "patients": 792,
+      "states": 7,
+      "seeds": 5,
+      "observed_primary_auroc": 0.5644055897640128,
+      "recomputed_5000_ci": [
+        0.5288563844724239,
+        0.599122029735829
+      ]
+    },
+    {
+      "experiment": "extension",
+      "scenario": "t2_teacher_distillation",
+      "method": "DISTILL",
+      "patients": 296,
+      "states": 1,
+      "seeds": 5,
+      "observed_primary_auroc": 0.7041531823085221,
+      "recomputed_5000_ci": [
+        0.6399913700107874,
+        0.7660326321467098
+      ]
+    },
+    {
+      "experiment": "extension",
+      "scenario": "attention_mil",
+      "method": "MIL",
+      "patients": 296,
+      "states": 7,
+      "seeds": 5,
+      "observed_primary_auroc": 0.6855285868392664,
+      "recomputed_5000_ci": [
+        0.6279618392664509,
+        0.7411691837468536
+      ]
+    },
+    {
+      "experiment": "C",
+      "method": "GCCA",
+      "source": "t2w",
+      "target": "hbv",
+      "patients": 296,
+      "observed_target_auroc": 0.5844120819848975,
+      "recomputed_5000_ci": [
+        0.513104099244876,
+        0.6571224379719526
+      ]
+    }
+  ],
+  "pending": [],
+  "source_sha256": {
+    "docs/experiment_plan.md": "33086d1144fcd00812da0570107680da0696b197b6e98031bceb96a906fdefca",
+    "configs/experiment_suite.json": "942f2cac7036eb607e829581c2645ef9f5e57da45cbc1ffac7207dddeab48df1",
+    "configs/experiment_execution.json": "f4dc9298b291bca2a79740bc5a5d7689c83d72d1125a9b06f4d98ab4f425c7c9",
+    "docs/review_gates.json": "bc691bd92daa2692f39f76c600f1bba03821ca9a2c44c2d94b3ec6e65ec56e5d",
+    "outputs/experiments/pretest_lock.json": "c3a373af1b71b8d0fdad43eebc1a4cc7cde41e6fd284083e260f1cbbabe9770a",
+    "outputs/experiments/A/sanity_report.json": "93e7588a46987941421e9b742a7a981f6cca059ee1c921d28e52064fe65c59a9",
+    "outputs/experiments/A/sanity_metrics.csv": "f8b4ba27732986a8b90d2a749576f6d6df855e713861fd4e67aba224e49cc419",
+    "outputs/experiments/results/summary_metrics.csv": "aaa022b3f3a2e6c04c353fec28b38563a94c0924630a7dc29c3f7595cff97301",
+    "outputs/experiments/results/subset_metrics.csv": "1050a143c67aef8725e75b9bd8d29d3fc357cfd01f995df9d207c7409f763824",
+    "outputs/experiments/results/paired_effects_ci.csv": "4251e82337197d5cc037f06f60c1de1ea1f859b34e739291690d25c908f5f9ae",
+    "outputs/experiments/results/negative_transfer.csv": "2ea6376faf5b31e01ba1b00561d96425bff70bcaec57fa7b8614d1c0b3cff7d1",
+    "outputs/experiments/results/secondary/secondary_summary.csv": "59ae7109db8696ecdddc65c6280d9de43b38f35dfa618f65ba7279f732b26053",
+    "outputs/experiments/results/secondary/secondary_uncertainty_manifest.json": "1f89a40a9e2053d9bb2e27b7592283c2b7ed5679e4da6caaf443817f98c6fce0",
+    "outputs/experiments/results/secondary/cost_report.json": "e3697fe7d5f9585894fc5a85e62e81da4e4d8b588af26bc1546c7c1f99e9fc4a",
+    "outputs/experiments/quality_stress/summary.csv": "429ddd9c86ad67502cdc2af021c664058744dff85ee46701cf57099db76cd3be",
+    "outputs/experiments/quality_stress/evaluation_report.json": "31963f6856d85f00b578dd583efe898edb5e54ddda73a1fe47d6a37cfa8dfc9f",
+    "outputs/experiments/precision_reconciliation/amendment.json": "44f5e2901d451f6b77b18b61c5e8c3cd602c3e3abfdc31f5a0dd1956aae99de1",
+    "data/processed/picai/verification_report.json": "0278eb0691b26dbae56cf3937618ccef183e1535df86cd54a29e60fb17a45eb3",
+    "data/processed/picai/preparation_report.json": "7548602f281961e8d57c23fb0151259de8d82d4b58dc9d1ef331c584f874df19",
+    "outputs/experiments/extensions/selection_index.json": "9d7540c392dd0364b43d5ecb971a3be60e82e940121180f5eebd5f4cf1f37fe8",
+    "outputs/experiments/results/unimodal/unimodal_metrics.csv": "640b40e899e79b0b5dd4a86d1e11e47c1b8e11cb5827bb2cea0ac7548511c381",
+    "outputs/experiments/results/secondary/figures/budget.png": "1ab5926004da534cf240dcb6223dfbaa34abbfbb2bd890536ce85fba1a581f5f",
+    "outputs/experiments/results/secondary/figures/center_holdout.png": "b48eb0751d8efe1a9ae24eb99218ee1c506ed88439d9e6413c64fd0b51b2cd39",
+    "docs/precision_amendment_review.json": "eaea35fa2df65bc8025af1ccd855f8aebca7488c723bc2efd22957abe9cf4d17",
+    "outputs/experiments/balanced_loss/supplemental_pretest_lock.json": "2a1b8cf8047e7723726d8fce31e9ab0757c3ba64df7f23f8c6794db066ae9040",
+    "outputs/experiments/balanced_loss/summary.json": "0d611f3a2b872e58ccdc984129dc3d87c8bad9e3383ca5cf93e254aa759d30b4",
+    "outputs/experiments/balanced_loss/report.md": "42259a2a23f56195dcf9f34d74bec7634e36679ce93e7ac8e1c2a6af3407488a",
+    "outputs/experiments/balanced_loss/predictions/receipt.json": "c0e651d25adae9bfacf1cebe971cc967be73084de9eb77e984f9d00f604f4b01",
+    "outputs/experiments/results/secondary/all_pipeline_parameter_counts.csv": "1704c1768295c4633baa1d98ffe45fa66170080400ab247e54f9eb6d8f04fa38",
+    "outputs/experiments/results/secondary/all_pipeline_parameter_counts.json": "1ade5c80cce6b739f81060014497b16b5e9d70556286956c86214b72af535515",
+    "outputs/experiments/results/secondary/memory_benchmark.json": "2b83279d0df7cfc20eee9557b7d9151a72e71811625a7fe9608fca1dad2f8542",
+    "outputs/experiments/results/secondary/memory_benchmark.csv": "928d8358ecac08b11d2e4385c385a3f280f7bddec95aff592464f676785ccc18",
+    "outputs/experiments/results/diagnostics/protocol.json": "e9543e6b869527c2a60c85519f5dd3dac50a6244c1da34362bb64f5f430ce645",
+    "outputs/experiments/results/diagnostics/representation_stats_summary.csv": "ac3558e5adb1e220519f6ede12baf58f4e81f2b6eecd8b44b2a299d70e47bfea",
+    "outputs/experiments/results/diagnostics/retrieval_summary.csv": "19bdbee5109f252a85daf4c400ad21cce4e9b248d6ada2744f7f2d5bcdb7dc1a",
+    "docs/experiment_results_2026-10-31.md": "f33b510da92142430fba51f9c729525ceaf0ec60d88b16f33d30df5c9fd44946"
+  },
+  "status": "complete_with_documented_measurement_limits",
+  "goal_complete": true,
+  "requirements": [
+    {
+      "id": "dataset",
+      "status": "achieved",
+      "evidence": "1476 unique patients; 15 retained float32 images each; 22140 images; fixed 885/295/296 patient split. Current source bytes/receipts match completed extraction.",
+      "source": "data/processed/picai/verification_report.json"
+    },
+    {
+      "id": "features",
+      "status": "achieved",
+      "evidence": "Both positions/no_positions caches recorded as [1476,3,5,384] float32; full-mode hashes verified. All 384 primary training coordinates vary per sequence.",
+      "source": "outputs/features/final_integrity_audit.json"
+    },
+    {
+      "id": "A_sanity",
+      "status": "achieved",
+      "evidence": "Saved train-OOF and validation singleton/ensemble/concat metrics by center; test unimodal and train-prevalence dummy results exist.",
+      "source": "outputs/experiments/A/sanity_metrics.csv"
+    },
+    {
+      "id": "B_all_subsets",
+      "status": "achieved",
+      "evidence": "30 classical selected bundles and 20 neural final fits yield 18 methods x raw/calibrated summaries, all seven subsets, all 296 test patients and exact registered seeds.",
+      "source": "outputs/experiments/results/summary_metrics.csv"
+    },
+    {
+      "id": "C_transfer",
+      "status": "achieved",
+      "evidence": "66 selected fit/direction/seed pipelines; 42 method/direction summaries; all six directed pairs, source-validation quality and fixed source thresholds. Supervised target reference is separately available in unimodal metrics.",
+      "source": "outputs/experiments/results/secondary/transfer_summary.csv"
+    },
+    {
+      "id": "D_auxiliary",
+      "status": "achieved",
+      "evidence": "T2-only RAW/GPA/GCPA heads and cross-fitted teacher distillation have saved single-input results; input-visibility implementation independently reviewed.",
+      "source": "outputs/experiments/results/secondary/extension_summary.csv"
+    },
+    {
+      "id": "ablations",
+      "status": "achieved",
+      "evidence": "All 36 frozen presets and 356 condition/seed records evaluated; 128 scenario/method summaries; budget, corruption, trust, dimension, positions, levels, pooling, matched MLP and MIL controls.",
+      "source": "outputs/experiments/extensions/selection_index.json"
+    },
+    {
+      "id": "incomplete_training",
+      "status": "achieved",
+      "evidence": "Observed-only scaling and complete-bag map fitting recorded; masks/counts and pair availability independently reconstructed. Complete bags 619/354/89.",
+      "source": "outputs/experiments/extensions/selection_index.json"
+    },
+    {
+      "id": "center_holdout",
+      "status": "achieved",
+      "evidence": "All three held-out centers; exact disjoint source-center development IDs and center-specific comparator selection. Evaluation N=338/792/346, including held-out-center development rows; this is internal center validation.",
+      "source": "outputs/experiments/results/secondary/extension_summary.csv"
+    },
+    {
+      "id": "quality",
+      "status": "achieved",
+      "evidence": "Four locked HBV image-noise levels; six fixed methods; 48 raw/calibrated summary rows and 336 subset rows; all 296 patients; no fitting on degraded test inputs.",
+      "source": "outputs/experiments/quality_stress/summary.csv"
+    },
+    {
+      "id": "statistics",
+      "status": "achieved",
+      "evidence": "5000 patient label/center-stratified bootstrap draws; seed metrics averaged; eight actual 5000-CI spot checks reproduced. All three 5000 paired permutation p-values and Holm adjustment reproduced.",
+      "source": "outputs/experiments/results/paired_effects_ci.csv"
+    },
+    {
+      "id": "negative_transfer",
+      "status": "achieved",
+      "evidence": "252 method/variant/subset comparisons with validation-selected singleton references frozen in the lock.",
+      "source": "outputs/experiments/results/negative_transfer.csv"
+    },
+    {
+      "id": "geometry_diagnostics",
+      "status": "achieved",
+      "evidence": "Required trust-ablation geometry drift, effective rank and mean norm exist per seed in selected metadata; trust drift independently inspected.",
+      "source": "outputs/experiments/extensions/with_trust/GCPA/seed_11/selection.json"
+    },
+    {
+      "id": "fixed_selection_integrity",
+      "status": "achieved",
+      "evidence": "All original reviewed package hashes, feature identities and selected artifact digests still match the original pretest lock after evaluation. 116 raw B/source C thresholds independently recomputed from validation.",
+      "source": "outputs/experiments/pretest_lock.json"
+    },
+    {
+      "id": "precision_amendment",
+      "status": "achieved",
+      "evidence": "Committed separately reviewed post-test arithmetic journal; 96 cells across only Brier/log_loss changed by at most 8.704832543671159e-8; original metrics and probability SHA preserved.",
+      "source": "outputs/experiments/precision_reconciliation/amendment.json"
+    },
+    {
+      "id": "figures",
+      "status": "achieved",
+      "evidence": "Primary forest, seven-subset heatmap, budget and center figures visually inspected; budget/noise/dimension/center/transfer PNG/PDF artifacts present.",
+      "source": "outputs/experiments/results/figures/mean_missing_auroc.png"
+    },
+    {
+      "id": "efficiency",
+      "status": "achieved_with_declared_measurement_scope",
+      "evidence": "Actual472-pipeline stored-parameter ledger and ten isolated CPU2 representative memory replays verified. All selected configs and validation probabilities match exactly. Original missing RSS/OOF durations and unmeasured per-state/per-sequence latency granularity are explicitly disclosed.",
+      "source": "outputs/experiments/results/secondary/all_pipeline_parameter_counts.json"
+    },
+    {
+      "id": "user_facing_delivery",
+      "status": "achieved",
+      "evidence": "Final Russian results document exists; 18-method, 7-subset, 7-transfer-method, 3-center, 4-T2-only and 3-representation diagnostic table rows independently match source outputs at published precision. Limits and late amendments disclosed.",
+      "source": "docs/experiment_results_2026-10-31.md"
+    },
+    {
+      "id": "conditional_Lluna",
+      "status": "excluded_before_test",
+      "evidence": "Conditionally eligible comparator excluded on recorded missing repository license; original pretest lock records the decision.",
+      "source": "outputs/reference_audit/lluna_decision.json"
+    },
+    {
+      "id": "pretraining_independence",
+      "status": "limitation",
+      "evidence": "Checkpoint provenance is pinned but patient-level pretraining lists unavailable; this run supports within-cohort evaluation, without an independent clinical validation claim.",
+      "source": "outputs/experiments/pretest_lock.json"
+    },
+    {
+      "id": "retrieval_CKA_UMAP",
+      "status": "achieved_diagnostics_optional_UMAP_not_run",
+      "evidence": "Actual frozen label-free covariance/effective-rank/norm/drift, within-sequence original-to-aligned CKA and six-direction patient retrieval summaries are hash-verified. UMAP remains an optional unexecuted illustration.",
+      "source": "outputs/experiments/results/diagnostics/protocol.json"
+    },
+    {
+      "id": "balanced_loss",
+      "status": "achieved_exploratory_posttest",
+      "evidence": "Seven separately selected/locked balanced heads evaluated; 7 summary rows, 49 subset rows and 9 paired delta rows with 5000 draws. Late exploratory disclosure preserved; original models/comparisons unchanged.",
+      "source": "outputs/experiments/balanced_loss/report.md"
+    }
+  ],
+  "visual_qa": {
+    "viewed": [
+      "results/figures/mean_missing_auroc.png",
+      "results/figures/subset_auroc.png",
+      "results/secondary/figures/budget.png",
+      "results/secondary/figures/center_holdout.png"
+    ],
+    "readable": true,
+    "metric_state_universe_caveat": "Two-space K=3 means primary average of 2 singleton states; three-space K=7 means primary average of 6 incomplete states. Compare common subsets for third-space claims. Budget/noise/dimension/center curves all use K=7; C is K=1 target AUROC."
+  },
+  "review_scope": "Read-only independent completion audit; no model fitting, metric source changes or test-based selection; spot recomputation from saved actual predictions.",
+  "finalized_at_utc": "2026-10-31T14:55:13.365333+00:00",
+  "remaining_required_work": [],
+  "documented_limits": [
+    "Original isolated RAM and original core OOF durations were not recorded; memory results are separate representative CPU2 seed11 post-test replays, not reconstructed original telemetry.",
+    "Cached head latency measures all seven states together and encoder microbenchmark is one T2W bag; per-sequence/per-state latency matrix was not measured.",
+    "Balanced-loss code was implemented after primary test access and is explicitly exploratory under a separate supplemental lock.",
+    "UMAP is not run; optional visualization. Patient-level encoder pretraining lists are unavailable; no independent clinical validation claim.",
+    "Two-space and three-space primary averages have different state universes; use common subset rows for claims about adding a third space."
+  ],
+  "audit_report_sha256": "217bda08d15bf5248f970cd43e6677cfbb3262619a18bea61d2b091165c9d990"
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS_ONBOARDING_ONLY_CAMPAIGN_PENDING",
+  "paper_content_max_score": 0,
+  "reviewed_at": "2026-11-11",
+  "report": "docs/practical_paper_review_round1.md",
+  "scope": "Independent GPA-ADD mechanism review of feature-only onboarding and preliminary protocol; no approval for full campaign execution until runner, full protocol and source freeze reviewed",
+  "paper": "https://arxiv.org/html/2602.06205v2#A2",
+  "reviewed_sha256": {
+    "AGENTS.md": "8e66b03a720f48650ae3f8dd2e39cb106cf511d58f5be8c40954d73beadbab15",
+    "docs/onboarding_mapping.md": "231174ade64afb9df30ac1eadabe1f5f1872e8cbffe3e7661548f52cbea21b41",
+    "medicalprohrust/practical/onboarding.py": "98d964b31398f3621cf17cf392ecdd70c841e0b5d809470be1af3de98e82ae0b",
+    "tests/test_onboarding.py": "4a8935314612f6f23acdc61f3cb3d81305594610032bbd5ff777c9b8386d9761",
+    "configs/practical_experiments.json": "3ef486a827b693ee22fd3efadf78b3a96dbe21e97b57ce62d1cc54135163858f",
+    "medicalprohrust/practical/data.py": "603ccc2d86dc6e862217f39c347aaf8f161947296f82ea923e18b66c6394ad4c",
+    "medicalprohrust/experiments/alignment.py": "91a40c38b7718f60574eff8ba312457ef07e90c2c94f7eb1efe3c7dcfc30067b",
+    "medicalprohrust/experiments/classical.py": "344e637c9d61a5bcf0049bb304bb453567e6b25f442cd60e511dda086e0672d0",
+    "data/model_sources/multiway_alignment/gpa.py": "15a2fcb2e7980f168e0fc7f329880b82ff34451e9120575cc9bc391611072c11"
+  },
+  "executed_tests": [
+    "tests/test_onboarding.py"
+  ],
+  "tests_passed": 12,
+  "findings": [],
+  "remaining_gates": [
+    "runner and complete protocol review",
+    "secondary K=16 registration resolution",
+    "fixed old-head/state and endpoint-shared adapter wiring",
+    "matched comparator feature/label budgets",
+    "source lock and clinical run output audit"
+  ],
+  "clinical_test_metrics_computed": false
+}

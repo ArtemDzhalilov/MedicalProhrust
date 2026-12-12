@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "parameter_ledger_max_score": 0,
+  "reviewed_sha256": {
+    "scripts/report_all_parameter_counts.py": "c9c66c2602556768156ba7114e8645568bd60186c94485ef980a5b427cf27783"
+  },
+  "reviewed_at_utc": "2026-10-31T14:48:14Z",
+  "approval_preceded_actual_ledger_execution": true,
+  "executed_check": ".venv/bin/python -m scripts.report_all_parameter_counts --self-check",
+  "self_check_status": "PASS",
+  "actual_ledger_run_by_reviewer": false,
+  "expected_selected_pipeline_counts": {
+    "B_core": 30,
+    "B_neural": 20,
+    "C": 66,
+    "extensions": 356
+  },
+  "scope": "Independent structure/accounting and output-protection review. Exact NN and logistic stored parameters, scalar map entries distinct from degrees of freedom, separate normalization statistics, within-pipeline shared-reference deduplication, original metadata/checkpoint hashes, global lock before model loading and after accounting, fixed supplemental output paths. No fitting/inference/clinical outcomes used for accounting.",
+  "findings": [],
+  "source_models_locks_modified": false
+}

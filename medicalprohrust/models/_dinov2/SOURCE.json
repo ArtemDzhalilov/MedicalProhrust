@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/facebookresearch/dinov2",
+  "revision": "85a24602099d397264d5b30461ad7f3bfd726ca1",
+  "license": "Apache-2.0",
+  "modifications": [
+    "vision_transformer.py imports local .layers; no hub or external weight downloads"
+  ],
+  "original_sha256": {
+    "dinov2/layers/attention.py": "975a249cde9f53d89961228724412600afd027746bd9ea61f5497d0fd25e0733",
+    "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+    "dinov2/layers/swiglu_ffn.py": "816539ba3958644009cb45fc00f033881574843beedaa41028ca191fcedea271",
+    "dinov2/layers/__init__.py": "5b5f637b2371089e34e0bec9a49518e2250f915aa9e10cae83a32f8e671ad24f",
+    "dinov2/layers/layer_scale.py": "abb7bbfae152a9de2e6d0961ab5e75c79428e849281bfe50dd07b66b54b485d1",
+    "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+    "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+    "dinov2/layers/block.py": "37621cd7cb55c0c6fc95a79a67e5d0a4917e3c195f93e287a1a0c4ad17491c18",
+    "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+    "dinov2/models/vision_transformer.py": "495c685c6da47452fd6b2ef0d2e04563e6cfc9a090ff5dec3c5b4386bb7cdf30",
+    "dinov2/hub/backbones.py": "11c3b7e3da2a843ba5953191e8fc2027b37490313dfb315c0d4ad1a0ea31d27d"
+  }
+}

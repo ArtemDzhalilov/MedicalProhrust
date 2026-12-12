@@ -1,0 +1,29 @@
+{
+  "status": "frozen_execution_configuration",
+  "plan": "configs/experiment_suite.json",
+  "execution_started": "2026-10-31",
+  "feature_modes": ["positions", "no_positions"],
+  "feature_patient_pooling_primary": "mean_over_five_slices",
+  "gcpa_adaptation": {
+    "source_commit": "e4f854e02fa47314aa63f35f9234be8b08f12e1c",
+    "epochs_max": 200,
+    "patient_batch_size": 256,
+    "internal_train_patient_validation_fraction": 0.1,
+    "patience_epochs": 20,
+    "optimizer": "AdamW",
+    "learning_rate": 0.002,
+    "weight_decay": 0.0001,
+    "hidden_multiplier": 2,
+    "tau": 0.08,
+    "lambda": 0.7,
+    "label_free": true,
+    "scope": "Cohort optimizer-budget adaptation, not original benchmark reproduction. Shared corrector architecture/loss retained."
+  },
+  "normalization_controls": ["GPA_UNIT", "GCPA_RESCALE"],
+  "hemis_pretest_correction": "Sample variance denominator |S|-1 and singleton zero, according to paper; replaces initial population-variance plan before any clinical fits.",
+  "gcca": "Paper Appendix E inverse singular values; audited author code omits inverse and is not the primary formula.",
+  "conditional_lluna": "Excluded pending license and full benchmark-recipe audit; no source copied.",
+  "five_final_seeds": [11, 23, 47, 71, 101],
+  "neural_grid_size_per_family": 8,
+  "test_selection": false
+}

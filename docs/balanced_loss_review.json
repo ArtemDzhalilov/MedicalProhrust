@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "balanced_loss_max_score": 0,
+  "reviewed_at_utc": "2026-10-31T14:31:54.943083+00:00",
+  "report": "docs/balanced_loss_review.md",
+  "reviewed_sha256": {
+    "scripts/run_balanced_loss_ablation.py": "d65a6da579313289536dc6537fc6c7f7a0ca45061ad2bfefb3831a44af7857a7",
+    "tests/test_balanced_loss.py": "36b44e84e246b6629f2d1ca64bdecd03cc06a018e70311a948a347050b95a2a2"
+  },
+  "original_pretest_lock_sha256": "c3a373af1b71b8d0fdad43eebc1a4cc7cde41e6fd284083e260f1cbbabe9770a",
+  "scope": "Post-test exploratory supplemental balanced heads only; no original models, predictions, comparisons or lock changes",
+  "tests_passed": 5,
+  "findings": [],
+  "actual_supplement_executed_by_reviewer": false
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "memory_benchmark_max_score": 2,
+  "reviewed_at_utc": "2026-10-31T14:37:13.823347+00:00",
+  "report": "docs/memory_benchmark_review.md",
+  "reviewed_sha256": {
+    "scripts/benchmark_selected_memory.py": "5d38124fd509da3c79fcfab04c193ef4646bf4e914283e66fed22337d91a55ce"
+  },
+  "approved_invocation": ".venv/bin/python -m scripts.benchmark_selected_memory",
+  "approved_report_path": "outputs/experiments/results/secondary/memory_benchmark.json",
+  "approved_worker_root": "outputs/experiments/results/secondary/memory_benchmark_runs",
+  "custom_output_or_direct_worker_override_approved": false,
+  "scope": "Post-test representative seed-11 CPU2 selected-configuration efficiency replay only; not original-run RAM reconstruction",
+  "original_pretest_lock_sha256": "c3a373af1b71b8d0fdad43eebc1a4cc7cde41e6fd284083e260f1cbbabe9770a",
+  "self_check": "PASS",
+  "actual_replay_executed_by_reviewer": false,
+  "findings": [
+    {
+      "score": 2,
+      "issue": "Custom output paths are unrestricted; approval is scoped to the concrete default supplemental paths"
+    }
+  ]
+}

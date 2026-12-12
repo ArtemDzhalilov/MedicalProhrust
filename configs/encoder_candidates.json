@@ -1,0 +1,61 @@
+{
+  "candidate": "ProViCNet sequence-specific models",
+  "status": "downloaded_sha256_verified_strict_loaded_and_single_patient_smoke_verified",
+  "repository": "https://github.com/pimed/ProViCNet",
+  "code_revision": "1b016ac90e4eb57f34114b33914f21ff079894f9",
+  "hf_repository": "pimed/ProViCNet",
+  "hf_revision": "f9702f7cdb95eb43e2edb1b90148f0c0358a7757",
+  "checkpoints": [
+    {
+      "sequence": "t2w",
+      "filename": "T2_best.pth",
+      "bytes": 179832263,
+      "sha256": "8433944d3ed684f90da064625d3fadf7f2501c17c94b9b9376206bff3b1078bb"
+    },
+    {
+      "sequence": "hbv",
+      "filename": "DWI_best.pth",
+      "bytes": 179832469,
+      "sha256": "7ba99717cb635b6af2488971756948cc3f9ab9e087c505b1dc15ac178292a75f"
+    },
+    {
+      "sequence": "adc",
+      "filename": "ADC_best.pth",
+      "bytes": 179832469,
+      "sha256": "13b99e9e0e3b38d5fec6f1350d670bcc30d9b7d9d6a6b40975b7ac21fddb0059"
+    }
+  ],
+  "feature_dimension": 384,
+  "feature_source": "backbone patch tokens before segmentation and contrastive projection heads",
+  "native_inputs": {
+    "channels": "three consecutive axial slices of the same sequence",
+    "size": [
+      448,
+      448
+    ],
+    "additional": "axial-position information; original prostate-region normalization requires separate audit"
+  },
+  "compatibility": "Explicit 2D repeated-channel adaptation for current sparse patient bags, not native consecutive triplets; original clinical performance is not established for this preprocessing.",
+  "adaptation_options": [
+    "Evaluate an explicitly labeled 2D variant by repeating each existing slice over three channels; no original-performance claim.",
+    "Re-extract compact contiguous mini-stacks with 8-16 total retained images per patient, without tumor-label selection."
+  ],
+  "pretraining_provenance": "Authors describe internal Stanford training/internal validation and PI-CAI C3 as external evaluation. Public checkpoint training run manifests were not independently obtained.",
+  "label_budget": "Checkpoints already use external diagnostic/segmentation supervision for all three sequences. Zero-target-label claim can only concern additional target-cohort labels.",
+  "required_controls": [
+    "no alignment",
+    "pairwise versus multi-way",
+    "source probe transfer",
+    "original pretrained task heads when compatible"
+  ],
+  "sources": [
+    "https://arxiv.org/pdf/2502.00366",
+    "https://www.nature.com/articles/s41746-026-02831-y",
+    "https://github.com/pimed/ProViCNet/blob/main/configs/config_infer_MRI.yaml",
+    "https://huggingface.co/pimed/ProViCNet/tree/main"
+  ],
+  "weights_directory": "data/models/provicnet",
+  "verification_report": "data/models/provicnet/verification_report.json",
+  "implementation": "medicalprohrust.models",
+  "selected_input_mode": "repeat_2d"
+}

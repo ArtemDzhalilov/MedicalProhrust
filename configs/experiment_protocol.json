@@ -1,0 +1,103 @@
+{
+  "dataset": "PI-CAI compact 2D v1",
+  "status": "prepared_and_verified",
+  "source_record": "https://zenodo.org/records/6624726",
+  "labels_commit": "ce4a4723d7c46d882a6cbaacb40ed6c4be86282f",
+  "primary_task": "patient-examination-level clinically significant prostate cancer (ISUP>=2) versus benign/indolent findings",
+  "modalities": [
+    "t2w",
+    "hbv",
+    "adc"
+  ],
+  "representation_spaces": "one separately specialized encoder per sequence, frozen before alignment",
+  "source_modality": "t2w",
+  "target_modalities": [
+    "hbv",
+    "adc"
+  ],
+  "case_selection": "one earliest dated examination per patient; independent of diagnosis",
+  "slice_selection": "five quantile levels of common physical field of view, using only acquisition geometry and geometric support; completely constant selected levels trigger a label-independent retry on nonconstant common planes",
+  "images_per_patient": 15,
+  "storage_shape": [
+    3,
+    5,
+    256,
+    256
+  ],
+  "storage_dtype": "float32",
+  "prediction_inputs": [
+    "images",
+    "valid_geometric_support",
+    "acquisition_geometry_for_axial_position_tokens"
+  ],
+  "manifests": {
+    "train": "data/processed/picai/train.csv",
+    "val": "data/processed/picai/val.csv",
+    "test": "data/processed/picai/test.csv"
+  },
+  "label_free_alignment_manifest": "data/processed/picai/alignment_train.csv",
+  "splits": {
+    "train": "source release folds 0,1,2",
+    "val": "source release fold 3",
+    "test": "source release fold 4"
+  },
+  "sample_unit": "one patient bag with five images per sequence; slice labels are not supplied",
+  "alignment_unit": "corresponding patient-level sequence bags; geometric plane correspondence available but not motion-corrected",
+  "zero_target_label_protocol": [
+    "Fit classifier using T2W training patient diagnoses only.",
+    "Target sequence adaptation may use training images without diagnostic labels; report this budget separately.",
+    "Freeze all encoders before alignment; fit normalization, PCA and alignment using training patients only.",
+    "Fit same-patient cross-sequence alignment without target diagnoses.",
+    "Choose settings and decision thresholds on source-sequence validation; target diagnoses evaluation-only.",
+    "Evaluate frozen source classifier after mapping each target representation into source space."
+  ],
+  "baselines": [
+    "separate sequence linear probes",
+    "pairwise Procrustes",
+    "GPA",
+    "GCPA",
+    "GCCA",
+    "late fusion",
+    "modality dropout"
+  ],
+  "evaluation": [
+    "patient-level AUROC and AUPRC",
+    "sensitivity/specificity at source-validation threshold",
+    "patient bootstrap confidence intervals",
+    "source-center stratified metrics",
+    "missing-sequence and correspondence-noise analyses",
+    "sensitivity to geometric resampling and sparse sampling"
+  ],
+  "cautions": [
+    "ADC is derived from diffusion imaging, not a third independent physical modality.",
+    "Five sparse levels can miss a tumor; patient diagnosis must not be assigned to each slice.",
+    "Physical-coordinate resampling does not remove motion or diffusion distortion.",
+    "Do not select slices with lesion masks, case diagnosis, PI-RADS or pathology.",
+    "Do not use PSA, age, PI-RADS, source center, identifiers or filenames as prediction features.",
+    "Audit pretrained checkpoints for PI-CAI and PROSTATEx overlap before evaluating.",
+    "Patient-level alignment does not guarantee every matched slice depicts the same lesion."
+  ],
+  "verified_patients": 1476,
+  "verified_images": 22140,
+  "verified_split_patients": {
+    "train": 885,
+    "val": 295,
+    "test": 296
+  },
+  "geometry_qc_manifest": "data/processed/picai/geometry_qc.csv",
+  "verification_report": "data/processed/picai/verification_report.json",
+  "encoders": {
+    "family": "ProViCNet sequence-specific checkpoints",
+    "registry": "configs/encoder_candidates.json",
+    "implementation": "medicalprohrust.models.load_provicnet_encoders",
+    "input_mode": "repeat_2d",
+    "frozen": true,
+    "embedding_dim": 384,
+    "slice_pooling": "mean patch features weighted by geometric coverage",
+    "patient_pooling": "mean over five slice embeddings per sequence",
+    "normalization": "per-patient, per-sequence valid image pixels; no gland/lesion masks or cohort statistics",
+    "position_tokens": "common T2 grid central index and original stack depth from receipt; no-position ablation available",
+    "clinical_performance_status": "not evaluated; preprocessing differs from original model",
+    "additional_pretraining_label_budget": "external diagnostic supervision already present in all three checkpoints"
+  }
+}

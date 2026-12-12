@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "precision_amendment_max_score": 0,
+  "reviewed_at_utc": "2026-10-31T14:13:27.386352+00:00",
+  "report": "docs/precision_amendment_review.md",
+  "reviewed_sha256": {
+    "scripts/reconcile_metric_precision.py": "5052395450c1765a18a699a54567db8a1ac831fcef224a16c9c83799cfa9663f",
+    "tests/test_metric_precision_reconciliation.py": "81255b94d35425f023df549f15bb4a59d9638da5f11e300ad3206462e2d75a9f"
+  },
+  "pretest_lock_sha256": "c3a373af1b71b8d0fdad43eebc1a4cc7cde41e6fd284083e260f1cbbabe9770a",
+  "scope": "Post-test derived transfer Brier/log_loss precision only; native extension outputs remain unchanged",
+  "allowed_output": "outputs/experiments/results/transfer_metrics.csv",
+  "preserve": [
+    "pretest lock",
+    "original review gates",
+    "locked package implementation",
+    "selected models",
+    "prediction CSVs and arrays",
+    "extension metric CSV"
+  ],
+  "executed_tests": 4,
+  "ruff": "PASS",
+  "findings": [],
+  "amendment_executed_by_reviewer": false
+}

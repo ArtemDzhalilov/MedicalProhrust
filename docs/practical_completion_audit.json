@@ -1,0 +1,226 @@
+{
+  "status": "PASS",
+  "complete": true,
+  "reviewed_at": "2026-11-11",
+  "scope": "Independent completion audit of actual clinical artifacts and actual human report; no fitting, model/statistics changes or gate edits performed by auditor",
+  "requirements": [
+    {
+      "requirement": "Three practical hypotheses actually fitted, locked and evaluated",
+      "achieved": true,
+      "evidence": "selection.json has1,984 expected records; pretest lock has4,004 verified artifact hashes; predictions have11,630 rows ×296 patients."
+    },
+    {
+      "requirement": "Source/anchor/validation/test and diagnostic budgets preserved",
+      "achieved": true,
+      "evidence": "Source600/anchor285/val295/test296 are verified by original feature and practical identity validators.15 source scalers,1,820 anchor scalers,1,080 direct scalers,780 anchor-CV folds checked; direct fallback counts0/6/21. Frozen production selection code restricts feature/label indexing to registered partitions."
+    },
+    {
+      "requirement": "Frozen native384 source heads reused",
+      "achieved": true,
+      "evidence": "All adapter packets refer to unchanged base checkpoint hashes. Three H1/H2 target native control families share one source-only head per target; H3 uses same native weak head for replacement and addition. All4,004 locked artifacts still match after evaluation/report."
+    },
+    {
+      "requirement": "Every registered anchor budget/repeat/heldout input/endpoint covered",
+      "achieved": true,
+      "evidence": "1,163 prediction groups each have exactly seeds11..20; all5/10/20/50 budgets and all three heldout spaces covered; H2 three related ISUP threshold heads;240 pairwise selections are complete-only."
+    },
+    {
+      "requirement": "Actual patient metrics independently checked",
+      "achieved": true,
+      "evidence": "All11,630 replicate AUROC/AP/reference AUROC and all1,469 summary point metrics match independent sklearn calculation; maximum error0. H2 macros also match."
+    },
+    {
+      "requirement": "Paired statistical analysis independently checked",
+      "achieved": true,
+      "evidence": "All53 Holm values recomputed; primary family sizes6/6/2 verified. Four comparisons across H1/H2/H3 independently reproduce full2,000-draw hierarchical CIs and2,000 patient-block permutations."
+    },
+    {
+      "requirement": "Actual final human report exists and all experiments represented",
+      "achieved": true,
+      "evidence": "docs/all_experiments_results.md includes24 historical plus3 practical sections.128 old extension groups/36 scenarios,42 transfers,18 old primary methods,551 new curve cells,18 H2 retention rows and25 displayed effect rows numerically checked."
+    },
+    {
+      "requirement": "Two-sentence descriptions, tables and effect paragraphs",
+      "achieved": true,
+      "evidence": "Every experiment has table/effect text. Exact two-sentence descriptions verified for all27 sections."
+    },
+    {
+      "requirement": "Reporting and original package provenance retained",
+      "achieved": true,
+      "evidence": "All original signed code/config and historical artifact hashes match;15 final source-manifest hashes and report hash verify. The only reviewed-snapshot difference is a separately reviewed wording-only summary.py amendment, documented below."
+    },
+    {
+      "requirement": "Scope and interpretation meet protocol",
+      "achieved": true,
+      "evidence": "Actual report discloses exploratory reused-test scope, input-series budget and diffusion-derived ADC, source600 versus old885, H1/H2 shared conditions and explicit larger H3 role/refit budgets.1,650 H1/H2 prediction rows are bit-identical and are not independent confirmations."
+    }
+  ],
+  "points_and_provenance": {
+    "status": "POINTS_AND_PROVENANCE_PASS",
+    "reviewed_hashes": 43,
+    "selected_records": 1984,
+    "locked_artifacts": 4004,
+    "prediction_rows": 11630,
+    "patients": 296,
+    "groups": 1163,
+    "H1_H2_exact_shared_rows": 1650,
+    "source_base_scalers": 15,
+    "anchor_scalers": 1820,
+    "direct_scalers": 1080,
+    "anchor_cv_folds": 780,
+    "direct_singleclass_fallbacks": {
+      "isup_ge1": 0,
+      "isup_ge2": 6,
+      "isup_ge3": 21
+    },
+    "native_targets_same_head": 3,
+    "role_scores": {
+      "t2w": 0.7101500234411627,
+      "hbv": 0.686122831692452,
+      "adc": 0.7056375996249414
+    },
+    "weak": "hbv",
+    "strong": "t2w"
+  },
+  "statistical_tables": {
+    "status": "TABLES_PASS",
+    "replicate_rows": 11630,
+    "summary_rows": 1469,
+    "effect_rows": 53,
+    "primary_families": {
+      "H1_secondary_pairwise_n20": 3,
+      "H1_secondary_NO_ALIGNMENT_OLD0_n20": 3,
+      "H1_secondary_SHUFFLED_GPA_ADD_LIFT_n20": 3,
+      "H1_secondary_LIFT_n10": 6,
+      "H1_secondary_reduced_n10": 6,
+      "H1_primary_LIFT_n20": 6,
+      "H1_secondary_reduced_n20": 6,
+      "H2_scan_budget15_20": 6,
+      "H2_secondary_macro_n20": 6,
+      "H3_secondary_no_alignment_n20": 2,
+      "H3_native_n20": 2,
+      "H3_secondary_ensemble_n20": 4
+    },
+    "all_point_metrics_max_error": 0,
+    "all_Holm_recomputed": true,
+    "full2000_spotchecks": [
+      {
+        "key": [
+          "H1",
+          "t2w",
+          "20",
+          "complete_two_old",
+          "isup_ge2",
+          "GPA_ADD_LIFT"
+        ],
+        "comparison": "GPA_ADD_LIFT - DIRECT_LR",
+        "full2000_CI": true,
+        "permutation2000": true
+      },
+      {
+        "key": [
+          "H1",
+          "adc",
+          "20",
+          "complete_two_old",
+          "isup_ge2",
+          "GPA_ADD_LIFT"
+        ],
+        "comparison": "GPA_ADD_LIFT - PAIRWISE_ADD_LIFT",
+        "full2000_CI": true,
+        "permutation2000": true
+      },
+      {
+        "key": [
+          "H3",
+          "t2w",
+          "20",
+          "one_old",
+          "isup_ge2",
+          "GPA_ADD_LIFT_ADD"
+        ],
+        "comparison": "GPA_ADD_LIFT_ADD - WEAK_NATIVE384",
+        "full2000_CI": true,
+        "permutation2000": true
+      },
+      {
+        "key": [
+          "H2",
+          "adc",
+          "10",
+          "mixed_one_old",
+          "macro",
+          "GPA_ADD_LIFT"
+        ],
+        "comparison": "GPA_ADD_LIFT - DIRECT_LR",
+        "full2000_CI": true,
+        "permutation2000": true
+      }
+    ],
+    "report_protocol_hashes": true
+  },
+  "human_report": {
+    "status": "HUMAN_REPORT_PASS",
+    "path": "docs/all_experiments_results.md",
+    "report_sha256": "9e3e7cdb58f453f7603e5b4f34f84085a98423b93022db5259d8d77f926181be",
+    "experiment_sections": 27,
+    "old_sections": 24,
+    "new_sections": 3,
+    "old_extension_scenarios": 36,
+    "old_extension_groups_numerically_checked": 128,
+    "old_transfer_groups_numerically_checked": 42,
+    "old_primary_methods_numerically_checked": 18,
+    "new_curve_cells_numerically_checked": 551,
+    "H2_head_retention_rows_numerically_checked": 18,
+    "displayed_effect_rows_numerically_checked": 25,
+    "source_manifest_files": 15,
+    "all_source_manifest_hashes_match": true,
+    "reviewed_snapshot_changed": [
+      "medicalprohrust/practical/summary.py"
+    ],
+    "all42_unchanged_reviewed_hashes_match": true,
+    "all_sections_have_description_table_effect": true
+  },
+  "exact_two_sentence_violations": [],
+  "reviewed_snapshot_changed": [
+    "medicalprohrust/practical/summary.py"
+  ],
+  "reporting_only_amendment": {
+    "diff": "--- reviewed/summary.py\n+++ actual/summary.py\n@@ -74,11 +74,11 @@\n     ),\n     \"trust\": (\n         \"Trust penalty\",\n-        \"Проверили GCPA с ограничением геометрического дрейфа и без него; GPA служит фиксированным ориентиром.\",\n+        \"Проверили GCPA с ограничением геометрического дрейфа и без него. GPA служит фиксированным ориентиром.\",\n     ),\n     \"dimension\": (\n         \"Размерность представлений\",\n-        \"PCA обучали только на train и сравнивали размерности 64/128/384 при тех же семи сочетаниях входов.\",\n+        \"PCA обучали только на train. Размерности 64/128/384 сравнивали при тех же семи сочетаниях входов.\",\n     ),\n     \"spaces\": (\n         \"Два и три пространства\",\n@@ -86,7 +86,7 @@\n     ),\n     \"positions\": (\n         \"Позиционные токены\",\n-        \"Сравнили признаки с анатомической позицией и без неё при одинаковом составе пациентов.\",\n+        \"Сравнили признаки с анатомической позицией и без неё. Состав пациентов одинаковый.\",\n     ),\n     \"slice_levels\": (\n         \"Число сохранённых уровней\",\n@@ -94,15 +94,15 @@\n     ),\n     \"slice_pooling\": (\n         \"Объединение срезов\",\n-        \"Сравнили mean и max pooling до обучения карт и голов.\",\n+        \"Сравнили mean и max pooling до обучения карт и голов. Для каждого варианта карты и головы обучали заново.\",\n     ),\n     \"capacity\": (\n         \"Контроль ёмкости головы\",\n-        \"На RAW/GPA/GCPA обучили сопоставимую MLP-голову, чтобы отделить эффект alignment от ёмкости классификатора.\",\n+        \"На RAW/GPA/GCPA обучили сопоставимую MLP-голову. Это отделяет эффект alignment от ёмкости классификатора.\",\n     ),\n     \"attention_mil\": (\n         \"Attention MIL\",\n-        \"Сравнили обучаемый attention pooling с mean-контролем на тех же замороженных признаках срезов.\",\n+        \"Сравнили обучаемый attention pooling с mean-контролем на тех же замороженных признаках срезов. Метки срезам не присваивались.\",\n     ),\n     \"incomplete_train\": (\n         \"Неполные обследования при обучении\",\n@@ -213,7 +213,7 @@\n \n     lines += section(\n         \"Качество при каждом доступном сочетании\",\n-        \"AUROC рассчитана отдельно для семи наборов входов; это позволяет увидеть, какие добавленные обследования помогают одной и той же системе.\",\n+        \"AUROC рассчитана отдельно для семи наборов входов. Это позволяет увидеть, какие добавленные обследования помогают одной и той же системе.\",\n     )\n     subsets = read_rows(results / \"subset_metrics.csv\")\n     names = list(dict.fromkeys(r[\"available_set\"] for r in subsets))\n@@ -595,7 +595,11 @@\n         \"\",\n         \"Новые методы: GPA_ADD — отдельная заранее обученная малая база d=min(8,n−1); GPA_ADD_FULL — полный 384-D поворот; GPA_ADD_LIFT — малое согласование с восстановлением в 384-D для неизменной полной головы. RIDGE — контроль регрессионного отображения. Метки source уже использованы исходными головами; «0 новых меток» относится только к anchors, а не всему предобучению системы.\",\n         \"\",\n-        \"Головы для новых опытов обучены на source600 до подключения энкодера; это имитация существующей системы, а не изменение старых подписанных моделей train885. H1 и H2 с ISUP ≥2 используют пересекающиеся условия и не являются независимыми подтверждениями одного эффекта.\",\n+        \"Головы для новых опытов обучены на source600 до подключения энкодера; это имитация существующей системы, а не изменение старых подписанных моделей train885. H1 и H2 с ISUP ≥2 используют пересекающиеся условия и не являются независимыми подтверждениями одного эффекта. TARGET_LR_600 — контроль с 600 target-обследованиями, а не конкурент с бюджетом20; он не является гарантированным теоретическим upper bound.\",\n+        \"\",\n+    ]\n+    lines += [\n+        \"У новых опытов CI учитывают повторный отбор пациентов и anchors; перестановочные p условны на наблюдавшихся десяти наборах anchors. Положительный вывод в отчёте требует одновременно CI выше нуля и p Holm <0.05, поэтому отдельное p<0.05 при CI, включающем ноль, не считается устойчивым выигрышем.\",\n         \"\",\n     ]\n     lines += historical_sections()\n",
+    "sha256": "241cf6d30427ff9ecc77016a2b98fef2de5e4a61aca2f06cd08b1a5dd9a1deeb",
+    "independently_accepted": true
+  },
+  "artifact_sha256": {
+    "docs/all_experiments_results.md": "9e3e7cdb58f453f7603e5b4f34f84085a98423b93022db5259d8d77f926181be",
+    "outputs/practical_experiments/pretest_lock.json": "96a9d4df643d26cddc7bb0e45d793adbe2bfb5ee03c96f23ffde8d0dc7eed739",
+    "outputs/practical_experiments/selection.json": "a62923dae9029da21b04f0a384bce1c74e7d169050d764674308be51ac252bf3",
+    "outputs/practical_experiments/results/predictions.npz": "3438368ff084b3f9901e0cebc4bdecdaf66f8666a4f8b6b9db748b016337371b",
+    "outputs/practical_experiments/results/prediction_rows.csv": "379f5263643bee0b3ec05266586ee87eba3e8879db1e9ab9b4b925e4b0cca962",
+    "outputs/practical_experiments/results/predictions.json": "b3611693eeaa3ffff4c30fe5b531319d387a064de64089a4527e09640e36514f",
+    "outputs/practical_experiments/results/summary.csv": "eb42dc91f2d6098b53b0c8f6043843a411ba068d94e0328f684c7ce3637ecc87",
+    "outputs/practical_experiments/results/replicates.csv": "e8f24d0fcf55b51f83050086a094fc92d95ba93784132df0af3353b98855d8b2",
+    "outputs/practical_experiments/results/paired_effects.csv": "397b867e66599207ccf7624f2537a3f84f3716c8978bf83b0e0008d41c776541",
+    "outputs/practical_experiments/results/report_protocol.json": "c11c58bcd72f990854dcb3d73ee178067f1ae725ce4a24087ae4a65eea6996ba",
+    "outputs/practical_experiments/results/all_experiments_report_sources.json": "27a7875a1af1dcac3675bc4d6d370f3a4279c13d947515ffefb6e9758ed898fd",
+    "medicalprohrust/practical/summary.py": "241cf6d30427ff9ecc77016a2b98fef2de5e4a61aca2f06cd08b1a5dd9a1deeb",
+    "scripts/report_all_experiments.py": "4b14c50916bfe3d6b717a55e4f2ac21614eae1e8573261f432a9ac72fd9167ac"
+  },
+  "remaining": [],
+  "limitations": [
+    "New follow-up remains exploratory because validation/test were previously inspected.",
+    "H2 tasks are correlated severity thresholds of one disease; H1/H2 ge2 complete predictions overlap exactly.",
+    "Input bags are not independent physical MRI acquisitions; ADC is diffusion-derived.",
+    "Frozen-code and checkpoint/normalization audits support the registered execution trace; clinical utility or prospective external validation is not established."
+  ],
+  "interpretation": {
+    "H1_CI_positive_and_Holm_significant": 2,
+    "H1_primary_comparisons": 6,
+    "H2_CI_positive_and_Holm_significant": 1,
+    "H2_Holm_significant": 2,
+    "H2_primary_comparisons": 6,
+    "H3_CI_positive_and_Holm_significant": 0,
+    "H3_primary_comparisons": 2,
+    "H2_reference_retention_descriptive_pass": 0,
+    "H2_reference_retention_conditions": 18
+  }
+}

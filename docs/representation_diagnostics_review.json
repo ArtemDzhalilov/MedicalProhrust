@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "max_score": 0,
+  "reviewed_sha256": {
+    "scripts/report_representation_diagnostics.py": "c9603666dc45859cac23fcbec078a30ba4055673c4cc992e489ad4004d6bd40d",
+    "tests/test_representation_diagnostics.py": "e7c95096a3bd3f52d9d8676f278c1bfd6bb8a1b54216c8366c34090910a655e4",
+    "docs/representation_diagnostics.md": "8c5a2643aa9249675354820066ea8cef9fc29aa8cc7b02b09c8dd626ffaed822"
+  },
+  "tests_passed": 6,
+  "test_command": ".venv/bin/python -m pytest -q tests/test_representation_diagnostics.py",
+  "additional_probe": "Synthetic six-patient vectors through actual frozen main GCPA and without-trust GCPA bundles verified same-model GPA scaffold and exact transformed output.",
+  "scope": "Independent source and mathematical review of frozen representation norms, covariance-spectrum entropy/numerical rank, centered linear CKA, same-frozen-GPA-scaffold angular drift, and six ordered cosine patient retrieval pairs with uniform ties/chance. No fitting or diagnosis values in diagnostic metrics; no clinical-performance or pretraining-independence approval.",
+  "approval_channel": "collaboration mailbox messages to /root and /root/fusion_models",
+  "approval_preceded_actual_execution": true,
+  "approval_timestamp_utc": null,
+  "approval_timestamp_note": "The prior approval message preceded execution; its separate wall-clock timestamp was not captured here and is not invented.",
+  "record_written_after_execution": true,
+  "record_written_at_utc": "2026-10-31T14:43:28Z",
+  "checksum_reverified_when_record_written": true,
+  "subsequently_observed_output": {
+    "protocol": "outputs/experiments/results/diagnostics/protocol.json",
+    "representation_rows": 102,
+    "retrieval_rows": 204,
+    "protocol_script_sha256_matches_approval": true
+  },
+  "source_models_locks_gates_modified": false
+}

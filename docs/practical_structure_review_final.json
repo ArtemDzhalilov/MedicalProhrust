@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "project_structure_max_score": 2,
+  "gate_threshold": 3,
+  "reviewed_at": "2026-11-11",
+  "report": "docs/practical_structure_review_final.md",
+  "scope": "Fresh independent project structure, contract, provenance and runtime review after exact matching stage1 PASS0; no clinical training/evaluation",
+  "stage1_review": "docs/practical_paper_review_round2.json",
+  "stage1_status": "PASS",
+  "stage1_paper_content_max_score": 0,
+  "stage1_exact_hashes_current": true,
+  "reviewed_sha256": {
+    "AGENTS.md": "8e66b03a720f48650ae3f8dd2e39cb106cf511d58f5be8c40954d73beadbab15",
+    "configs/experiment_execution.json": "f4dc9298b291bca2a79740bc5a5d7689c83d72d1125a9b06f4d98ab4f425c7c9",
+    "configs/experiment_suite.json": "942f2cac7036eb607e829581c2645ef9f5e57da45cbc1ffac7207dddeab48df1",
+    "configs/practical_experiments.json": "15078e128bb2c85089b25a818f9df12dfa552211a15b1d222a64a7fa66cbed48",
+    "configs/quality_stress.json": "a2b361e395ae89edc4f50c0f7d03a141df56c3dcf56f0a749ab1c8f83e757e9b",
+    "data/model_sources/multiway_alignment/LICENSE": "c2dbe82150382ff041a9859f889808963e7606ebadbacf269d025abb381da624",
+    "data/model_sources/multiway_alignment/alignment.yaml": "fab79c7553854f62ef22794c2e7b3b5b10a23e3b18b1b39d72984eb1a8992118",
+    "data/model_sources/multiway_alignment/gpa.py": "15a2fcb2e7980f168e0fc7f329880b82ff34451e9120575cc9bc391611072c11",
+    "docs/experiment_results_2026-10-31.md": "f33b510da92142430fba51f9c729525ceaf0ec60d88b16f33d30df5c9fd44946",
+    "docs/onboarding_mapping.md": "67b53cdcdd337a42d041366a05e050c5552a2df534c82044974248401b15701d",
+    "docs/practical_experiments_protocol.md": "9af86bb90024170dbd63ed388b84287e251702fbe7aa4172748d513092f38ef9",
+    "docs/practical_paper_review_round2.json": "3766086da375087b3c0a5efc2d3edc0037610908213ccbedf5d835ecc78043c1",
+    "medicalprohrust/experiments/__init__.py": "4ef5210e3a242c82ebbe68eef0aec488669aa29ee9a931deee503c1b50445665",
+    "medicalprohrust/experiments/alignment.py": "91a40c38b7718f60574eff8ba312457ef07e90c2c94f7eb1efe3c7dcfc30067b",
+    "medicalprohrust/experiments/alignment_cache.py": "64218b7fb35543805585993b05218f404f7f87acf117daa07f52d56db5292f44",
+    "medicalprohrust/experiments/classical.py": "344e637c9d61a5bcf0049bb304bb453567e6b25f442cd60e511dda086e0672d0",
+    "medicalprohrust/experiments/core.py": "ee6e9139810cb03e42ab7b9b38baeece98fffc89aca6e067d098616cfedd5ede",
+    "medicalprohrust/experiments/data.py": "72e93ff9e9182b66e81823b109d1791c9b330039a2b9c9071f6b1b7471499588",
+    "medicalprohrust/experiments/extensions.py": "350c696542ca773dd6f24898c0c1d80ee250235fe24c36743bcfdc22b252d1ef",
+    "medicalprohrust/experiments/features.py": "27321f7d35ff45a583f676e39f51ae37bccc12c0a991dbed86362c53f24795e6",
+    "medicalprohrust/experiments/fusion.py": "f35f3b7f7d4701aa9e69cb85bbcad924406cd58c6e6c6350487ec47b672dfd9d",
+    "medicalprohrust/experiments/metrics.py": "555f2da55e97d928faf13a2e3f098b9e4d32ec79be3315b452d1243ea7b7fcc9",
+    "medicalprohrust/experiments/neural_runner.py": "6b9111ee2250cd79e73eb03d8700b6f207ca9ec2900ee38ba4bed143b7cb8152",
+    "medicalprohrust/experiments/quality_stress.py": "1a4da686a564492c056c8ad3450707088f432868196910452663fc48b1b30de3",
+    "medicalprohrust/experiments/runner.py": "21cd42478bdb372118a2972b1ced7f61a22bde5a6cd5b6c8382f49d1b75bfc46",
+    "medicalprohrust/experiments/secondary_reports.py": "9089f8aa865e0e603da563373060f4450012d91f38a2a906100b7d244fbcbbd6",
+    "medicalprohrust/practical/__init__.py": "17853cb19042967ed474fce4b50ce6cfbe46e9f35bc2003e4f8812559c8a2481",
+    "medicalprohrust/practical/data.py": "603ccc2d86dc6e862217f39c347aaf8f161947296f82ea923e18b66c6394ad4c",
+    "medicalprohrust/practical/onboarding.py": "05fc86b4ba8786a61cdb8424a46ef40532c13281b331386f4979a83762645a69",
+    "medicalprohrust/practical/runner.py": "46559403b0c5f66216cf08f5c4f02268fadd3c193249d46b858d53a591267ce5",
+    "medicalprohrust/practical/statistics.py": "3e51b999497fba48016cb59aa9043dbba9aa9b231d4470e0381103fd16ec1e1f",
+    "medicalprohrust/practical/summary.py": "8bfdaea9318f15f31b0ccea844f0fd33144865b468b9dfd50a98fcf42cacc474",
+    "pyproject.toml": "c9b116fa3d51b441f73b2286e805cd240dee99e236c9bd8dddbd567f77f6f8de",
+    "requirements-dev.txt": "482d580658577d19213d3b4a59c21bf4a207853e14e37fe5c7eb54440dc9ae39",
+    "requirements-experiments.txt": "54ffb174686072a7ee102fcbbf0cb0c4679543c39ceede1ea3acfbb92845b0e6",
+    "requirements-models.txt": "96df305457ef8de6de59aa93407b290d00d66ba8cf00734a8472c5b8ad16baa1",
+    "requirements.txt": "39d90990e3cea0f78d7034ad7e89eff75c13b4e24d2ed9f294fe125f71fbd5fa",
+    "scripts/report_all_experiments.py": "4b14c50916bfe3d6b717a55e4f2ac21614eae1e8573261f432a9ac72fd9167ac",
+    "scripts/run_practical_experiments.py": "8447e3f6f0790aa7d7962168db3883d1efc3c22e9bd631befccc42d87b38b490",
+    "tests/test_onboarding.py": "a2d2fb403a8d74c5923ff28df7798217ac0cb5876cd4c01f79cbab1943df9d77",
+    "tests/test_practical_data.py": "978525fe861929c1031a51559f0fece417d0a43e98333d69fd99e9d9e5664807",
+    "tests/test_practical_runner.py": "ba4397b86829f6a735b39a3b0edaba35906f1a799be4f3e437a745a9c4fd0688",
+    "tests/test_practical_statistics.py": "4e18dcac5f2e68639959173cda0b1b5494eb6758959c03368254b03059782099"
+  },
+  "findings": [
+    {
+      "id": "S1",
+      "score": 2,
+      "blocking": false,
+      "locations": [
+        "medicalprohrust/practical/runner.py:36-44",
+        "medicalprohrust/practical/summary.py:570-623",
+        "scripts/report_all_experiments.py:1-11"
+      ],
+      "title": "Final human renderer is reviewed separately from the frozen estimator lifecycle",
+      "detail": "The automatic select/lock/evaluate/report code hash set covers practical data, onboarding, runner, statistics and selection CLI, plus the separate data fingerprint covers config and inputs. The final human renderer and its CLI are not in that automatic set and read derived CSVs without revalidating report_protocol.json. This does not change selected models or inferential statistics. Their exact current hashes are included in this review; the required completion audit must verify them and the rendered source manifest against the actual locked outputs before delivery.",
+      "remediation_required_before_clinical_run": false
+    }
+  ],
+  "verified_contracts": [
+    {
+      "contract": "CLI and authorization gate",
+      "locations": [
+        "scripts/run_practical_experiments.py:13-31",
+        "medicalprohrust/practical/runner.py:75-86",
+        "medicalprohrust/practical/runner.py:357-361"
+      ],
+      "result": "PASS",
+      "detail": "select and lock verify both review scores and exact required runtime/config digests before model fitting; evaluate and report require the resulting lock. Independent direct production-gate checks accepted matching hashes and rejected score4/statistics mutation."
+    },
+    {
+      "contract": "Native old package boundary",
+      "locations": [
+        "medicalprohrust/practical/data.py:154-162",
+        "medicalprohrust/experiments/runner.py:575-590"
+      ],
+      "result": "PASS",
+      "detail": "build_practical_data reuses original verified extraction and original lock validator. All17 signed old code/config files currently match original lock. No legacy modules or signed artifacts were edited in this review."
+    },
+    {
+      "contract": "Patient/data contract",
+      "locations": [
+        "medicalprohrust/practical/data.py:24-84",
+        "medicalprohrust/practical/data.py:107-126",
+        "medicalprohrust/practical/data.py:154-213"
+      ],
+      "result": "PASS",
+      "detail": "Exact patient/study ISUP join preserves original ge2 labels. Diagnosis-independent source600/anchor285 split and nested5/10/20/50 draws preserve val295/test296 and shared anchor IDs/assignments. Model features are patient-pooled feature coordinates; identifiers, centers and grades remain outside predictive inputs."
+    },
+    {
+      "contract": "Source-only frozen head",
+      "locations": [
+        "medicalprohrust/practical/runner.py:227-264",
+        "medicalprohrust/practical/runner.py:405-450",
+        "medicalprohrust/practical/runner.py:842-874"
+      ],
+      "result": "PASS",
+      "detail": "Source-only old-view base and three existing heads are saved once, hashed and reused by native FULL/LIFT/RIDGE/pairwise adapters. Anchors fit new scaler/map only. Packet restoration clones a frozen base; H2 applies existing heads after a single fit. Reduced-head variants have separate bases and explicit reference dimensions."
+    },
+    {
+      "contract": "Budgets and H3 roles",
+      "locations": [
+        "medicalprohrust/practical/runner.py:514-665",
+        "medicalprohrust/practical/runner.py:853-860",
+        "medicalprohrust/practical/runner.py:1271-1279",
+        "configs/practical_experiments.json",
+        "docs/practical_experiments_protocol.md"
+      ],
+      "result": "PASS",
+      "detail": "H3 roles use source/validation probes only; native384 weak head is shared by replacement/addition. Larger refit and weighted-ensemble budgets are disclosed. H2 primary n5 complete15/n10 mixed20 input-bag conditions and diffusion-derived ADC caveat agree with protocol. Direct supervised heads use n extra anchor diagnoses with fold-local CV and explicit Laplace fallback, without retries."
+    },
+    {
+      "contract": "Resume, paths and lock",
+      "locations": [
+        "medicalprohrust/practical/runner.py:47-64",
+        "medicalprohrust/practical/runner.py:227-264",
+        "medicalprohrust/practical/runner.py:330-354",
+        "medicalprohrust/practical/runner.py:673-754"
+      ],
+      "result": "PASS",
+      "detail": "Output root confinement rejects old experiment directory. Source bases and selected artifacts validate fingerprint/spec and payload hashes on resume. Lock requires exact1984 IDs, no duplicates, hashes selected payloads and all relevant stored base/receipt JSON/joblib artifacts; evaluation validates lock before and after writing predictions."
+    },
+    {
+      "contract": "Expected matrix",
+      "locations": [
+        "medicalprohrust/practical/runner.py:267-298",
+        "medicalprohrust/practical/runner.py:735-754"
+      ],
+      "result": "PASS",
+      "detail": "Independent production expected_record_ids call with registered config gave1984 records and240 pairwise records, all complete_two_old. Pairwise methods share native384 bases and use old0 only. No mixed pairwise rows are registered."
+    },
+    {
+      "contract": "Paired inference",
+      "locations": [
+        "medicalprohrust/practical/statistics.py:10-106",
+        "medicalprohrust/practical/runner.py:1171-1464",
+        "medicalprohrust/experiments/metrics.py:66-103"
+      ],
+      "result": "PASS",
+      "detail": "Metrics are computed per fitted anchor replicate then averaged. Shared center x ISUP patient bootstrap blocks and shared anchor-repeat weights preserve comparisons across methods/heads; patient swap blocks are shared across every repeat/head. Production report requires primary families6/6/2 and exact repeat IDs; Holm is within predeclared family. Noninferiority is explicitly descriptive/unadjusted."
+    },
+    {
+      "contract": "Final report contract",
+      "locations": [
+        "medicalprohrust/practical/summary.py:126-623"
+      ],
+      "result": "PASS",
+      "detail": "Historical rendering executed read-only and returned24 experiment sections. New renderer requires all H1/H2/H3 metrics, macro H2 curves,18 primary per-head H2 rows and paired effect families; each experiment has two-sentence description, metric table and scoped effect text. Actual new results and final file do not yet exist and must be audited after execution."
+    }
+  ],
+  "executed_checks": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/test_onboarding.py tests/test_practical_runner.py tests/test_practical_data.py tests/test_practical_statistics.py",
+      "result": "46 passed in7.84s"
+    },
+    {
+      "command": ".venv/bin/ruff check medicalprohrust/practical scripts/run_practical_experiments.py scripts/report_all_experiments.py tests/test_onboarding.py tests/test_practical_data.py tests/test_practical_runner.py tests/test_practical_statistics.py",
+      "result": "All checks passed"
+    },
+    {
+      "command": "Independent in-process production registry/gate/path/signed-old-hash/historical-render checks",
+      "result": "PASS"
+    }
+  ],
+  "tests_passed": 46,
+  "independent_checks": {
+    "expected_selection_records": 1984,
+    "pairwise_complete_only_records": 240,
+    "review_gate_accept_matching": true,
+    "review_gate_reject_score4": true,
+    "review_gate_reject_changed_statistics": true,
+    "old_output_path_rejected": true,
+    "signed_old_files": 17,
+    "signed_old_changed": [],
+    "historical_sections_rendered": 24
+  },
+  "test_coverage_scope": "Synthetic fixtures exercise real production _select/create_lock/evaluate/report/resume paths and real FrozenUniverse/heads, with fake clinical cohort and gate/protocol writer patched only for temporary test isolation; independent direct checks additionally exercised real review gate. Native384 real LR head coefficient/prediction and packet checks complement reduced end-to-end tests. Clinical-size fitting and actual final human report remain unexecuted.",
+  "clinical_fitting_or_evaluation_performed": false,
+  "implementation_files_edited": false,
+  "required_remediation": [],
+  "remaining_gates": [
+    "Root must create a matching combined gate file containing both independent scores and exact reviewed hashes before clinical select.",
+    "Only then perform clinical select/lock/evaluate/report under frozen estimator/statistics/config.",
+    "Independent completion audit must check1984 selected records, actual prediction/summary/effect tables and families6/6/2, final report source manifest and this review snapshot including the human renderer before delivery."
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "status": "registered_before_new_clinical_training_and_evaluation",
+  "date": "2026-11-11",
+  "campaign": "practical_procrustes_hypotheses",
+  "original_protocol": "configs/experiment_suite.json",
+  "original_lock": "outputs/experiments/pretest_lock.json",
+  "original_test_already_examined": true,
+  "inference_scope": "exploratory follow-up on the same fixed PI-CAI cohort, not independent confirmatory validation",
+  "features_directory": "outputs/features",
+  "feature_mode": "positions",
+  "primary_embedding_dimension": 384,
+  "secondary_embedding_dimension": 16,
+  "secondary_dimension_anchor_budgets": [
+    20,
+    50
+  ],
+  "secondary_dimension_status": "registered predefined GPA_ADD16 for H1/H2 anchor budgets20/50 only; not part of primary tests",
+  "clinical_metadata": "data/picai_metadata/marksheet.csv",
+  "clinical_metadata_commit_file": "data/picai_metadata/labels_commit.json",
+  "clinical_metadata_commit": "ce4a4723d7c46d882a6cbaacb40ed6c4be86282f",
+  "endpoints": {
+    "isup_ge1": {
+      "field": "case_ISUP",
+      "threshold": 1,
+      "description": "case_ISUP >=1 versus <1"
+    },
+    "isup_ge2": {
+      "field": "case_ISUP",
+      "threshold": 2,
+      "description": "case_ISUP >=2 versus <2; original csPCa endpoint"
+    },
+    "isup_ge3": {
+      "field": "case_ISUP",
+      "threshold": 3,
+      "description": "case_ISUP >=3 versus <3"
+    }
+  },
+  "primary_endpoint": "isup_ge2",
+  "endpoint_scope": "Three correlated severity thresholds of the same prostate disease, not three different diseases or independent annotations",
+  "sequences": [
+    "t2w",
+    "hbv",
+    "adc"
+  ],
+  "partition": {
+    "source_patients": 600,
+    "anchor_pool_patients": 285,
+    "validation_patients": 295,
+    "test_patients": 296,
+    "source_original_split": "train",
+    "split_seed": 20261111,
+    "selection": "Permute the 885 original train row indices without labels/centers; first600 source, remaining285 anchor pool; retain canonical cohort order within source/pool"
+  },
+  "anchor_budgets": [
+    5,
+    10,
+    20,
+    50
+  ],
+  "repeat_seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "anchor_sampling": "Seeded permutation of the same anchor pool; exact nested prefixes; no label balancing, retries, or replacement",
+  "mixed_old_assignment": "Alternate the two non-heldout sequence indices by anchor ordinal, independently of labels; preserve assignments along all nested prefixes",
+  "hypotheses": {
+    "H1": {
+      "description": "Attach a previously heldout sequence encoder to a base universe fit on two old sequences; keep the original base head fixed",
+      "endpoints": [
+        "isup_ge2"
+      ],
+      "heldout_spaces": [
+        0,
+        1,
+        2
+      ],
+      "calibration_views": "new sequence plus both old sequences on each anchor patient",
+      "source_universe": "Only the two nonheldout sequences of the600 source patients before any target anchors are used",
+      "target_labels_for_alignment": 0
+    },
+    "H2": {
+      "description": "Reuse one target-to-base alignment across three related endpoint heads, comparing complete versus mixed-old anchor acquisition",
+      "endpoints": [
+        "isup_ge1",
+        "isup_ge2",
+        "isup_ge3"
+      ],
+      "heldout_spaces": [
+        0,
+        1,
+        2
+      ],
+      "calibration_views": [
+        "complete_two_old",
+        "mixed_one_old"
+      ],
+      "alignment_refit_per_endpoint": false,
+      "target_labels_for_alignment": 0,
+      "scan_accounting": "n patients: complete=3n sequence acquisitions; mixed=2n; mixedn20=20new+20old=40 versus60complete. Incremental new acquisitions=20 only if old sequences already exist",
+      "primary_acquisition_conditions": [
+        {
+          "n": 5,
+          "anchor_regime": "complete_two_old",
+          "total_sequence_acquisitions": 15
+        },
+        {
+          "n": 10,
+          "anchor_regime": "mixed_one_old",
+          "total_sequence_acquisitions": 20
+        }
+      ],
+      "primary_comparison_family": "LIFT versus DIRECT_LR macro three heads; 3targets x {n5complete15scans,n10mixed20scans}; Holm6",
+      "n20_status": "secondary:20pairedpatients=60complete or40mixed scans, not15–20total"
+    },
+    "H3": {
+      "description": "Rank stronger/weaker sequences using source validation unimodal probes only; test replacement/addition with fixed head versus explicitly refitted head",
+      "endpoints": [
+        "isup_ge2"
+      ],
+      "sequence_order_selection": "source validation AUROC, deterministic t2w/hbv/adc index tie break",
+      "head_policies": [
+        "fixed_base_head",
+        "source_only_head_refit"
+      ],
+      "target_test_rank_selection": false,
+      "base": "M=1, the source-validation-selected weakest sequence only",
+      "role_selection_budget": "All three sequence probes may use source600 training labels and295 validation labels to select roles; this is disclosed and differs from H1/H2 heldout-source restrictions"
+    }
+  },
+  "constraints": [
+    "No source-universe fit, source standardizer or source PCA uses the heldout sequence",
+    "Heldout-sequence normalization/projection fitting uses only the n anchors; data-independent target projections must be declared",
+    "New protocol and review gate precede any new test metric evaluation",
+    "Same patient partition, nested anchor identities and mixed assignments across all hypotheses/endpoints",
+    "Anchor-free alignment uses zero additional diagnostic labels; direct target LR uses n additional anchor-patient labels and must disclose the distinct budget",
+    "Do not reshuffle or discard single-class anchor sets; use an explicitly flagged constant Laplace-prevalence predictor for direct supervised fits, and report fallback counts",
+    "One case_ISUP annotation creates all three threshold labels; do not count three independent annotations per patient",
+    "Fixed base heads are never silently retrained after introducing a new encoder",
+    "Common geometry preparation already used all stored sequences; scan-budget simulations do not validate acquisition/preprocessing with truly missing scans"
+  ],
+  "metrics": {
+    "primary": "patient AUROC of each heldout target under fixed source head",
+    "secondary": [
+      "AUPRC",
+      "source quality preservation",
+      "paired AUROC differences versus matched no-alignment and Procrustes controls",
+      "anchor repeat variation",
+      "single-class anchor failure counts"
+    ],
+    "uncertainty_unit": "Patient blocks and repeated anchor draws must remain distinct; do not treat repeated predictions as independent patients"
+  },
+  "outputs": "outputs/practical_experiments",
+  "dimension_policy": "Primary GPA_ADD_LIFT retains the existing384-dimensional head; its anchor latent dimension=min(8,n-1). Separately trained reduced-universe heads use min(8,n-1), and are secondary.",
+  "full_dimension_reference": "GPA_ADD_FULL is an underidentified384-dimensional target map reference at these anchor counts; same existing384-dimensional head as GPA_ADD_LIFT and RIDGE_ADD_FULL",
+  "direct_target_supervised_policy": {
+    "regularization_C": 1.0,
+    "minimum_class_count_for_CV": 2,
+    "single_class_policy": "constant Laplace prevalence (positive_count+1)/(n+2); no resampling; record explicit fallback",
+    "additional_diagnostic_annotations": "n anchor-patient case_ISUP grades for target LR; alignment requires0",
+    "CV_folds": "min(3,minimum_anchor_class_count) when minimum>=2; otherwise fixed C1",
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "knn_neighbors": 3,
+    "target_validation_labels_used": false
+  },
+  "secondary_dimension_hypotheses": [
+    "H1",
+    "H2"
+  ],
+  "source_head_C_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "primary_classifier_dimension": 384,
+  "primary_anchor_dimension_ceiling": 8,
+  "primary_H1_method": "GPA_ADD_LIFT",
+  "primary_H1_anchor_budget": 20,
+  "primary_H1_comparisons": [
+    "direct_target_LR",
+    "direct_target_KNN3"
+  ],
+  "same_full_head_controls": [
+    "GPA_ADD_FULL",
+    "GPA_ADD_LIFT",
+    "RIDGE_ADD_FULL"
+  ],
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 20261111,
+  "hierarchical_anchor_repeat_resampling": true,
+  "patient_bootstrap_strata": "center by ISUP0/1/2/3plus",
+  "noninferiority_margin": 0.03,
+  "noninferiority_scope": "Descriptive paired 95% CI only, uncorrected across18heads; no familywise noninferiority claim",
+  "primary_families": {
+    "H1_primary_LIFT_n20": 6,
+    "H2_scan_budget15_20": 6,
+    "H3_native_n20": 2
+  },
+  "p_value_method": "Two-sided patient-block prediction swaps shared across all fitted anchor replicates and endpoint heads; plus-one Monte Carlo p, Holm within each predeclared family",
+  "primary_H3_reference": "WEAK_NATIVE384; same native384 source600 head used by GPA_ADD_LIFT_REPLACE/ADD",
+  "no_alignment_control": "NO_ALIGNMENT_OLD0: anchor-only new scaler then existing old-view0 source rotation, no new target map; existing base GPA retained",
+  "shuffle_control": "SHUFFLED_GPA_ADD_LIFT atn20: diagnosis-independent derangement of new anchor patient correspondences",
+  "strict_new_target_scan_budget_H3": false,
+  "H3_role_selection_budget": "600source+295validationpatients times3sequence candidates; fixed before test",
+  "new_heads_scope": "Source600 heads fitted before onboarding, native384 same checkpoint shared FULL/LIFT/RIDGE_FULL; original signed source885 models untouched",
+  "secondary_families": [
+    "H1_secondary_LIFT_n10",
+    "H1_secondary_reduced_n10",
+    "H1_secondary_reduced_n20",
+    "H1_secondary_NO_ALIGNMENT_OLD0_n20",
+    "H1_secondary_SHUFFLED_GPA_ADD_LIFT_n20",
+    "H2_secondary_macro_n20",
+    "H3_secondary_no_alignment_n20",
+    "H3_secondary_ensemble_n20",
+    "H1_secondary_pairwise_n20"
+  ],
+  "pairwise_controls": {
+    "methods": [
+      "PAIRWISE_ADD_FULL",
+      "PAIRWISE_ADD_LIFT"
+    ],
+    "hypotheses": [
+      "H1",
+      "H2"
+    ],
+    "anchor_regimes": [
+      "complete_two_old"
+    ],
+    "target_labels_used": 0,
+    "used_anchor_sequence_acquisitions": "2n (new+old0); collected complete condition3n",
+    "FULL": "Fit direct orthogonal target-standardized to old0-standardized; compose with frozen old0-to-universe rotation; same native384 head",
+    "LIFT": "Fixed SAMEsource-common PCA as sharedLIFT; use only old0 anchor reference at same rank then reconstruct384; isolates one-old versus mean-old anchors",
+    "source_head_refit": false
+  },
+  "budget_unit": "patient-sequence input bags (5retained2Dslices each), not independent physical acquisitions or clinical scan costs",
+  "ADC_budget_caveat": "ADC is diffusion-derived. Counting HBV and ADC as2 inputspaces does not imply2 independent scanner acquisitions. Physical acquisition cost not estimated."
+}
