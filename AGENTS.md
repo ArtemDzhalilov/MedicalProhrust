@@ -4,12 +4,16 @@
 
 MedicalProhrust investigates alignment of separately specialized, frozen medical
 image encoders using [Multi-way Representation Alignment](https://arxiv.org/html/2602.06205v2).
-The user selected **PI-CAI**, replacing BUS-CoT. Three spaces represent prostate
+The dataset is **PI-CAI**. Three spaces represent prostate
 MRI T2W, high-b-value DWI/HBV, and ADC. ADC is diffusion-derived, not an independent
 physical imaging modality. The endpoint is clinically significant prostate cancer
 (ISUP >=2), versus benign/indolent findings.
 
 ## Dataset Protocol
+
+**PI-CAI is the only dataset in scope.** Use only PI-CAI for all new runs,
+training, tuning and evaluation. Do not add, download or run experiments on any
+other dataset. Keep reports, scripts and derived artifacts scoped to PI-CAI.
 
 Use the [pinned public release](https://zenodo.org/records/6624726) and pinned
 `picai_labels` clinical metadata. The source describes 1,500 studies/1,476 patients.
@@ -23,15 +27,15 @@ Preserve float32 MRI values in compressed NumPy archives. Spatial resampling usi
 physical coordinates is not motion or distortion correction. Missing a lesion
 in sparse slices is possible: diagnosis labels belong to patient bags, not slices.
 Verified output: 1,476 patients, 22,140 slices, approximately 3.25 GB; train/val/test
-885/295/296 patients. Legacy BUS-CoT imaging was removed, freeing about 8.85 GB.
+885/295/296 patients.
 Read actual reports before making further verification claims.
 
 ## Structure & Commands
 
-- `scripts/`: preparation and verification; previous BUS-CoT scripts are historical.
+- `scripts/`: preparation and verification.
 - `tests/`: meaningful selection, geometry, integrity and leakage checks.
 - `configs/`: current experiment protocol.
-- `docs/`: preparation reports and earlier dataset-selection evidence.
+- `docs/`: PI-CAI preparation reports and protocols.
 - `data/`, `outputs/`: ignored images, metadata, manifests and QA.
 
 After cloning, follow [the data and artifact setup guide](docs/restore_artifacts.md)

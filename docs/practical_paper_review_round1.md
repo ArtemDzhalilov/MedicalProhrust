@@ -6,8 +6,7 @@ partial review. Exact reviewed SHA256 values are in the companion JSON.
 
 The original paper [Section 4.2.2 and Appendix A.2](https://arxiv.org/html/2602.06205v2#A2)
 adds a new model with one fitted orthogonal map while keeping the previous maps
-fixed. This review checks that transferable mechanism, not reproduction of the
-paper's CIFAR experiment or its directed-transfer aggregate.
+fixed. This review checks the mapping on PI-CAI.
 
 `fit_new` computes an observed-old consensus in the existing coordinates and fits
 `SVD(new.T @ reference)` with the correct row-vector orientation

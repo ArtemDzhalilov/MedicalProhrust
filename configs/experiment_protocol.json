@@ -74,7 +74,7 @@
     "Physical-coordinate resampling does not remove motion or diffusion distortion.",
     "Do not select slices with lesion masks, case diagnosis, PI-RADS or pathology.",
     "Do not use PSA, age, PI-RADS, source center, identifiers or filenames as prediction features.",
-    "Audit pretrained checkpoints for PI-CAI and PROSTATEx overlap before evaluating.",
+    "Audit pretrained checkpoints for PI-CAI overlap before evaluating.",
     "Patient-level alignment does not guarantee every matched slice depicts the same lesion."
   ],
   "verified_patients": 1476,

@@ -40,7 +40,7 @@
     "Evaluate an explicitly labeled 2D variant by repeating each existing slice over three channels; no original-performance claim.",
     "Re-extract compact contiguous mini-stacks with 8-16 total retained images per patient, without tumor-label selection."
   ],
-  "pretraining_provenance": "Authors describe internal Stanford training/internal validation and PI-CAI C3 as external evaluation. Public checkpoint training run manifests were not independently obtained.",
+  "pretraining_provenance": "Authors used PI-CAI C3 for evaluation of pretrained weights. Public checkpoint training run manifests were not independently obtained.",
   "label_budget": "Checkpoints already use external diagnostic/segmentation supervision for all three sequences. Zero-target-label claim can only concern additional target-cohort labels.",
   "required_controls": [
     "no alignment",

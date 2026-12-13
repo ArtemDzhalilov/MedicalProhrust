@@ -1,4 +1,4 @@
-"""Build 15 label-independent MRI slices per PI-CAI patient via selective ZIP ranges."""
+"""Prepare label-independent PI-CAI slices from all series or one available series."""
 
 import argparse
 import csv
@@ -9,6 +9,7 @@ import tempfile
 import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -88,11 +89,65 @@ def reference_grid(image):
     return reference
 
 
-def resample_study(images):
-    reference = reference_grid(images["t2w"])
+def axial_grid_deviation_mm(first, second):
+    """Maximum corner displacement over the two grids' common in-plane extent."""
+    first_spacing = np.asarray(first.GetSpacing())
+    second_spacing = np.asarray(second.GetSpacing())
+    first_extent = first_spacing * (np.asarray(first.GetSize()) - 1)
+    second_extent = second_spacing * (np.asarray(second.GetSize()) - 1)
+    xy_extent = np.minimum(first_extent[:2], second_extent[:2])
+    corners = np.array(list(product((0.0, xy_extent[0]), (0.0, xy_extent[1]), (0.0, 1.0))))
+    first_offsets = corners * [1.0, 1.0, first_extent[2]]
+    second_offsets = corners * [1.0, 1.0, second_extent[2]]
+    first_points = (
+        np.asarray(first.GetOrigin()) + first_offsets @ np.reshape(first.GetDirection(), (3, 3)).T
+    )
+    second_points = (
+        np.asarray(second.GetOrigin())
+        + second_offsets @ np.reshape(second.GetDirection(), (3, 3)).T
+    )
+    return float(np.linalg.norm(first_points - second_points, axis=1).max())
+
+
+def same_axial_planes(first, second):
+    """Allow submillimetre header differences without shifting an axial index."""
+    return (
+        first.GetDimension() == second.GetDimension() == 3
+        and first.GetSize()[2] == second.GetSize()[2]
+        and axial_grid_deviation_mm(first, second) <= 0.1
+    )
+
+
+def same_grid(first, second):
+    return (
+        first.GetSize() == second.GetSize()
+        and np.allclose(first.GetSpacing(), second.GetSpacing(), atol=1e-4, rtol=0)
+        and same_axial_planes(first, second)
+    )
+
+
+def prostate_planes(mask, image):
+    if not same_grid(mask, image):
+        raise ValueError("Prostate mask is not on the native series grid")
+    values = sitk.GetArrayViewFromImage(mask)
+    if values.ndim != 3 or not np.isin(values, (0, 1)).all() or not values.any():
+        raise ValueError("Expected a nonempty binary prostate mask")
+    return (values == 1).any(axis=(1, 2))
+
+
+def resample_study(images, *, series=None, prostate_mask=None):
+    """Use the declared series alone, or reproduce the historical common grid."""
+    if series is not None and series not in MODALITIES:
+        raise ValueError(f"Unknown PI-CAI series: {series}")
+    modalities = MODALITIES if series is None else (series,)
+    if prostate_mask is not None and series is None:
+        raise ValueError("Prostate-based selection requires one declared series")
+    source = images["t2w" if series is None else series]
+    reference = reference_grid(source)
+    prostate = None if prostate_mask is None else prostate_planes(prostate_mask, source)
     values, supports = [], []
     geometry = {}
-    for modality in MODALITIES:
+    for modality in modalities:
         image = images[modality]
         if image.GetNumberOfComponentsPerPixel() != 1:
             raise ValueError("Expected scalar MRI values")
@@ -126,11 +181,17 @@ def resample_study(images):
         # A completely constant acquisition plane is unusable, regardless of
         # diagnosis. Retain five distinct nonconstant levels, without masks.
         levels = choose_levels(support, informative)
+    prostate_fallback = False
+    if prostate is not None:
+        eligible = prostate & informative & (support[0].mean(axis=(1, 2)) >= 0.25)
+        prostate_fallback = np.count_nonzero(eligible) < len(LEVEL_QUANTILES)
+        if not prostate_fallback:
+            levels = choose_levels(support, eligible)
     result = values[:, levels]
     valid = support[:, levels].astype(np.uint8)
     if not np.isfinite(result).all():
         raise ValueError("Nonfinite resampled image")
-    for m in range(3):
+    for m in range(len(modalities)):
         for j in range(5):
             pixels = result[m, j][valid[m, j].astype(bool)]
             if not len(pixels) or float(np.ptp(pixels)) <= 0:
@@ -147,6 +208,12 @@ def resample_study(images):
             reference.TransformIndexToPhysicalPoint((SIZE // 2, SIZE // 2, int(z))) for z in levels
         ],
     )
+    if series is not None:
+        grid["reference_series"] = series
+        grid["z_indices"] = grid.pop("t2_z_indices")
+    if prostate is not None:
+        grid["prostate_plane_indices"] = np.flatnonzero(prostate).tolist()
+        grid["prostate_selection_fallback"] = bool(prostate_fallback)
     return result, valid, geometry, grid
 
 
@@ -158,7 +225,7 @@ def summarize(rows):
     return dict(
         patients=len(rows),
         examinations=len(rows),
-        images=15 * len(rows),
+        images=sum(row["images"] for row in rows),
         labels=dict(Counter(row["label"] for row in rows)),
         centers=dict(Counter(row["center"] for row in rows)),
     )
@@ -184,18 +251,35 @@ def generate_preview(row, images, valid):
     canvas.save(folder / f"{row['patient_id']}.jpg", quality=90)
 
 
-def process_patient(row, entries, indexes, preview=False):
+def output_directory(series, prostate_masks):
+    if series is None:
+        return OUTPUT
+    suffix = "_prostate" if prostate_masks is not None else ""
+    return OUTPUT.parent / f"picai_single_{series}{suffix}"
+
+
+def process_patient(row, entries, indexes, preview=False, *, series=None, prostate_masks=None):
+    modalities = MODALITIES if series is None else (series,)
+    output = output_directory(series, prostate_masks)
     patient, study = row["patient_id"], row["study_id"]
-    destination = OUTPUT / "patients" / f"{patient}_{study}.npz"
-    receipt_path = OUTPUT / "receipts" / f"{patient}_{study}.json"
+    mask_path = None if prostate_masks is None else prostate_masks / f"{patient}_{study}.nii.gz"
+    mask_hash = None if mask_path is None else hashlib.sha256(mask_path.read_bytes()).hexdigest()
+    destination = output / "patients" / f"{patient}_{study}.npz"
+    receipt_path = output / "receipts" / f"{patient}_{study}.json"
     if receipt_path.exists() and destination.exists():
         receipt = json.loads(receipt_path.read_text())
+        if receipt.get("prostate_mask_sha256") != mask_hash:
+            raise ValueError("Existing output was prepared with a different prostate mask")
+        if receipt["modalities"] != list(modalities):
+            raise ValueError("Existing output was prepared with different series")
         if hashlib.sha256(destination.read_bytes()).hexdigest() != receipt["npz_sha256"]:
             raise ValueError("Existing output checksum mismatch")
         return receipt["manifest"]
-    sources = entries[(patient, study)]
-    if set(sources) != set(MODALITIES):
-        raise ValueError("Missing or duplicate required sequence")
+    available = entries.get((patient, study), {})
+    missing = [modality for modality in modalities if modality not in available]
+    if missing:
+        raise ValueError(f"Missing requested series: {', '.join(missing)}")
+    sources = {modality: available[modality] for modality in modalities}
     folds = {fold for fold, _ in sources.values()}
     if len(folds) != 1:
         raise ValueError("Sequences of one study occur in different release folds")
@@ -203,12 +287,15 @@ def process_patient(row, entries, indexes, preview=False):
     images = {}
     with tempfile.TemporaryDirectory(prefix="patient-", dir=METADATA / "temporary") as temporary:
         original_hashes = extract_members(
-            indexes[fold], {m: sources[m][1] for m in MODALITIES}, Path(temporary)
+            indexes[fold], {m: sources[m][1] for m in modalities}, Path(temporary)
         )
-        for modality in MODALITIES:
+        for modality in modalities:
             path = Path(temporary) / f"{modality}.mha"
             images[modality] = sitk.ReadImage(str(path))
-        arrays, valid, geometry, grid = resample_study(images)
+        prostate_mask = None if mask_path is None else sitk.ReadImage(str(mask_path))
+        arrays, valid, geometry, grid = resample_study(
+            images, series=series, prostate_mask=prostate_mask
+        )
         temporary_npz = destination.with_suffix(".tmp.npz")
         np.savez_compressed(temporary_npz, images=arrays, valid=valid)
         with np.load(temporary_npz, allow_pickle=False) as check:
@@ -225,22 +312,24 @@ def process_patient(row, entries, indexes, preview=False):
         source_fold=fold,
         split="train" if fold < 3 else "val" if fold == 3 else "test",
         npz_path=str(destination.relative_to(ROOT)),
-        images=15,
+        images=len(modalities) * len(LEVEL_QUANTILES),
         pixel_sha256=pixel_digest(arrays, valid),
     )
     receipt = dict(
         manifest=record,
         npz_sha256=hashlib.sha256(destination.read_bytes()).hexdigest(),
         source_member_sha256=original_hashes,
-        source_zip_members={m: sources[m][1] for m in MODALITIES},
+        source_zip_members={m: sources[m][1] for m in modalities},
         original_geometry=geometry,
         output_grid=grid,
         valid_fraction=valid.mean(axis=(2, 3)).tolist(),
         policy_version=1,
-        modalities=list(MODALITIES),
+        modalities=list(modalities),
     )
+    if mask_hash is not None:
+        receipt["prostate_mask_sha256"] = mask_hash
     write_json(receipt_path, receipt)
-    if preview:
+    if preview and series is None:
         generate_preview(record, arrays, valid)
     return record
 
@@ -249,11 +338,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument(
+        "--series", choices=MODALITIES, help="Prepare this series alone on its own physical grid"
+    )
+    parser.add_argument(
         "--limit", type=int, default=None, help="Pilot only; not a complete dataset"
     )
+    parser.add_argument(
+        "--prostate-masks", type=Path, help="Directory of binary gland masks on the native T2W grid"
+    )
     args = parser.parse_args()
+    if args.prostate_masks is not None and args.series != "t2w":
+        parser.error("--prostate-masks requires --series t2w")
+    modalities = MODALITIES if args.series is None else (args.series,)
+    output = output_directory(args.series, args.prostate_masks)
     sitk.ProcessObject.SetGlobalDefaultNumberOfThreads(1)
-    for folder in [METADATA, METADATA / "temporary", OUTPUT / "patients", OUTPUT / "receipts"]:
+    for folder in [METADATA, METADATA / "temporary", output / "patients", output / "receipts"]:
         folder.mkdir(parents=True, exist_ok=True)
     source = f"https://raw.githubusercontent.com/DIAGNijmegen/picai_labels/{LABELS_COMMIT}/clinical_information/marksheet.csv"
     marksheet = METADATA / "marksheet.csv"
@@ -285,6 +384,8 @@ def main():
             match = re.search(r"(\d+)_(\d+)_(t2w|hbv|adc)\.mha$", entry["name"])
             if match:
                 patient, study, modality = match.groups()
+                if modality not in modalities:
+                    continue
                 if modality in entries[(patient, study)]:
                     raise ValueError("Duplicate source sequence")
                 entries[(patient, study)][modality] = (fold, entry)
@@ -299,7 +400,15 @@ def main():
     completed, failures = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {
-            executor.submit(process_patient, row, entries, indexes, i < 20): row
+            executor.submit(
+                process_patient,
+                row,
+                entries,
+                indexes,
+                i < 20,
+                series=args.series,
+                prostate_masks=args.prostate_masks,
+            ): row
             for i, row in enumerate(requested)
         }
         for future in as_completed(futures):
@@ -319,34 +428,35 @@ def main():
                         error=f"{type(error).__name__}: {error}",
                     )
                 )
-                write_json(OUTPUT / "failures.json", failures)
+                write_json(output / "failures.json", failures)
                 print(f"FAILED {row['patient_id']}: {error}", flush=True)
     completed.sort(key=lambda row: row["patient_id"])
     if completed:
-        write_csv(OUTPUT / "patients.csv", completed)
+        write_csv(output / "patients.csv", completed)
         for split in ["train", "val", "test"]:
             write_csv(
-                OUTPUT / f"{split}.csv",
+                output / f"{split}.csv",
                 [r for r in completed if r["split"] == split],
                 list(completed[0]),
             )
-        pairs = [
-            dict(
-                patient_id=r["patient_id"],
-                study_id=r["study_id"],
-                npz_path=r["npz_path"],
-                modalities="t2w,hbv,adc",
+        if args.series is None:
+            pairs = [
+                dict(
+                    patient_id=r["patient_id"],
+                    study_id=r["study_id"],
+                    npz_path=r["npz_path"],
+                    modalities="t2w,hbv,adc",
+                )
+                for r in completed
+                if r["split"] == "train"
+            ]
+            write_csv(
+                OUTPUT / "alignment_train.csv",
+                pairs,
+                ["patient_id", "study_id", "npz_path", "modalities"],
             )
-            for r in completed
-            if r["split"] == "train"
-        ]
-        write_csv(
-            OUTPUT / "alignment_train.csv",
-            pairs,
-            ["patient_id", "study_id", "npz_path", "modalities"],
-        )
     report = dict(
-        dataset="PI-CAI compact 2D v1",
+        dataset="PI-CAI compact 2D v1" if args.series is None else "PI-CAI single series 2D v1",
         source_record="6624726",
         labels_commit=LABELS_COMMIT,
         marksheet_sha256=hashlib.sha256(marksheet.read_bytes()).hexdigest(),
@@ -363,19 +473,29 @@ def main():
             s: summarize([r for r in completed if r["split"] == s])
             for s in ["train", "val", "test"]
         },
-        shape=[3, 5, SIZE, SIZE],
+        shape=[len(modalities), len(LEVEL_QUANTILES), SIZE, SIZE],
         dtype="float32",
-        modalities=list(MODALITIES),
+        modalities=list(modalities),
         level_quantiles=LEVEL_QUANTILES,
         sequence_selection="one earliest examination per patient; no diagnosis-based selection",
-        spatial_selection="5 quantiles of common physical FOV planes with >=25% valid area; completely constant selected planes trigger a retry on nonconstant planes; no lesion masks",
+        spatial_selection=(
+            "5 quantiles of common physical FOV planes with >=25% valid area"
+            if args.series is None
+            else "5 quantiles of native axial planes from the requested series only"
+        )
+        + "; retry on nonconstant planes if needed; no masks",
         registration="physical-coordinate resampling only; not motion/distortion correction",
         labels="case-level csPCa ISUP>=2; not per-slice tumor labels",
         source_integrity="selected ZIP members checked by CRC32 and SHA256; entire archive MD5 not computed",
-        bytes_in_compact_dataset=sum(p.stat().st_size for p in OUTPUT.rglob("*") if p.is_file()),
+        bytes_in_compact_dataset=sum(p.stat().st_size for p in output.rglob("*") if p.is_file()),
     )
-    write_json(OUTPUT / "preparation_report.json", report)
-    write_json(OUTPUT / "failures.json", failures)
+    if args.prostate_masks is not None:
+        report["spatial_selection"] = (
+            "5 quantiles of usable T2W planes intersecting the prostate mask; "
+            "fall back to full-series selection when fewer than five are usable"
+        )
+    write_json(output / "preparation_report.json", report)
+    write_json(output / "failures.json", failures)
     print(json.dumps(report, indent=2), flush=True)
     if failures:
         raise SystemExit("Some patients failed; rerun to resume, do not mark dataset complete")
