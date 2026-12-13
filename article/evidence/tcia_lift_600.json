@@ -1,0 +1,39 @@
+{
+  "patients": 340,
+  "positive": 181,
+  "source_train": 600,
+  "source_positive": 174,
+  "anchors": 20,
+  "auroc": {
+    "GPA_ADD_LIFT": 0.5734042183536606,
+    "raw": 0.58963132839918,
+    "PAIRWISE_ADD_LIFT": 0.5710761319017339,
+    "previous_160": 0.5182598422460822
+  },
+  "contrasts": {
+    "previous_160": {
+      "delta": 0.055144376107578386,
+      "adjusted_ci": [
+        0.00546665971715489,
+        0.10608429757809518
+      ]
+    },
+    "PAIRWISE_ADD_LIFT": {
+      "delta": 0.0023280864519267253,
+      "adjusted_ci": [
+        -0.022320963202335013,
+        0.027439278640675472
+      ]
+    },
+    "raw": {
+      "delta": -0.016227110045519355,
+      "adjusted_ci": [
+        -0.11231627228187221,
+        0.078830918377984
+      ]
+    }
+  },
+  "protocol_sha256": "7e1dd75ade64ceb2a68c1f3378c2dd17a5efc0316b27b5848708ec15e50e3527",
+  "manifest_sha256": "6728a493f860dbb3027db60eca754eca0cbc2e31fd96f37b7d1e532790865434",
+  "previous_predictions_sha256": "d4aad9e8af0dcdbe77c020163a7ce5926950ec5a684e024a03023f4b26af122d"
+}
