@@ -1,5 +1,13 @@
 # MedicalProhrust
 
+## Итоговая работа на 1476 пациентах PI-CAI
+
+[Статья в PDF](article/final/main.pdf) · [LaTeX и агрегаты](article/final/PI-CAI-LaTeX.zip) · [Сводка экспериментов](article/final/evidence.md) · [Воспроизведение](article/final/README.md)
+
+При исключении карты ADC средняя по трём центрам AUROC регрессии по 16 компонентам изменилась с 0,650 до 0,648. При одинаковом числе ложных тревог решения изменились у 57 из 419 пациентов с клинически значимым раком. Средний вклад GPA в шести неполных наборах составил +0,003 (95% ДИ от −0,007 до +0,013). Анализ ретроспективный, независимого внешнего теста нет.
+
+## Предыдущие эксперименты
+
 Исследование согласования пространств отдельно специализированных энкодеров
 медицинских изображений по [Multi-way Representation Alignment](https://arxiv.org/html/2602.06205v2).
 Для обучения, подбора параметров и оценки используется только **PI-CAI**.
@@ -12,7 +20,7 @@
 **Готово и проверено:** 1476 пациентов, 22 140 изображений, около **3.25 GB**.
 Разбиение по пациентам: train **885**, validation **295**, test **296**.
 
-Рукопись по PI-CAI · [PDF](article/manuscript.pdf) · [LaTeX](article/manuscript-latex.zip) · [Словарь](article/glossary-standalone.pdf) · [Чек-лист](article/checklist-54.md)
+Ранняя рукопись по PI-CAI · [PDF](article/manuscript.pdf) · [LaTeX](article/manuscript-latex.zip) · [Словарь](article/glossary-standalone.pdf) · [Чек-лист](article/checklist-54.md)
 
 ## Компактная выборка
 
@@ -74,9 +82,11 @@ outputs/picai_qa/                # небольшие контактные ли�
 Порядок последовательностей фиксирован: `t2w`, `hbv`, `adc`.
 
 ```python
+from pathlib import Path
 import numpy as np
 
-with np.load("data/processed/picai/patients/10000_1000000.npz", allow_pickle=False) as data:
+patient = next(Path("data/processed/picai/patients").glob("*.npz"))
+with np.load(patient, allow_pickle=False) as data:
     images = data["images"]       # float32: (3 последовательности, 5 срезов, 256, 256)
     valid = data["valid"]         # uint8 0/1: геометрическое покрытие
     t2w_bag = images[0]           # пять срезов одного обследования
@@ -98,12 +108,14 @@ uv pip install --python .venv/bin/python -e '.[models]'
 ```
 
 ```python
+from pathlib import Path
 from medicalprohrust.models import load_provicnet_encoders
 
+patient = next(Path("data/processed/picai/patients").glob("*.npz"))
 models = load_provicnet_encoders(device="cpu")
 embeddings = {
     sequence: model.encode_patient(
-        "data/processed/picai/patients/10000_1000000.npz", mode="repeat_2d"
+        patient, mode="repeat_2d"
     )
     for sequence, model in models.items()
 }  # три отдельных вектора [384]; alignment ещё не обучен

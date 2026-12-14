@@ -24,3 +24,7 @@ dist/
 *.ckpt
 *.safetensors
 *.joblib
+
+/article/**/*.log
+/article/**/*.aux
+/article/**/*.out

@@ -287,15 +287,19 @@ class Alignment:
             else "author_code_V_Phi",
         )
 
-    def _fit_corrector(self, universe):
+    def _fit_corrector(self, universe, *, rows_per_patient=1):
         unit = _unit(universe)
         consensus = _unit(unit.mean(1))
         n, spaces, dimension = universe.shape
         # Patient split, never separate views of the same patient across this split.
         generator = torch.Generator().manual_seed(self.seed)
-        order = torch.randperm(n, generator=generator)
-        n_val = min(n - 1, max(1, round(n * self.gcpa_val_fraction)))
-        val_idx, train_idx = order[:n_val], order[n_val:]
+        if rows_per_patient < 1 or n % rows_per_patient or n // rows_per_patient < 2:
+            raise ValueError("Expected complete groups for at least two patients")
+        patients = n // rows_per_patient
+        order = torch.randperm(patients, generator=generator)
+        n_val = min(patients - 1, max(1, round(patients * self.gcpa_val_fraction)))
+        blocks = order[:, None] * rows_per_patient + torch.arange(rows_per_patient)
+        val_idx, train_idx = blocks[:n_val].flatten(), blocks[n_val:].flatten()
         batch_size = min(len(train_idx), self.gcpa_batch_size)
         steps_per_epoch = max(self.gcpa_steps_per_epoch, math.ceil(len(train_idx) / batch_size))
         if self.gcpa_sampling == "cohort":

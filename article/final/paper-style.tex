@@ -1,0 +1,41 @@
+% !TeX program = xelatex
+\usepackage{fontspec,polyglossia,graphicx,booktabs}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Libertinus Serif}}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Перенос классификатора рака простаты между сериями МРТ},pdfauthor={Андрей Атанов, Артем Джалилов, Илья Емельянов, Арэс Ткаченко}}
+\setlength{\textwidth}{165mm}
+\setlength{\textheight}{249mm}
+\setlength{\oddsidemargin}{-2.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{23pt}
+\setlength{\parindent}{5mm}
+\setlength{\parskip}{1.7pt}
+\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{11pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\linespread{1.06}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-11pt}{5pt}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-9pt}{3pt}{\normalfont\large\bfseries}}
+\long\def\@makecaption#1#2{\vskip4pt{\small\noindent#1. #2\par}\vskip4pt}
+\def\ps@journal{\def\@oddhead{\footnotesize\itshape Вычислительная онкология\hfil МРТ предстательной железы}\def\@oddfoot{\hfil\thepage\hfil}}
+\makeatother
+\pagestyle{journal}
+\newcommand{\source}[1]{\href{https://doi.org/#1}{DOI~#1}}
+\newcommand{\tabnote}[1]{\par\vspace{2pt}\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}}
+
+\makeatletter\let\tableinput\@@input\makeatother
+\renewcommand{\topfraction}{.93}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.8}
