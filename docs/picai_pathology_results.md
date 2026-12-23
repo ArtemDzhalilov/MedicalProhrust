@@ -1,6 +1,6 @@
 # Что даёт локальное согласование T2, ADC и HBV при выявлении csPCa
 
-[План](picai_pathology_plan.md) · [Прогнозы](../outputs/picai_pathology/predictions.npz) · [Основной расчёт](../outputs/picai_pathology/report.json) · [Аудит очагов](../outputs/picai_pathology/contours.json) · [Дополнительные контрасты](../outputs/picai_pathology/followup.json)
+[План](picai_pathology_plan.md) · Прогнозы (локальный файл `outputs/picai_pathology/predictions.npz`) · Основной расчёт (локальный файл `outputs/picai_pathology/report.json`) · Аудит очагов (локальный файл `outputs/picai_pathology/contours.json`) · Дополнительные контрасты (локальный файл `outputs/picai_pathology/followup.json`)
 
 **Главный результат.** На 295 пациентах PI-CAI (90 положительных) полная модель получила среднюю по центрам AUROC 0,6762 против 0,7078 у конкатенации с Attention MIL. Парная разность −0,0316 (95% ДИ −0,0907…+0,0253). AP 0,5272 против 0,5457. Гипотеза превосходства не подтверждена. Интервал допускает как ухудшение, так и небольшой выигрыш. В PCNN полная модель уступила на 0,152, в RUMC и ZGT опередила контроль на 0,050 и 0,008. Одни и те же предсказания сравниваются попарно внутри центров.
 

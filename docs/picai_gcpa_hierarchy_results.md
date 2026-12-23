@@ -21,4 +21,4 @@ AUROC усреднена по центрам и для GCPA по трём нач
 .venv/bin/python -m scripts.run_picai_gcpa_hierarchy
 ```
 
-[Машиночитаемые результаты](../outputs/picai_gcpa_hierarchy/report.json) · [Код](../scripts/run_picai_gcpa_hierarchy.py)
+Машиночитаемые результаты (локальный файл `outputs/picai_gcpa_hierarchy/report.json`) · [Код](../scripts/run_picai_gcpa_hierarchy.py)

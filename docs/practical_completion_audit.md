@@ -104,4 +104,4 @@ The estimator/statistics/config/selection CLI and original signed package remain
 
 ## Audited files
 
-[Combined report](all_experiments_results.md), [locked artifacts](../outputs/practical_experiments/pretest_lock.json), [summary](../outputs/practical_experiments/results/summary.csv), [paired effects](../outputs/practical_experiments/results/paired_effects.csv), and [source manifest](../outputs/practical_experiments/results/all_experiments_report_sources.json). Exact hashes and detailed counts are in the companion JSON.
+[Combined report](all_experiments_results.md), locked artifacts (локальный файл `outputs/practical_experiments/pretest_lock.json`), summary (локальный файл `outputs/practical_experiments/results/summary.csv`), paired effects (локальный файл `outputs/practical_experiments/results/paired_effects.csv`), and source manifest (локальный файл `outputs/practical_experiments/results/all_experiments_report_sources.json`). Exact hashes and detailed counts are in the companion JSON.

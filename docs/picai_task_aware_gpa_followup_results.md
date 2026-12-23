@@ -23,4 +23,4 @@ AUROC усреднена с равным весом трёх центров. Д�
 .venv/bin/python -m scripts.run_picai_task_aware_gpa_followup
 ```
 
-[Результаты расчёта](../outputs/picai_task_aware_gpa_followup/report.json) · [Внутренняя проверка](../outputs/picai_task_aware_gpa_followup/selection.json)
+Результаты расчёта (локальный файл `outputs/picai_task_aware_gpa_followup/report.json`) · Внутренняя проверка (локальный файл `outputs/picai_task_aware_gpa_followup/selection.json`)

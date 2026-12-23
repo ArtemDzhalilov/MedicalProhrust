@@ -58,7 +58,7 @@
 
 Результаты разведочные. Сравнения многочисленны, интервалы условны на обученных моделях, без поправки на множественность. Пропуски и ложные тревоги относятся к классификатору на PI-CAI. Это не число предотвращённых вмешательств. Для статьи важна зависимость экономии от специфичности. Универсальность метода для сильных моделей и клинически приемлемых порогов пока не установлена. Правило раннего выхода и сопоставление по центрам для трёх уровней добавлены после первого анализа.
 
-[Протокол](picai_preservation.md) · [Основные результаты](../outputs/picai_preservation/report.json) · [Проверка](../outputs/picai_preservation/checks.json) · [Ранний выход](../outputs/picai_preservation/cascade.json) · [Замеры](../outputs/picai_preservation/cascade_timing.json)
+[Протокол](picai_preservation.md) · Основные результаты (локальный файл `outputs/picai_preservation/report.json`) · Проверка (локальный файл `outputs/picai_preservation/checks.json`) · Ранний выход (локальный файл `outputs/picai_preservation/cascade.json`) · Замеры (локальный файл `outputs/picai_preservation/cascade_timing.json`)
 
 Команды запускаются из MedicalProhrust с локальными признаками PI-CAI, весами ADC и томами из исходных опытов. Новый запуск замеров может дать другое время.
 

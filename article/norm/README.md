@@ -1,3 +1,5 @@
+> Архивная версия. [Актуальная статья (PDF)](../../paper_compact/main.pdf) · [Исходники и результаты](../../paper_compact/README.md) · [Материалы презентации](../../Презентация_GCPA_бриф.md)
+
 # Роль длины вектора в GCPA на PI-CAI
 
 См. main.pdf. Для Overleaf загрузить LaTeX.zip, выбрать main.tex, pdfLaTeX и Biber. В каталоге с данными таблицы обновляются командой python3 tables.py. Последовательность сборки — pdflatex main.tex, biber main, дважды pdflatex main.tex.

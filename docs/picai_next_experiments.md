@@ -21,7 +21,7 @@ Top-1 на 295 пациентах снизился с 10,51% до 8,14%. Пер�
 .venv/bin/python -m scripts.run_picai_center_residual_gpa
 ```
 
-[Сводка JSON](../outputs/picai_center_residual_gpa/report.json). Используются локальные векторы T2W/ADC/HBV из тех же групп, что в [абляции пар](article_pairing_ablation.md); в `outputs/picai_article_evidence/picai_source_hbv/` — только признаки обучающих HBV PI-CAI. Снимки не загружаются.
+Сводка JSON (локальный файл `outputs/picai_center_residual_gpa/report.json`). Используются локальные векторы T2W/ADC/HBV из тех же групп, что в [абляции пар](article_pairing_ablation.md); в `outputs/picai_article_evidence/picai_source_hbv/` — только признаки обучающих HBV PI-CAI. Снимки не загружаются.
 
 ## B. Разделить диагностическую ось и геометрию пар — приоритет
 

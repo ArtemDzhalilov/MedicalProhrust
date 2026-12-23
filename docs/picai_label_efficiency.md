@@ -36,11 +36,11 @@ done
 
 [Конфиг](../configs/picai_label_efficiency.json) фиксирует протокол. В outputs/picai_label_efficiency/{pilot,full} лежат patients.npz с ID и диагнозами, файлы fold_budget_repeat.npz с индексами, seeds и p[метод, пациент, маска], fold*.json с диагностикой, manifest.json с порядком осей, версиями и SHA-256, complete.json и analysis.json с хешами результатов. ID и прогнозы предназначены для локального аудита. Пилот занял 16,0 с и полная серия 80,9 с без анализа на macOS arm64, по 450 и 3000 обучений классификатора. Первые три повтора совпали по всем массивам. Три теста запущены напрямую без pytest.
 
-![Кривые обучения](../outputs/picai_label_efficiency/full/curves.png)
+Кривые обучения (локальный файл `outputs/picai_label_efficiency/full/curves.png`)
 
 ## full 
 
-[Все комбинации и 95% ДИ](../outputs/picai_label_efficiency/full/metrics.csv) · [Парные сравнения](../outputs/picai_label_efficiency/full/paired.csv) · [Кривые](../outputs/picai_label_efficiency/full/curves.png)
+Все комбинации и 95% ДИ (локальный файл `outputs/picai_label_efficiency/full/metrics.csv`) · Парные сравнения (локальный файл `outputs/picai_label_efficiency/full/paired.csv`) · Кривые (локальный файл `outputs/picai_label_efficiency/full/curves.png`)
 
 ### Mean-Missing AUROC 
 
@@ -94,7 +94,7 @@ done
 
 ## pilot 
 
-[Все комбинации и 95% ДИ](../outputs/picai_label_efficiency/pilot/metrics.csv) · [Парные сравнения](../outputs/picai_label_efficiency/pilot/paired.csv) · [Кривые](../outputs/picai_label_efficiency/pilot/curves.png)
+Все комбинации и 95% ДИ (локальный файл `outputs/picai_label_efficiency/pilot/metrics.csv`) · Парные сравнения (локальный файл `outputs/picai_label_efficiency/pilot/paired.csv`) · Кривые (локальный файл `outputs/picai_label_efficiency/pilot/curves.png`)
 
 ### Mean-Missing AUROC 
 

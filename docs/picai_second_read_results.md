@@ -2,7 +2,7 @@
 
 **Результат.** Из 78 отрицательных решений исходного ансамбля новая система автоматически отметила 6. У 4 из них по эталону PI-CAI был клинически значимый рак, включая 3 случая ISUP ≥ 3. У 3 пациентов первая предложенная точка находилась внутри экспертного контура. Для оценки пользы важно, что ещё 11 из 15 пропусков система не отметила. На большей очереди более простая сортировка дала лучшие результаты.
 
-[График](../outputs/picai_second_read/review.pdf) · [Протокол](picai_second_read_protocol.md) · [Основной отчёт](../outputs/picai_second_read/report.json) · [Анализ устойчивости](../outputs/picai_second_read/sensitivity.json)
+График (локальный файл `outputs/picai_second_read/review.pdf`) · [Протокол](picai_second_read_protocol.md) · Основной отчёт (локальный файл `outputs/picai_second_read/report.json`) · Анализ устойчивости (локальный файл `outputs/picai_second_read/sensitivity.json`)
 
 ## Что проверяли
 

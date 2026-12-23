@@ -59,6 +59,6 @@
 .venv/bin/python -m scripts.run_local_extensions augmented
 ```
 
-[Результаты 295](../outputs/local_extensions/old.json) · [Результаты 169](../outputs/local_extensions/augmented.json) · [Прогнозы 295](../outputs/local_extensions/old_predictions.npz) · [Прогнозы 169](../outputs/local_extensions/augmented_predictions.npz)
+Результаты 295 (локальный файл `outputs/local_extensions/old.json`) · Результаты 169 (локальный файл `outputs/local_extensions/augmented.json`) · Прогнозы 295 (локальный файл `outputs/local_extensions/old_predictions.npz`) · Прогнозы 169 (локальный файл `outputs/local_extensions/augmented_predictions.npz`)
 
 Все 26 значений AUROC проверены прямым попарным сравнением оценок положительных и отрицательных пациентов внутри центров. Отдельно проверены ортогональность, инвариантность фиксированной T2, изоляция валидационных пациентов GCPA и совпадение исходных контролей. Значения для обеих групп нельзя интерпретировать как оценку клинической эффективности.

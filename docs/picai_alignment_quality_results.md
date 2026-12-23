@@ -19,4 +19,4 @@
 .venv/bin/python -m scripts.run_picai_alignment_quality
 ```
 
-[Отчёт расчёта](../outputs/picai_alignment_quality/report.json) · [Прогнозы по пациентам](../outputs/picai_alignment_quality/predictions.npz)
+Отчёт расчёта (локальный файл `outputs/picai_alignment_quality/report.json`) · Прогнозы по пациентам (локальный файл `outputs/picai_alignment_quality/predictions.npz`)

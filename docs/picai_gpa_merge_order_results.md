@@ -22,4 +22,4 @@
 .venv/bin/python -m scripts.run_picai_gpa_merge_order
 ```
 
-[Результаты расчёта](../outputs/picai_gpa_merge_order/report.json) · [Код](../scripts/run_picai_gpa_merge_order.py)
+Результаты расчёта (локальный файл `outputs/picai_gpa_merge_order/report.json`) · [Код](../scripts/run_picai_gpa_merge_order.py)

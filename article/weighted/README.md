@@ -1,3 +1,5 @@
+> Архивная версия. [Актуальная статья (PDF)](../../paper_compact/main.pdf) · [Исходники и результаты](../../paper_compact/README.md) · [Материалы презентации](../../Презентация_GCPA_бриф.md)
+
 # Weighted GCPA на PI-CAI
 
 См. main.pdf. Для сборки достаточно файлов .tex и references.bib. Из каталога отчёта выполнить python3 tables.py для обновления строк из data, затем pdflatex main.tex, biber main, дважды pdflatex main.tex. В Overleaf достаточно готового LaTeX.zip.

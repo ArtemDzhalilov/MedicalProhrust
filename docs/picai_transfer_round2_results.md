@@ -24,4 +24,4 @@
 .venv/bin/python -m scripts.run_picai_gland_matched_size
 ```
 
-[Сводка трёх сравнений](../outputs/picai_transfer_round2/report.json) · [По центрам](../outputs/picai_gland_by_center/report.json) · [Парный контроль размера](../outputs/picai_gland_matched_size/report.json).
+Сводка трёх сравнений (локальный файл `outputs/picai_transfer_round2/report.json`) · По центрам (локальный файл `outputs/picai_gland_by_center/report.json`) · Парный контроль размера (локальный файл `outputs/picai_gland_matched_size/report.json`).

@@ -9,7 +9,7 @@
 - T2W, HBV/DWI, ADC; по пять геометрических уровней, **15 сохранённых изображений на пациента**. ADC диффузионно-производная карта.
 - Три отдельно специализированных ProViCNet заморожены. Использованы 384-мерные признаки и явный `repeat_2d`; это отличается от нативных соседних триплетов и исходной нормализации ProViCNet.
 - Alignment, нормализация и обучение голов используют train. Настройки/пороги выбирались на validation. Строки семи сочетаний одного пациента имеют суммарный вес одного пациента.
-- Основной тест зафиксирован до его открытия в [pretest_lock.json](../outputs/experiments/pretest_lock.json). Основные модели после этого не менялись.
+- Основной тест зафиксирован до его открытия в pretest_lock.json (локальный файл `outputs/experiments/pretest_lock.json`). Основные модели после этого не менялись.
 - У нейросетевых вариантов пять seeds; детерминированные методы обучены один раз. Усредняются **метрики отдельных fits**, а не предсказания пяти моделей.
 - CI: 5000 парных bootstrap-выборок пациентов со стратификацией по классу/центру. Все представления пациента и seeds переносятся вместе. Интервалы условны относительно имеющихся центров.
 
@@ -48,7 +48,7 @@
 
 Ни одно из этих сравнений не подтверждает превосходство GCPA при уровне 0.05. У CI разности с EmbraceNet и перестановочного p разные процедуры; CI показаны без поправки, а вывод о подтверждённом превосходстве определяется предзаданной проверкой с Холмом. Отсутствие значимости не доказывает эквивалентность методов.
 
-![Основное сравнение](../outputs/experiments/results/figures/mean_missing_auroc.png)
+Основное сравнение (локальный файл `outputs/experiments/results/figures/mean_missing_auroc.png`)
 
 ## Семь сочетаний входов
 
@@ -62,7 +62,7 @@
 | hbv+adc | 0.693 | 0.697 | 0.706 | 0.707 |
 | t2w+hbv+adc | 0.713 | 0.716 | 0.713 | 0.714 |
 
-Отрицательный перенос отдельно сравнивается с лучшим доступным одиночным probe, выбранным **на validation**, для каждого сочетания. Парные разности и CI: [negative_transfer.csv](../outputs/experiments/results/negative_transfer.csv). Это exploratory-сравнения; тестовый oracle для выбора singleton не используется.
+Отрицательный перенос отдельно сравнивается с лучшим доступным одиночным probe, выбранным **на validation**, для каждого сочетания. Парные разности и CI: negative_transfer.csv (локальный файл `outputs/experiments/results/negative_transfer.csv`). Это exploratory-сравнения; тестовый oracle для выбора singleton не используется.
 
 ## Перенос головы
 
@@ -78,7 +78,7 @@
 | GPA | 0.612 [0.547; 0.675] | 0.662 [0.597; 0.723] |
 | GCPA | 0.638 [0.574; 0.700] | 0.673 [0.609; 0.734] |
 
-Для ориентира, отдельно обученный target probe дал HBV AUROC 0.652 и ADC 0.695. Это отдельный supervised-reference. Все шесть направлений переноса находятся в [transfer_summary.csv](../outputs/experiments/results/secondary/transfer_summary.csv).
+Для ориентира, отдельно обученный target probe дал HBV AUROC 0.652 и ADC 0.695. Это отдельный supervised-reference. Все шесть направлений переноса находятся в transfer_summary.csv (локальный файл `outputs/experiments/results/secondary/transfer_summary.csv`).
 
 ## Абляции и сдвиг центра
 
@@ -86,7 +86,7 @@
 
 В budget-анализе нормализация оценивается по всем доступным train-представлениям; ограничивается число **пар**, а не всё количество неразмеченных изображений. Ошибки соответствий и отбор budget независимы от диагнозов. При неполном обучении скрытие предшествует оценке нормализации/карт; карты обучаются на оставшихся полных bags.
 
-В двухпространственном эксперименте K=3 состояния и среднее по двум неполным; при трёх пространствах K=7 и среднее по шести неполным. Эти разные средние нельзя интерпретировать как парную оценку пользы третьей последовательности. Для сопоставления используются одинаковые строки доступных входов в [extension_subset_ci.csv](../outputs/experiments/results/secondary/extension_subset_ci.csv). Обучение общей головы при изменении числа пространств также меняет набор обучаемых input states.
+В двухпространственном эксперименте K=3 состояния и среднее по двум неполным; при трёх пространствах K=7 и среднее по шести неполным. Эти разные средние нельзя интерпретировать как парную оценку пользы третьей последовательности. Для сопоставления используются одинаковые строки доступных входов в extension_subset_ci.csv (локальный файл `outputs/experiments/results/secondary/extension_subset_ci.csv`). Обучение общей головы при изменении числа пространств также меняет набор обучаемых input states.
 
 При center holdout train/validation выбирались только среди двух исходных центров из original train+validation. Отложенный центр полностью исключался из обучения карт, статистик и выбора family/config; его все пациенты оценивались отдельно. Это внутренний сдвиг центра, не независимая внешняя когорта.
 
@@ -115,7 +115,7 @@
 
 Применён шум к **пикселям HBV**, σ=0/0.1/0.25/0.5 от standard deviation valid-пикселей одного patient bag. После шума выполняется исходная предобработка; другие последовательности и все головы фиксированы. Нулевая точка проверена относительно исходного кеша, а поднаборы без HBV — на неизменность прогнозов.
 
-Для σ=0.5 GCPA: Mean-Missing AUROC 0.702; delta к чистому HBV +0.011, CI [−0.003; +0.025]. Направление изменения не обязано быть ухудшением: при таком синтетическом шуме обнаруженного падения нет, но устойчивость к реальным аппаратным артефактам этим не установлена. Все уровни/методы: [quality summary](../outputs/experiments/quality_stress/summary.csv).
+Для σ=0.5 GCPA: Mean-Missing AUROC 0.702; delta к чистому HBV +0.011, CI [−0.003; +0.025]. Направление изменения не обязано быть ухудшением: при таком синтетическом шуме обнаруженного падения нет, но устойчивость к реальным аппаратным артефактам этим не установлена. Все уровни/методы: quality summary (локальный файл `outputs/experiments/quality_stress/summary.csv`).
 
 ## Что показывает геометрическое согласование
 
@@ -131,14 +131,14 @@
 
 ## Дополнительный balanced-loss анализ
 
-Balanced loss был назван в исходном плане, но код и отдельная supplementary lock реализованы после открытия основного test. Поэтому результаты считаются **exploratory**, основные модели/сравнения не менялись. Для общих LR-голов: RAW 0.667, GPA 0.689, GCPA 0.686 против исходных 0.668/0.692/0.691. Подтверждённого улучшения в основном эксперименте этот анализ не добавляет. [Отдельный отчёт](../outputs/experiments/balanced_loss/report.md).
+Balanced loss был назван в исходном плане, но код и отдельная supplementary lock реализованы после открытия основного test. Поэтому результаты считаются **exploratory**, основные модели/сравнения не менялись. Для общих LR-голов: RAW 0.667, GPA 0.689, GCPA 0.686 против исходных 0.668/0.692/0.691. Подтверждённого улучшения в основном эксперименте этот анализ не добавляет. Отдельный отчёт (локальный файл `outputs/experiments/balanced_loss/report.md`).
 
 ## Воспроизводимость, вычисления и границы
 
 - Сохранены все patient probabilities, исходные selected weights, C/config, train/val/test IDs, seeds, source/checkpoint/code hashes и bootstrap summaries.
 - Полное извлечение обоих feature modes заняло 1275.5 s на MPS; сохранено около 63 MB финальных feature matrices. Головы/карты обучались на CPU2.
-- Время/число параметров/latency и область их измерения: [cost report](../outputs/experiments/results/secondary/cost_report.json). Latency кешированных голов измерена для семи выходных состояний вместе, без получения MRI и работы image encoder; encoder microbenchmark охватывает только T2W bag. Отдельная матрица latency по последовательностям/сочетаниям не измерялась. Исходные core OOF durations не записаны и исключены из суммы времени. Исторический isolated peak RSS большинства fits не записывался. Выполнены 10 отдельных CPU2 replay-бенчмарков фиксированных конфигураций: peak RSS процессов 0.699–0.790 GB, включая окружение/загрузку данных; все выбранные настройки и validation-прогнозы совпали с исходными. Это отдельное post-test измерение, не реконструкция исходной telemetry. [Memory benchmark](../outputs/experiments/results/secondary/memory_benchmark.json).
-- Полный [ledger параметров](../outputs/experiments/results/secondary/all_pipeline_parameter_counts.csv): 472 исходных pipeline (30 core + 20 neural + 66 transfer + 356 extensions). NN-параметры, коэффициенты голов, сохранённые элементы карт и статистики нормализации посчитаны отдельно; элементы матриц не названы числом степеней свободы.
+- Время/число параметров/latency и область их измерения: cost report (локальный файл `outputs/experiments/results/secondary/cost_report.json`). Latency кешированных голов измерена для семи выходных состояний вместе, без получения MRI и работы image encoder; encoder microbenchmark охватывает только T2W bag. Отдельная матрица latency по последовательностям/сочетаниям не измерялась. Исходные core OOF durations не записаны и исключены из суммы времени. Исторический isolated peak RSS большинства fits не записывался. Выполнены 10 отдельных CPU2 replay-бенчмарков фиксированных конфигураций: peak RSS процессов 0.699–0.790 GB, включая окружение/загрузку данных; все выбранные настройки и validation-прогнозы совпали с исходными. Это отдельное post-test измерение, не реконструкция исходной telemetry. Memory benchmark (локальный файл `outputs/experiments/results/secondary/memory_benchmark.json`).
+- Полный ledger параметров (локальный файл `outputs/experiments/results/secondary/all_pipeline_parameter_counts.csv`): 472 исходных pipeline (30 core + 20 neural + 66 transfer + 356 extensions). NN-параметры, коэффициенты голов, сохранённые элементы карт и статистики нормализации посчитаны отдельно; элементы матриц не названы числом степеней свободы.
 - Данные+результаты+окружение остаются ниже 15 GB; изображения ограничены 15 на пациента, исходные 3D-архивы не накапливались.
 - HeMIS/SFusion и другие medical fusion baselines — явные адаптации к frozen patient-level features, не воспроизведение исходной 3D-сегментации.
 - Пропуски имитируются **после общей геометрической подготовки**, использующей имеющиеся последовательности. Это не проверка всего pipeline при реально неснятом обследовании.
@@ -148,16 +148,16 @@ Balanced loss был назван в исходном плане, но код и
 
 ### Техническая поправка точности отчёта
 
-В secondary-report проверке обнаружилось расхождение Brier/log loss: исходный evaluator на части transfer-heads считал float32, а CSV reader восстанавливал float64. После независимого review были сохранены оригиналы и пересчитаны только эти производные loss-поля в consumer precision. Изменены 96 loss cells в 66 строках, max absolute delta 8.7048e−8; ranking, thresholds, probabilities, models, pretest lock и основные p/CI не менялись. Расширенные метрики оставлены в native dtype. [Amendment](../outputs/experiments/precision_reconciliation/amendment.json), [review](precision_amendment_review.md).
+В secondary-report проверке обнаружилось расхождение Brier/log loss: исходный evaluator на части transfer-heads считал float32, а CSV reader восстанавливал float64. После независимого review были сохранены оригиналы и пересчитаны только эти производные loss-поля в consumer precision. Изменены 96 loss cells в 66 строках, max absolute delta 8.7048e−8; ranking, thresholds, probabilities, models, pretest lock и основные p/CI не менялись. Расширенные метрики оставлены в native dtype. Amendment (локальный файл `outputs/experiments/precision_reconciliation/amendment.json`), [review](precision_amendment_review.md).
 
 ## Основные артефакты
 
-- [Полная основная таблица, raw/calibrated](../outputs/experiments/results/summary_metrics.csv).
-- [Метрики всех семи поднаборов](../outputs/experiments/results/subset_metrics.csv).
-- [Парные первичные проверки](../outputs/experiments/results/paired_effects_ci.csv).
-- [Все secondary scenarios и CI](../outputs/experiments/results/secondary/secondary_summary.csv).
-- [Patient-level прогнозы](../outputs/experiments/results/per_patient_predictions.csv).
-- [Протокол диагностики представлений](../outputs/experiments/results/diagnostics/protocol.json).
+- Полная основная таблица, raw/calibrated (локальный файл `outputs/experiments/results/summary_metrics.csv`).
+- Метрики всех семи поднаборов (локальный файл `outputs/experiments/results/subset_metrics.csv`).
+- Парные первичные проверки (локальный файл `outputs/experiments/results/paired_effects_ci.csv`).
+- Все secondary scenarios и CI (локальный файл `outputs/experiments/results/secondary/secondary_summary.csv`).
+- Patient-level прогнозы (локальный файл `outputs/experiments/results/per_patient_predictions.csv`).
+- Протокол диагностики представлений (локальный файл `outputs/experiments/results/diagnostics/protocol.json`).
 - [Исходный план](experiment_plan.md), [независимый аудит выполнения](experiment_completion_audit.md).
 
 Основной практический вывод этой серии: для совместной классификации сильным ориентиром остаётся простой ансамбль. Многостороннее согласование убедительнее проявилось в совместимости представлений и retrieval; преимущества по диагностической метрике поверх сильных простых baseline не установлено. Новую методическую гипотезу следует проверять отдельным исследованием, сохраняя этот test как уже просмотренный.

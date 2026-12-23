@@ -79,5 +79,5 @@ PI-CAI, замороженные энкодеры T2W/HBV/ADC; test — 296 па
 
 **Эффект Procrustes:** улучшение не подтверждено. Добавление T2W: Δ=0.009, CI [-0.006; 0.025], p Holm=1.000; замена входа также не дала выигрыша.
 
-[Полные таблицы и абляции](all_experiments_results_full.md) · [Метрики новых опытов](../outputs/practical_experiments/results/summary.csv) · [Парные сравнения](../outputs/practical_experiments/results/paired_effects.csv).
+[Полные таблицы и абляции](all_experiments_results_full.md) · Метрики новых опытов (локальный файл `outputs/practical_experiments/results/summary.csv`) · Парные сравнения (локальный файл `outputs/practical_experiments/results/paired_effects.csv`).
 

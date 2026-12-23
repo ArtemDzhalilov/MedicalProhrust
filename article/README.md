@@ -1,4 +1,8 @@
-Итоговая работа — [PDF](final/main.pdf), [исходники и таблицы](final/PI-CAI-LaTeX.zip), [сборка](final/README.md).
+# Архив исследований PI-CAI
+
+**[Актуальная статья (PDF)](../paper_compact/main.pdf)** · [Исходники и воспроизведение](../paper_compact/README.md) · [Overleaf](../PI-CAI_Overleaf.zip)
+
+Ранняя работа о неполных сериях МРТ — [PDF](final/main.pdf), [исходники и таблицы](final/PI-CAI-LaTeX.zip), [сборка](final/README.md).
 
 Предыдущий текст — [manuscript.tex](manuscript.tex), [инструкции по сборке](BUILD.md). Рассматривается только PI-CAI. Инструкции ниже относятся к исходным шаблонам.
 

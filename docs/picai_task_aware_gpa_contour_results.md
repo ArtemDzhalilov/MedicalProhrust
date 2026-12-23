@@ -35,4 +35,4 @@ AUROC рассчитывали внутри каждого пациента по
 .venv/bin/python -m scripts.run_picai_task_aware_contours --labels /tmp/picai-labels-audit --hashes /tmp/picai-labels-pinned.json
 ```
 
-[Машиночитаемые результаты](../outputs/picai_task_aware_contours/report.json) · [Код](../scripts/run_picai_task_aware_contours.py)
+Машиночитаемые результаты (локальный файл `outputs/picai_task_aware_contours/report.json`) · [Код](../scripts/run_picai_task_aware_contours.py)

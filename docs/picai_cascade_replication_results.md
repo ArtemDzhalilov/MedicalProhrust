@@ -17,4 +17,4 @@
 .venv/bin/python -m scripts.run_picai_cascade_replication
 ```
 
-[Отчёт расчёта и замеров](../outputs/picai_cascade_replication/report.json)
+Отчёт расчёта и замеров (локальный файл `outputs/picai_cascade_replication/report.json`)

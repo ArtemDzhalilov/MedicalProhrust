@@ -1,6 +1,6 @@
 # Пять гипотез о диагностике клинически значимого рака на PI-CAI
 
-[Протокол](five_hypotheses_protocol.md) · [Признаки и разметка](../outputs/five_hypotheses/core.json) · [Полные тома](../outputs/five_hypotheses/volume.json) · [Контуры](../outputs/five_hypotheses/contours.json)
+[Протокол](five_hypotheses_protocol.md) · Признаки и разметка (локальный файл `outputs/five_hypotheses/core.json`) · Полные тома (локальный файл `outputs/five_hypotheses/volume.json`) · Контуры (локальный файл `outputs/five_hypotheses/contours.json`)
 
 Ни у одной гипотезы нижняя граница парного 95% ДИ прироста AUROC не превысила ноль в обеих группах. Ни одно первичное сравнение не прошло поправку на десять проверок. Положительные точечные разности нельзя считать доказанным улучшением.
 

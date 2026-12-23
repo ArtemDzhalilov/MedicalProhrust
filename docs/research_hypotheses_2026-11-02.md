@@ -4,7 +4,7 @@
 
 ## Что уже установлено
 
-Проверены [итоговый отчёт](experiment_results_2026-10-31.md), [основные сравнения](../outputs/experiments/results/paired_effects_ci.csv), [transfer CSV](../outputs/experiments/results/secondary/transfer_summary.csv), [абляции](../outputs/experiments/results/secondary/secondary_summary.csv), [сопоставимые строки поднаборов](../outputs/experiments/results/secondary/extension_subset_ci.csv) и [геометрическая диагностика](../outputs/experiments/results/diagnostics/representation_stats_summary.csv).
+Проверены [итоговый отчёт](experiment_results_2026-10-31.md), основные сравнения (локальный файл `outputs/experiments/results/paired_effects_ci.csv`), transfer CSV (локальный файл `outputs/experiments/results/secondary/transfer_summary.csv`), абляции (локальный файл `outputs/experiments/results/secondary/secondary_summary.csv`), сопоставимые строки поднаборов (локальный файл `outputs/experiments/results/secondary/extension_subset_ci.csv`) и геометрическая диагностика (локальный файл `outputs/experiments/results/diagnostics/representation_stats_summary.csv`).
 
 | Наблюдение | Что оно мотивирует |
 |---|---|

@@ -21,4 +21,4 @@
 .venv/bin/python -m scripts.run_picai_adc_level_head
 ```
 
-[Отчёт расчёта](../outputs/picai_adc_level_head/report.json) · [Прогнозы по пациентам](../outputs/picai_adc_level_head/predictions.npz)
+Отчёт расчёта (локальный файл `outputs/picai_adc_level_head/report.json`) · Прогнозы по пациентам (локальный файл `outputs/picai_adc_level_head/predictions.npz`)

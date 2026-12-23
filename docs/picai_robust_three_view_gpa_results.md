@@ -29,4 +29,4 @@ AUROC усреднена с равными весами центров. Осно
 .venv/bin/python -m scripts.run_picai_robust_three_view_gpa
 ```
 
-[Машиночитаемые результаты](../outputs/picai_robust_three_view_gpa/report.json) · [Код](../scripts/run_picai_robust_three_view_gpa.py)
+Машиночитаемые результаты (локальный файл `outputs/picai_robust_three_view_gpa/report.json`) · [Код](../scripts/run_picai_robust_three_view_gpa.py)

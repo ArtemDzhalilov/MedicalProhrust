@@ -1,4 +1,4 @@
-"""From MedicalProhrust: .venv/bin/python ../paper_compact/scripts/verify.py"""
+"""From MedicalProhrust: .venv/bin/python paper_compact/scripts/verify.py"""
 import json, hashlib, re
 from pathlib import Path
 import numpy as np

@@ -1,3 +1,5 @@
+> Архивная версия. [Актуальная статья (PDF)](../../paper_compact/main.pdf) · [Исходники и результаты](../../paper_compact/README.md) · [Материалы презентации](../../Презентация_GCPA_бриф.md)
+
 # GCPA и местная разметка
 
 Рукопись основана на шаблоне article/manuscript-template.tex. Файл preamble.tex взят из article без правок. Авторы и студия сохранены из предыдущей версии. Для Overleaf загрузить LaTeX.zip и выбрать pdfLaTeX, Biber, main.tex. Локально выполнить pdflatex main.tex, biber main, дважды pdflatex main.tex.

@@ -1,3 +1,5 @@
+> Архивная версия. [Актуальная статья (PDF)](../paper_compact/main.pdf) · [Исходники и результаты](../paper_compact/README.md) · [Материалы презентации](../Презентация_GCPA_бриф.md)
+
 # Перенос моделей выявления рака предстательной железы между клиниками
 
 Русская статья находится в main.pdf. Для сборки из папки paper_final выполните команду tectonic main.tex. Проверено с Times New Roman и Arial. Схема и таблица уже включены. Сценарий scripts/display.py строит их заново по данным transfer.csv с помощью Matplotlib.
@@ -22,8 +24,8 @@
 Для проверки без обучения нужны локальный проект MedicalProhrust с исходными метаданными, сохранёнными прогнозами и конфигурациями запусков. Из его корня выполняются команды
 
 ~~~sh
-.venv/bin/python ../paper_final/scripts/verify.py
-PYTHONPATH=. .venv/bin/python ../paper_final/scripts/interpret.py
+.venv/bin/python paper_final/scripts/verify.py
+PYTHONPATH=. .venv/bin/python paper_final/scripts/interpret.py
 ~~~
 
 Первая проверяет сохранённые результаты в исходной среде и создаёт файлы splits_settings.csv и fold_auroc.csv. Вторая сверяет состав выборки, прогнозы по полному входу и создаёт cohort.csv и sensitivity.csv. Для служебной проверки контрольных сумм нужен исходный путь к проекту. Версии программ в статье относятся к среде проверки.

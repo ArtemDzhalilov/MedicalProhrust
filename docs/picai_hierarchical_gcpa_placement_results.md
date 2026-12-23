@@ -17,4 +17,4 @@
 .venv/bin/python -m scripts.run_picai_hierarchical_gcpa_placement
 ```
 
-[Результаты расчёта](../outputs/picai_hierarchical_gcpa_placement/report.json) · [Код](../scripts/run_picai_hierarchical_gcpa_placement.py)
+Результаты расчёта (локальный файл `outputs/picai_hierarchical_gcpa_placement/report.json`) · [Код](../scripts/run_picai_hierarchical_gcpa_placement.py)

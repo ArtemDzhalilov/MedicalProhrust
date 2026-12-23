@@ -35,4 +35,4 @@
 .venv/bin/python -m scripts.run_picai_gpa_four_variants
 ```
 
-[Машиночитаемые результаты](../outputs/picai_gpa_four_variants/report.json) · [Код](../scripts/run_picai_gpa_four_variants.py)
+Машиночитаемые результаты (локальный файл `outputs/picai_gpa_four_variants/report.json`) · [Код](../scripts/run_picai_gpa_four_variants.py)

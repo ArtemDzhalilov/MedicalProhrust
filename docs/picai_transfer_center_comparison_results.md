@@ -22,4 +22,4 @@ PCNN и ZGT дали близкие исходные оценки AUROC на Т2
 .venv/bin/python -m scripts.run_picai_transfer_center_comparison
 ```
 
-[Отчёт расчёта](../outputs/picai_transfer_center_comparison/report.json) · [Прогнозы по пациентам](../outputs/picai_transfer_center_comparison/predictions.npz)
+Отчёт расчёта (локальный файл `outputs/picai_transfer_center_comparison/report.json`) · Прогнозы по пациентам (локальный файл `outputs/picai_transfer_center_comparison/predictions.npz`)

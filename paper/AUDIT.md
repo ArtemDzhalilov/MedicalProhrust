@@ -1,3 +1,5 @@
+> Архивная версия. [Актуальная статья (PDF)](../paper_compact/main.pdf) · [Исходники и результаты](../paper_compact/README.md) · [Материалы презентации](../Презентация_GCPA_бриф.md)
+
 # Аудит до подготовки текста
 
 Источники — MedicalProhrust/outputs/loco_gcpa, скрипты loco_gcpa, loco_stats, loco_shift, five_volume, t2_expand, t2_six, модули alignment, classical, gcpa_fusion. Сверены SHA-256 по hashes.json, CSV с manuscript.zip и 378 точечных значений AUROC и AP с pred.npz (189 пар значений). См. scripts/audit.py. Отчёт и таблицы LOCO согласуются. Ранние эксперименты gcpa_fusion/cv01 на 885 пациентах с пятью срезами и picai_label_efficiency с разными бюджетами исключены из количественного синтеза.

@@ -19,4 +19,4 @@ AUROC и AP усреднялись с равными весами центров
 .venv/bin/python -m scripts.run_picai_hierarchical_gcpa
 ```
 
-[Результаты расчёта](../outputs/picai_hierarchical_gcpa/report.json) · [Код](../scripts/run_picai_hierarchical_gcpa.py)
+Результаты расчёта (локальный файл `outputs/picai_hierarchical_gcpa/report.json`) · [Код](../scripts/run_picai_hierarchical_gcpa.py)

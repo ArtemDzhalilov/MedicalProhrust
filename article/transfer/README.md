@@ -1,6 +1,8 @@
+> Архивная версия. [Актуальная статья (PDF)](../../paper_compact/main.pdf) · [Исходники и результаты](../../paper_compact/README.md) · [Материалы презентации](../../Презентация_GCPA_бриф.md)
+
 # PI-CAI. Проверка переноса при неполных сериях
 
-Основная статья в main.pdf. Для Overleaf загрузить LaTeX.zip, выбрать main.tex, pdfLaTeX и Biber. Основа — article/manuscript-template.tex. Файл preamble.tex совпадает с исходным, класс article 12 pt, A4, поля 25 мм, ссылки по порядку упоминания, gost-numeric. Авторы и студия сохранены из article/final. Официальное название учреждения отдельно не подтверждалось.
+Текст этой версии находится в main.pdf. Для Overleaf загрузить LaTeX.zip, выбрать main.tex, pdfLaTeX и Biber. Основа — article/manuscript-template.tex. Файл preamble.tex совпадает с исходным, класс article 12 pt, A4, поля 25 мм, ссылки по порядку упоминания, gost-numeric. Авторы и студия сохранены из article/final. Официальное название учреждения отдельно не подтверждалось.
 
 ## Аудит и выполненный план
 

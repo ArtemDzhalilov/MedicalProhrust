@@ -648,5 +648,5 @@ Student использует только T2W; teacher формировал cros
 
 ## Исходные таблицы
 
-[Прежний подробный отчёт](experiment_results_2026-10-31.md) · [Новый протокол](practical_experiments_protocol.md) · [Новые метрики](../outputs/practical_experiments/results/summary.csv) · [Новые парные разности](../outputs/practical_experiments/results/paired_effects.csv). Числа округлены до трёх знаков; полные вероятности, метрики и provenance сохранены в outputs.
+[Прежний подробный отчёт](experiment_results_2026-10-31.md) · [Новый протокол](practical_experiments_protocol.md) · Новые метрики (локальный файл `outputs/practical_experiments/results/summary.csv`) · Новые парные разности (локальный файл `outputs/practical_experiments/results/paired_effects.csv`). Числа округлены до трёх знаков; полные вероятности, метрики и provenance сохранены в outputs.
 

@@ -1,4 +1,4 @@
-"""From MedicalProhrust run PYTHONPATH=. .venv/bin/python ../paper_short/scripts/transfer.py."""
+"""From MedicalProhrust run PYTHONPATH=. .venv/bin/python paper_compact/scripts/transfer.py."""
 
 import hashlib, json
 from pathlib import Path
