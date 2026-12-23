@@ -1,0 +1,222 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{picai}{online}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=0f5d424d744ace28e8df87149fcee143}{%
+           family={Saha},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0434d4ce59a0f333b5ea53e003851639}{%
+           family={Twilt},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=d9584dc3f314d2a05074b063ded1dd28}{%
+           family={Bosma},
+           familyi={B\bibinitperiod},
+           given={J.\bibnamedelimi S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Zenodo}%
+      }
+      \strng{authorbibnamehash}{a745c356eb8840f1398632efaa043982}
+      \strng{authornamehash}{a745c356eb8840f1398632efaa043982}
+      \strng{authorfullhash}{a745c356eb8840f1398632efaa043982}
+      \strng{authorfullhashraw}{a745c356eb8840f1398632efaa043982}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{The PI-CAI Challenge: Public Training and Development Dataset}
+      \field{urlday}{15}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{version}{2.0}
+      \field{year}{2022}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.5281/zenodo.6624726
+      \endverb
+      \verb{urlraw}
+      \verb https://zenodo.org/records/6624726
+      \endverb
+      \verb{url}
+      \verb https://zenodo.org/records/6624726
+      \endverb
+    \endentry
+    \entry{saha}{article}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=0f5d424d744ace28e8df87149fcee143}{%
+           family={Saha},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d9584dc3f314d2a05074b063ded1dd28}{%
+           family={Bosma},
+           familyi={B\bibinitperiod},
+           given={J.\bibnamedelimi S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=0434d4ce59a0f333b5ea53e003851639}{%
+           family={Twilt},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \strng{authornamehash}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \strng{authorfullhash}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \strng{authorfullhashraw}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{25}
+      \field{journaltitle}{The Lancet Oncology}
+      \field{langid}{english}
+      \field{title}{Artificial intelligence and radiologists in prostate cancer detection on MRI (PI-CAI): an international, paired, non-inferiority, confirmatory study}
+      \field{year}{2024}
+      \field{number}{7}
+      \range{number}{1}
+      \field{pages}{879\bibrangedash 887}
+      \range{pages}{9}
+      \field{volume}{25}
+      \range{volume}{1}
+      \verb{doi}
+      \verb 10.1016/S1470-2045(24)00220-1
+      \endverb
+    \endentry
+    \entry{lee}{article}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=e5a7bd235818499e6c100cc1efc019b1}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={J.\bibnamedelimi H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=e0f37064aebfbd0c1606df3e223cd0ba}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={C.\bibnamedelimi X.},
+           giveni={C\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=664d57c5fd2c0c51d15669e4ef11c66a}{%
+           family={Jahanandish},
+           familyi={J\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{92c51edad320350fa6d212d8a6c95011}
+      \strng{authornamehash}{92c51edad320350fa6d212d8a6c95011}
+      \strng{authorfullhash}{92c51edad320350fa6d212d8a6c95011}
+      \strng{authorfullhashraw}{92c51edad320350fa6d212d8a6c95011}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{9}
+      \field{journaltitle}{npj Digital Medicine}
+      \field{langid}{english}
+      \field{title}{Enhancing foundation model transfer for prostate cancer detection with patch-level contrastive learning}
+      \field{year}{2026}
+      \field{pages}{693}
+      \range{pages}{1}
+      \field{volume}{9}
+      \range{volume}{1}
+      \verb{doi}
+      \verb 10.1038/s41746-026-02831-y
+      \endverb
+    \endentry
+    \entry{achara2026}{inproceedings}{useauthor=false}{}
+      \name{author}{8}{}{%
+        {{hash=cb21afa4f7bfc5b19a968b913852e833}{%
+           family={Achara},
+           familyi={A\bibinitperiod},
+           given={Akshit},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a80202b59f3ab06766bb5f2de3f7d94a}{%
+           family={Gaintseva},
+           familyi={G\bibinitperiod},
+           given={Tatiana},
+           giveni={T\bibinitperiod}}}%
+        {{hash=55eaaf3194cc13bfb6252b2368703a50}{%
+           family={Mahaut},
+           familyi={M\bibinitperiod},
+           given={Matéo},
+           giveni={M\bibinitperiod}}}%
+        {{hash=303dc70e37b5ce5adaad7310184750ad}{%
+           family={Chakraborty},
+           familyi={C\bibinitperiod},
+           given={Pritish},
+           giveni={P\bibinitperiod}}}%
+        {{hash=1536bbbd78e90d7531745e0a1ca832ae}{%
+           family={Johansson},
+           familyi={J\bibinitperiod},
+           given={Viktor\bibnamedelima Stenby},
+           giveni={V\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=b06ee87493a4140f068359c2109486a6}{%
+           family={Barsbey},
+           familyi={B\bibinitperiod},
+           given={Melih},
+           giveni={M\bibinitperiod}}}%
+        {{hash=67340328e52553a972aa6fded69d1699}{%
+           family={Rodolà},
+           familyi={R\bibinitperiod},
+           given={Emanuele},
+           giveni={E\bibinitperiod}}}%
+        {{hash=4d144006b9b1536d4ee7f0e47eaca5f4}{%
+           family={Crisostomi},
+           familyi={C\bibinitperiod},
+           given={Donato},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {PMLR}%
+      }
+      \strng{authorbibnamehash}{e75a8fdd539828b10218d7e4c2128475}
+      \strng{authornamehash}{e75a8fdd539828b10218d7e4c2128475}
+      \strng{authorfullhash}{7c31624a1c19ecfacf233ba387063ee7}
+      \strng{authorfullhashraw}{7c31624a1c19ecfacf233ba387063ee7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 43rd International Conference on Machine Learning}
+      \field{internalsortvolume}{306}
+      \field{langid}{english}
+      \field{series}{Proceedings of Machine Learning Research}
+      \field{title}{Multi-Way Representation Alignment}
+      \field{year}{2026}
+      \field{pages}{310\bibrangedash 331}
+      \range{pages}{22}
+      \field{volume}{306}
+      \range{volume}{1}
+      \verb{urlraw}
+      \verb https://proceedings.mlr.press/v306/achara26a.html
+      \endverb
+      \verb{url}
+      \verb https://proceedings.mlr.press/v306/achara26a.html
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

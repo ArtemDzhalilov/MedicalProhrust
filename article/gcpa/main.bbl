@@ -1,0 +1,407 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{achara2026}{inproceedings}{useauthor=false}{}
+      \name{author}{8}{}{%
+        {{hash=cb21afa4f7bfc5b19a968b913852e833}{%
+           family={Achara},
+           familyi={A\bibinitperiod},
+           given={Akshit},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a80202b59f3ab06766bb5f2de3f7d94a}{%
+           family={Gaintseva},
+           familyi={G\bibinitperiod},
+           given={Tatiana},
+           giveni={T\bibinitperiod}}}%
+        {{hash=55eaaf3194cc13bfb6252b2368703a50}{%
+           family={Mahaut},
+           familyi={M\bibinitperiod},
+           given={Matéo},
+           giveni={M\bibinitperiod}}}%
+        {{hash=303dc70e37b5ce5adaad7310184750ad}{%
+           family={Chakraborty},
+           familyi={C\bibinitperiod},
+           given={Pritish},
+           giveni={P\bibinitperiod}}}%
+        {{hash=1536bbbd78e90d7531745e0a1ca832ae}{%
+           family={Johansson},
+           familyi={J\bibinitperiod},
+           given={Viktor\bibnamedelima Stenby},
+           giveni={V\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=b06ee87493a4140f068359c2109486a6}{%
+           family={Barsbey},
+           familyi={B\bibinitperiod},
+           given={Melih},
+           giveni={M\bibinitperiod}}}%
+        {{hash=67340328e52553a972aa6fded69d1699}{%
+           family={Rodolà},
+           familyi={R\bibinitperiod},
+           given={Emanuele},
+           giveni={E\bibinitperiod}}}%
+        {{hash=4d144006b9b1536d4ee7f0e47eaca5f4}{%
+           family={Crisostomi},
+           familyi={C\bibinitperiod},
+           given={Donato},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {PMLR}%
+      }
+      \strng{authorbibnamehash}{e75a8fdd539828b10218d7e4c2128475}
+      \strng{authornamehash}{e75a8fdd539828b10218d7e4c2128475}
+      \strng{authorfullhash}{7c31624a1c19ecfacf233ba387063ee7}
+      \strng{authorfullhashraw}{7c31624a1c19ecfacf233ba387063ee7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the 43rd International Conference on Machine Learning}
+      \field{internalsortvolume}{306}
+      \field{langid}{english}
+      \field{series}{Proceedings of Machine Learning Research}
+      \field{title}{Multi-Way Representation Alignment}
+      \field{year}{2026}
+      \field{pages}{310\bibrangedash 331}
+      \range{pages}{22}
+      \field{volume}{306}
+      \range{volume}{1}
+      \verb{urlraw}
+      \verb https://proceedings.mlr.press/v306/achara26a.html
+      \endverb
+      \verb{url}
+      \verb https://proceedings.mlr.press/v306/achara26a.html
+      \endverb
+    \endentry
+    \entry{picai}{online}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=0f5d424d744ace28e8df87149fcee143}{%
+           family={Saha},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0434d4ce59a0f333b5ea53e003851639}{%
+           family={Twilt},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=d9584dc3f314d2a05074b063ded1dd28}{%
+           family={Bosma},
+           familyi={B\bibinitperiod},
+           given={J.\bibnamedelimi S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Zenodo}%
+      }
+      \strng{authorbibnamehash}{a745c356eb8840f1398632efaa043982}
+      \strng{authornamehash}{a745c356eb8840f1398632efaa043982}
+      \strng{authorfullhash}{a745c356eb8840f1398632efaa043982}
+      \strng{authorfullhashraw}{a745c356eb8840f1398632efaa043982}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{The PI-CAI Challenge: Public Training and Development Dataset}
+      \field{urlday}{15}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{version}{2.0}
+      \field{year}{2022}
+      \field{urldateera}{ce}
+      \verb{doi}
+      \verb 10.5281/zenodo.6624726
+      \endverb
+      \verb{urlraw}
+      \verb https://zenodo.org/records/6624726
+      \endverb
+      \verb{url}
+      \verb https://zenodo.org/records/6624726
+      \endverb
+    \endentry
+    \entry{saha}{article}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=0f5d424d744ace28e8df87149fcee143}{%
+           family={Saha},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d9584dc3f314d2a05074b063ded1dd28}{%
+           family={Bosma},
+           familyi={B\bibinitperiod},
+           given={J.\bibnamedelimi S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=0434d4ce59a0f333b5ea53e003851639}{%
+           family={Twilt},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \strng{authornamehash}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \strng{authorfullhash}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \strng{authorfullhashraw}{a0aa6b70071fa7a4825269feb9b5dc92}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{25}
+      \field{journaltitle}{The Lancet Oncology}
+      \field{langid}{english}
+      \field{title}{Artificial intelligence and radiologists in prostate cancer detection on MRI (PI-CAI): an international, paired, non-inferiority, confirmatory study}
+      \field{year}{2024}
+      \field{number}{7}
+      \range{number}{1}
+      \field{pages}{879\bibrangedash 887}
+      \range{pages}{9}
+      \field{volume}{25}
+      \range{volume}{1}
+      \verb{doi}
+      \verb 10.1016/S1470-2045(24)00220-1
+      \endverb
+    \endentry
+    \entry{ref}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=75976ab0346649e7473183edfe134c6f}{%
+           family={{PI-CAI Consortium}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{75976ab0346649e7473183edfe134c6f}
+      \strng{fullhash}{75976ab0346649e7473183edfe134c6f}
+      \strng{fullhashraw}{75976ab0346649e7473183edfe134c6f}
+      \strng{bibnamehash}{75976ab0346649e7473183edfe134c6f}
+      \strng{authorbibnamehash}{75976ab0346649e7473183edfe134c6f}
+      \strng{authornamehash}{75976ab0346649e7473183edfe134c6f}
+      \strng{authorfullhash}{75976ab0346649e7473183edfe134c6f}
+      \strng{authorfullhashraw}{75976ab0346649e7473183edfe134c6f}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{The PI-CAI Challenge. Data and reference standard}
+      \field{urlday}{15}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://pi-cai.grand-challenge.org/DATA/
+      \endverb
+      \verb{url}
+      \verb https://pi-cai.grand-challenge.org/DATA/
+      \endverb
+    \endentry
+    \entry{itk}{article}{useauthor=false}{}
+      \name{author}{4}{}{%
+        {{hash=8957281cd4a6236c149ab23d95c0a318}{%
+           family={Lowekamp},
+           familyi={L\bibinitperiod},
+           given={B.\bibnamedelimi C.},
+           giveni={B\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=bd987a6d56de6e54be3d6801a56203f0}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={D.\bibnamedelimi T.},
+           giveni={D\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+        {{hash=3ba93269d633572de749329b390cb8bb}{%
+           family={Ibáñez},
+           familyi={I\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=1be64274a28d033e86fce1e4dcb01e83}{%
+           family={Blezek},
+           familyi={B\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{faeb361b81da4392e67995fce3d6140e}
+      \strng{authornamehash}{faeb361b81da4392e67995fce3d6140e}
+      \strng{authorfullhash}{72e42c2d2157c2227c6c720848c111f5}
+      \strng{authorfullhashraw}{72e42c2d2157c2227c6c720848c111f5}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{7}
+      \field{journaltitle}{Frontiers in Neuroinformatics}
+      \field{langid}{english}
+      \field{title}{The Design of SimpleITK}
+      \field{year}{2013}
+      \field{pages}{45}
+      \range{pages}{1}
+      \field{volume}{7}
+      \range{volume}{1}
+      \verb{doi}
+      \verb 10.3389/fninf.2013.00045
+      \endverb
+    \endentry
+    \entry{torch}{inproceedings}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=a767f9744c81d8128970756f6d8f3fa3}{%
+           family={Paszke},
+           familyi={P\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e4e832f7d17a905ad093bfe34b4e99cd}{%
+           family={Gross},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=efe1e82d36eee7844132c97f3c598928}{%
+           family={Massa},
+           familyi={M\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{a023e6fadc9ad7a51913dfd5da15dbbb}
+      \strng{authornamehash}{a023e6fadc9ad7a51913dfd5da15dbbb}
+      \strng{authorfullhash}{a023e6fadc9ad7a51913dfd5da15dbbb}
+      \strng{authorfullhashraw}{a023e6fadc9ad7a51913dfd5da15dbbb}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{internalsortvolume}{32}
+      \field{langid}{english}
+      \field{title}{PyTorch: An Imperative Style, High-Performance Deep Learning Library}
+      \field{year}{2019}
+      \field{volume}{32}
+      \range{volume}{1}
+    \endentry
+    \entry{lee}{article}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=e5a7bd235818499e6c100cc1efc019b1}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={J.\bibnamedelimi H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=e0f37064aebfbd0c1606df3e223cd0ba}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={C.\bibnamedelimi X.},
+           giveni={C\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=664d57c5fd2c0c51d15669e4ef11c66a}{%
+           family={Jahanandish},
+           familyi={J\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{92c51edad320350fa6d212d8a6c95011}
+      \strng{authornamehash}{92c51edad320350fa6d212d8a6c95011}
+      \strng{authorfullhash}{92c51edad320350fa6d212d8a6c95011}
+      \strng{authorfullhashraw}{92c51edad320350fa6d212d8a6c95011}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{9}
+      \field{journaltitle}{npj Digital Medicine}
+      \field{langid}{english}
+      \field{title}{Enhancing foundation model transfer for prostate cancer detection with patch-level contrastive learning}
+      \field{year}{2026}
+      \field{pages}{693}
+      \range{pages}{1}
+      \field{volume}{9}
+      \range{volume}{1}
+      \verb{doi}
+      \verb 10.1038/s41746-026-02831-y
+      \endverb
+    \endentry
+    \entry{numpy}{article}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=55ff6c7a7ed277ae0178125aa51ac851}{%
+           family={Harris},
+           familyi={H\bibinitperiod},
+           given={C.\bibnamedelimi R.},
+           giveni={C\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=e22ce0d7477da06dc9fc563bb5d3801a}{%
+           family={Millman},
+           familyi={M\bibinitperiod},
+           given={K.\bibnamedelimi J.},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=1a8d8a22049ceb4a1eeb9919d11ac671}{%
+           family={Walt},
+           familyi={W\bibinitperiod},
+           given={S.\bibnamedelimi J.},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod},
+           prefix={van\bibnamedelima der},
+           prefixi={v\bibinitperiod\bibinitdelim d\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{c8903f20c11ac3e54b600cc1e5cfaf67}
+      \strng{authornamehash}{c8903f20c11ac3e54b600cc1e5cfaf67}
+      \strng{authorfullhash}{c8903f20c11ac3e54b600cc1e5cfaf67}
+      \strng{authorfullhashraw}{c8903f20c11ac3e54b600cc1e5cfaf67}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{585}
+      \field{journaltitle}{Nature}
+      \field{langid}{english}
+      \field{title}{Array programming with NumPy}
+      \field{year}{2020}
+      \field{pages}{357\bibrangedash 362}
+      \range{pages}{6}
+      \field{volume}{585}
+      \range{volume}{1}
+      \verb{doi}
+      \verb 10.1038/s41586-020-2649-2
+      \endverb
+    \endentry
+    \entry{sk}{article}{useauthor=false}{}
+      \true{moreauthor}
+      \name{author}{3}{}{%
+        {{hash=6e96fec0d63277626bb324bd28cdecb7}{%
+           family={Pedregosa},
+           familyi={P\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=b99c2df2144dc5ee09317a7833dea42d}{%
+           family={Varoquaux},
+           familyi={V\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=955f19cea89ae97bb7936078898e6255}{%
+           family={Gramfort},
+           familyi={G\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{authorbibnamehash}{dae710add1b58c233b40c77fa8628347}
+      \strng{authornamehash}{dae710add1b58c233b40c77fa8628347}
+      \strng{authorfullhash}{dae710add1b58c233b40c77fa8628347}
+      \strng{authorfullhashraw}{dae710add1b58c233b40c77fa8628347}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{12}
+      \field{journaltitle}{Journal of Machine Learning Research}
+      \field{langid}{english}
+      \field{title}{Scikit-learn: Machine Learning in Python}
+      \field{year}{2011}
+      \field{pages}{2825\bibrangedash 2830}
+      \range{pages}{6}
+      \field{volume}{12}
+      \range{volume}{1}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

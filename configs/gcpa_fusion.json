@@ -1,0 +1,9 @@
+{
+  "seeds": [11, 29, 47],
+  "outer": 5, "inner": 5, "split_seed": 8121,
+  "epochs": 50, "patience": 8, "batch": 128,
+  "lr": 0.0007, "weight_decay": 0.02, "dropout": 0.35,
+  "alignment": 0.4, "trust": 0.7, "tau": 0.08,
+  "residual": 0.25, "bootstrap": 5000, "stats_seed": 9231,
+  "gpa_iterations": 20, "gcpa_epochs": 200
+}

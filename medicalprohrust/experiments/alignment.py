@@ -287,9 +287,12 @@ class Alignment:
             else "author_code_V_Phi",
         )
 
+    def _correction_target(self, unit):
+        return _unit(unit.mean(1))
+
     def _fit_corrector(self, universe, *, rows_per_patient=1):
         unit = _unit(universe)
-        consensus = _unit(unit.mean(1))
+        consensus = self._correction_target(unit)
         n, spaces, dimension = universe.shape
         # Patient split, never separate views of the same patient across this split.
         generator = torch.Generator().manual_seed(self.seed)

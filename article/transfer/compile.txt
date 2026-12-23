@@ -1,0 +1,122 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-02>
+(/private/tmp/picai-tex/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/private/tmp/picai-tex/texmf-dist/tex/latex/base/size12.clo)) (./preamble.tex
+(/private/tmp/picai-tex/texmf-dist/tex/latex/base/fontenc.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/cyrillic/t2aenc.def
+(/private/tmp/picai-tex/texmf-dist/tex/latex/base/t2aenc.dfu))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/cyrillic/t2acmr.fd))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/base/inputenc.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/babel/babel.sty
+(/private/tmp/picai-tex/texmf-dist/tex/generic/babel/txtbabel.def)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/babel/locale/en/babel-english.te
+x)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/babel/locale/ru/babel-russian.te
+x) (/private/tmp/picai-tex/texmf-dist/tex/generic/babel-english/english.ldf)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/babel-russian/russianb.ldf))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/geometry/geometry.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/graphics/keyval.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/private/tmp/picai-tex/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/tools/tabularx.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/tools/array.sty))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/graphics/graphicx.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/graphics/graphics.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/graphics/trig.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/csquotes/csquotes.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/csquotes/csquotes.def)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/csquotes/csquotes.cfg))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/biblatex.sty
+(/private/tmp/picai-tex/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/private/tmp/picai-tex/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/logreq/logreq.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/logreq/logreq.def))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/base/ifthen.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/url/url.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/blx-dm.def)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/gost-numeric.dbx
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/biblatex-gost.dbx))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/blx-compat.def)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/biblatex.def)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/gost-numeric.bbx
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/gost-standard.bbx
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/biblatex-gost.def)))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/gost-numeric.cbx
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/cbx/numeric-comp.cbx))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/biblatex.cfg)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/l3packages/xparse/xparse.sty)))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/private/tmp/picai-tex/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/nameref/nameref.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/refcount/refcount.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/gettitlestring/gettitlestring.st
+y)) (/private/tmp/picai-tex/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/hyperref/puenc.def)
+(/private/tmp/picai-tex/texmf-dist/tex/generic/bitset/bitset.sty
+(/private/tmp/picai-tex/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty)))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/private/tmp/picai-tex/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/private/tmp/picai-tex/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)
+))) (/private/tmp/picai-tex/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/private/tmp/picai-tex/texmf-dist/tex/latex/amsmath/amstext.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/amsmath/amsopn.sty)) (./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/private/tmp/picai-tex/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/private/tmp/picai-tex/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/private/tmp/picai-tex/texmf-dist/tex/latex/grfext/grfext.sty)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/russian-gost.lbx
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/lbx/russian.lbx)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/lbx/russian.lbx))
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex-gost/english-gost.lbx
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/lbx/english.lbx)
+(/private/tmp/picai-tex/texmf-dist/tex/latex/biblatex/lbx/english.lbx))
+(./main.bbl) (./main.out) (./main.out) (./methods.tex [1{/private/tmp/picai-tex
+/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/private/tmp/picai-tex/texmf-dis
+t/fonts/enc/dvips/cm-super/cm-super-t2a.enc}] [2] [3] [4] [5]) (./results.tex
+[6] (./figure.tex) [7]) (./discussion.tex [8] [9]) [10] [11] (./main.aux) )</pr
+ivate/tmp/picai-tex/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></priv
+ate/tmp/picai-tex/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></privat
+e/tmp/picai-tex/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></private/t
+mp/picai-tex/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></private/tmp/
+picai-tex/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></private/tmp/pica
+i-tex/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></private/tmp/picai-
+tex/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></private/tmp/picai-tex
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></private/tmp/picai-tex/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></private/tmp/picai-tex/tex
+mf-dist/fonts/type1/public/amsfonts/latxfont/lcircle1.pfb></private/tmp/picai-t
+ex/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></private/tmp/picai-tex/
+texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></private/tmp/picai-tex/tex
+mf-dist/fonts/type1/public/cm-super/sfbx1728.pfb></private/tmp/picai-tex/texmf-
+dist/fonts/type1/public/cm-super/sfrm0800.pfb></private/tmp/picai-tex/texmf-dis
+t/fonts/type1/public/cm-super/sfrm1000.pfb></private/tmp/picai-tex/texmf-dist/f
+onts/type1/public/cm-super/sfrm1095.pfb></private/tmp/picai-tex/texmf-dist/font
+s/type1/public/cm-super/sfrm1200.pfb></private/tmp/picai-tex/texmf-dist/fonts/t
+ype1/public/cm-super/sfrm1440.pfb></private/tmp/picai-tex/texmf-dist/fonts/type
+1/public/cm-super/sfrm2074.pfb>
+Output written on main.pdf (11 pages, 326556 bytes).
+Transcript written on main.log.

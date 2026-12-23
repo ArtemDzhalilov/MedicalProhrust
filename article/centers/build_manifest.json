@@ -1,0 +1,15 @@
+{
+  "compiler": "Tectonic 0.17.0",
+  "sha256": {
+    "discussion.tex": "fecda349aa1d922690ee02fdf0213902dc858c58d64ee558ebce5b84e311a462",
+    "sources.tex": "3bdb1eb1697dcf7281157a33fd82449834edc493ca622f69b485cb58b0b8c2c7",
+    "paper-style.tex": "790dd2259063129c4ee722ebceacdf1b3a38eb7941368a2afb94deaa05fe0a16",
+    "main.tex": "1f8911407667d81e88111eacfdafc2e6f363a486b1deb8132c0888c7fc3f9d36",
+    "results.tex": "d23dfcfda6d71f4dba501e2e81d9b1fa74df4649abecbe168d87951218debcef",
+    "methods.tex": "2163f7ada214d95f7eba6c4899d0b77559da54409170d4cd83b65923a89358b1",
+    "main.pdf": "aa88d5561080baca09aded67cfea9bab83457458f92688975df0a9a80ee464de",
+    "verified.csv": "a5d758b45e00511df12abf675701d1afc67281d668118b2ee1a6783edb547864",
+    "check.py": "de1cd1f76ef01984f20674a9d1911e37a9c69ebba878e439040e8ce8a2cbc399",
+    "PLAN.md": "9f731f31ff997df812474b12d2a9e799809ef9e6cd25f0cd7f41028c482a386a"
+  }
+}

@@ -1,0 +1,11 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{amsmath,amssymb,graphicx,fontspec,polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Libertinus Serif}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Libertinus Sans}}
+\AtBeginDocument{\renewcommand{\keywordname}{Ключевые слова}\renewcommand{\abstractname}{Аннотация}\renewcommand{\refname}{Литература}}
+\hypersetup{hidelinks}
+\newcommand{\panel}[2]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#2}\label{f:#1}\end{figure}}
+\newcommand{\authorslist}{\author[1]{\fnm{Андрей} \sur{Атанов}}\author[1]{\fnm{Артем} \sur{Джалилов}}\author[1]{\fnm{Илья} \sur{Емельянов}}\author[1]{\fnm{Арэс} \sur{Ткаченко}}\affil[1]{\orgname{STEM, научная студия «Вычислительная онкология»}}}
+

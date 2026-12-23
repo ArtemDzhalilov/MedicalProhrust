@@ -1,0 +1,35 @@
+{
+  "versions": [
+    "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "biber version: 2.24"
+  ],
+  "sha256": {
+    "discussion.tex": "baa81c472fb4c63730bbe2c4db2b5bb1f78644e98fada37c0fb614eaccdc4d86",
+    "preamble.tex": "7d2950cd78faa71da434ae32c14db2858c6498f9d82ca59e8b89b6e6a3507e5a",
+    "main.tex": "656b2cf154048c4a3d38ed198f5244f083d3fdfbe848da8d71e2316da9cb6623",
+    "results.tex": "600699b121bfd489c40231ea527406498106d87d9f22bda2ae36c4cf2dbe840c",
+    "figure.tex": "7a8aebae28ea23905ed80cbe656f406792310d3a4cdabf8de65c8fe25479d10e",
+    "methods.tex": "e35ac4fd42fada5fa4ee19d83bf26851b3d21445f7393b467bdb98c55f622572",
+    "references.bib": "431c43a45e0b102d4954d52c04932655d0dd7c8a3ea7fd6272461c1d5e7c9171",
+    "main.pdf": "9f7eab1f004b2e26eed99cf45ad6c8a273ab8e3ea1b54537803fc1a985815f0e",
+    "README.md": "04767559a4c77926a35f22382c2758d243c2a3af172d97b9c5cce91cf26e0019",
+    "scripts/verify_shift.py": "30f885cc473c0e4d3359955442019c95854461810a9e33fca973b32bfd3f1fbb",
+    "scripts/shift_encoders.py": "90aaa73698d1bc07b4eb6871730164edad24a695a13c6206606a8c1e47588de9",
+    "scripts/shift_repeat.py": "a037b0537a1505b73092c93d2f64dfcfeba22ce6c3c4b0e37148b39010541a51",
+    "scripts/shift_stats.py": "72dbf85fa3dd8c8afc68709ea24d88f59b085f8fc263ff4ce328bb556ff4a1f3",
+    "scripts/shift_missing.py": "7a2d5007956d0afff7d23be8f0e8cce219448ef8c0b3abbdbc694f9074697c57",
+    "docs/shift_missing.md": "9374ba7454cc1f79c22f1a46d21d4b4ffae1cdb18ff2e8f87bafcf6ad6bcebb6",
+    "data/design.csv": "d0223c0cb5c4f4e751cf9da98473b7e1d45c4034b00f885300b72489098c933b",
+    "data/methods.csv": "4045e0accf7218d032575d311000a84634a7aaf148ac9e835e579695f172e108",
+    "data/encoders.csv": "001999a17121d16c0e8e17b81599c593360f931c23845be43b7acf99adbb523e",
+    "data/probe.json": "22d8005f27f9ec4b5479c9a1b8bdf0b21a8a2f2f14bbf3f00e66c1bdced7e264",
+    "data/repeat.csv": "e22285230b6ed02d14df15edcf66bb1cbecd43ea3372cc5a1dcaeff7979fd9e9",
+    "data/inputs.sha256": "60488a9adb86fba2471b758596d8a8091b73e4f78349cba3b45d3d4e9732a4f5",
+    "baseline/auc.csv": "c44855da851192f77b27cac880938a4098ef086d1b0d9fd7e2701ca902294fcb",
+    "baseline/cohort.csv": "9b45a2a461f9016d856c65553740cc4d149ea3333f22127796c15a4346e6ade1",
+    "baseline/decisions.csv": "deb91ffae16c94fa91b83cb6fc30f72555afc1a419113368f2f9ba9b73865afa",
+    "baseline/delta.csv": "90a9ab585428e159f7f1212db3b82a1a30403eac6316c719a40fb57c4df81f6b",
+    "baseline/verified.csv": "a5d758b45e00511df12abf675701d1afc67281d668118b2ee1a6783edb547864",
+    "baseline/check.py": "de1cd1f76ef01984f20674a9d1911e37a9c69ebba878e439040e8ce8a2cbc399"
+  }
+}

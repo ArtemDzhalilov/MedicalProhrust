@@ -1,0 +1,21 @@
+{
+  "compiler": "pdfTeX TeX Live 2026, Biber 2.24",
+  "sha256": {
+    "discussion.tex": "96b433218f92bcc79bd90a1ed64558440cb02ea05b3c9418dc0b6bb71d003949",
+    "preamble.tex": "7d2950cd78faa71da434ae32c14db2858c6498f9d82ca59e8b89b6e6a3507e5a",
+    "main.tex": "7658400c24da7155f5e2e97c948bcb39b3dc11e2877015bb5a373dd80b4e9735",
+    "results.tex": "117d3c4694bd117cdbea93db76f9e62ce1eb043538fc8fe1a3995db35007ab87",
+    "figure.tex": "05cc19c752f9fac4b3c18cf9186f05a55798aecac4d639a9529571c63778a6c8",
+    "references.bib": "431c43a45e0b102d4954d52c04932655d0dd7c8a3ea7fd6272461c1d5e7c9171",
+    "splits.csv": "91dccd0be7e9c72034086d768ac742608fae718e4d69111d143c51eefe927f3d",
+    "auc.csv": "8ba71764a90e188b955a85db3ef9a18029d2fa4cbdf6126abc7ac7f90d210904",
+    "repeat.csv": "8926335191893514654bd0a96a10987a0e48deb12c36bd4f8242cc8982631fa1",
+    "main.pdf": "57e10db0871c145094d5403730670829e253b93aac5493c482bbe0f784d63986",
+    "plot.py": "8202643ec8d74830bfc3458549dfb3224ce6f3d484ff120f72a5f4a173ac1b30",
+    "README.md": "b3276ecd4338b05380e7d51e48f50f4a5462ab3216b2796d278b6bbba36b19fc",
+    "scripts/gcpa_budget.py": "c647913c57fffff19e215b3548fd906fd5226fcf96569d01f75a031c83b41126",
+    "scripts/gcpa_budget_repeat.py": "0eda4567e0cb5ed056b53a5679e70888a7844468bb2b998303490579caa88080",
+    "scripts/gcpa_budget_stats.py": "7d6768ad74e1fd7b897dd582d242dda7d93d532434a1e74da7a7a92b82fda88a",
+    "docs/gcpa_budget.md": "fd325e5931de5bbc5cb103b766247467df4818e0c7a79e1b6fd035bc87fa667e"
+  }
+}

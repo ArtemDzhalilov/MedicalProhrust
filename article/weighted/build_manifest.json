@@ -1,0 +1,33 @@
+{
+  "compiler": "pdfTeX TeX Live 2026, Biber 2.24",
+  "sha256": {
+    "preamble.tex": "7d2950cd78faa71da434ae32c14db2858c6498f9d82ca59e8b89b6e6a3507e5a",
+    "main.tex": "4d5e116849798913787ed543ca2f33f587efcb6bcb2611b3dcd3490d3230a4e7",
+    "missing.tex": "d4591136e48c129720401e6d22b0611f7ef7d1a8364fd22bc7fad9431cd65554",
+    "full.tex": "887a317eacf5a27187ce8831f3ca9ab6415ec86aecc270f0777d0471281859b7",
+    "adapt.tex": "4f09258d38c3c9213a1aec70b342ed9642e6dac50a218b8ef018e7b9ac6ce924",
+    "stress.tex": "d0f7034d7d802c209a21ee5cd694f17a4fb6027d37ad47aa821599638a722525",
+    "references.bib": "431c43a45e0b102d4954d52c04932655d0dd7c8a3ea7fd6272461c1d5e7c9171",
+    "main.pdf": "7a1610b0b322c330aeca3da96f3ed4b38dd777cfcfec1932be7b09236ae0a043",
+    "README.md": "bd91d873cff76c483fb0f801554733bd3311ad727e1739778b4c97641d337307",
+    "tables.py": "a175ec02f4142ae6feeb120a028c7722bafa26276c60b20e7f1c766b042dbd31",
+    "data/stress.csv": "eaf6b269a8545a19df671f226b9263b0a56104b579e6fa48309b8b21d2a7b593",
+    "data/failure.csv": "30dfdbcdfc507e0057c51161023657d344764332d030705a2e2e7aa7e7d93432",
+    "data/adapt.csv": "ded3da3b9e08510b31246072e5a6c0e53e22d55a310b0e2f529bd304caae6205",
+    "data/full.csv": "5006b5f1cb90ad57743d5b9e16abdd6b1d2d1f902dbc4c3aeae0f320504dff3b",
+    "data/failure_weights.csv": "094929fa3ccfc8ee2ec3ad700d6a4d9949fd8f993a964c23bc72503b26331e10",
+    "data/stress_weights.csv": "094eb732fe289fe37734e97d3daeebec58d56a17000ec8832ad81c75a19835f9",
+    "data/full_weights.csv": "9c732b81e8bcc7ec60f2405cf291862e519c9282c398bd68908242e7d30122e4",
+    "data/adc_weight_changes.csv": "c63ad8893c53f3ccdb614d69bc29fe5355699907f92a5bfce76b98b59a138413",
+    "data/adc_only.csv": "5528fbe941dba15ce9e50c50a1f2f65e888ff207d55f93d5703f108ab5f5dade",
+    "MedicalProhrust/scripts/weighted_check.py": "9971a9f14f8146f8972d58ed2f9cd26532e0d3d75d843577354c1c35dcd5b9a7",
+    "MedicalProhrust/scripts/weighted_failure.py": "67dd61cbf3f53129303e7dd2ee6a108db7b76b17b2ce4c624b371ba36e284481",
+    "MedicalProhrust/scripts/weighted_adapt.py": "3f1b90d98cd8df7e169c1daef3bd98f180de60d523829f94fed3fbfefeab1b24",
+    "MedicalProhrust/scripts/weighted_stats.py": "9fec7582abc9c1349959ace95b9e165d76fb2c84a21694b228636918e8c1dcdd",
+    "MedicalProhrust/scripts/weighted_study.py": "b4850f8c24aefac4a3e54c1ced135a4fb8a1bbe8416126cea4a40ac0ae69079c",
+    "MedicalProhrust/tests/test_weighted_gcpa.py": "8e9272bb70fdb644ba629699d403e4cfebdf2e1d80a5bbd993cfbbfb9d167ae2",
+    "MedicalProhrust/docs/weighted_gcpa.md": "a727251ef08859022c1efc3b6bdb9d4ec7f5b0e0a0c0a22e06d5935eff30fe0f",
+    "MedicalProhrust/medicalprohrust/experiments/weighted_gcpa.py": "7e888bac8c51d43ce5fcd4b8432f8103a9ffc9f78e3f4012bf1f7aa73e2b3fe5",
+    "MedicalProhrust/medicalprohrust/experiments/alignment.py": "23842adcce230042169f7bc254bf66510db5aaede9f2bbb5c2b3ea409fd7d552"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "compiler": "pdfTeX TeX Live 2026, Biber 2.24",
+  "sha256": {
+    "control.tex": "708ecbad99e619078d928fdf5557d1484f33ed77bd537cd212d10f1ee6d340ef",
+    "alpha.tex": "bcdb5bcd2cbab18f5194439773776de56b064a19545665f0e6725e4afa8b189a",
+    "preamble.tex": "7d2950cd78faa71da434ae32c14db2858c6498f9d82ca59e8b89b6e6a3507e5a",
+    "main.tex": "79d1b12ec2fab03635138c11f2cc6b0927a47c2afaef6ffa516eac15e637bcb5",
+    "norms.tex": "7ae2935b93e296645bb906a388b2d41bd143a641bc3be954390cc0fa58c5cdf8",
+    "branches.tex": "97a86383753a9cf004f13678a0cc1981a738a4c03adc0b664e6cac1240437b93",
+    "references.bib": "431c43a45e0b102d4954d52c04932655d0dd7c8a3ea7fd6272461c1d5e7c9171",
+    "main.pdf": "6404457271b02871504bf3902d27c6d1ee528036dce70b51be6622d96c8d1350",
+    "README.md": "4416423bc51c986178a82e1c63660df217b2a8b8f59e54a570ad181eb55a13b8",
+    "tables.py": "2f245bd688804f8916e908bb3cb48c18a2cc25ed2aadc5bae8d36536032ed066",
+    "data/stress.csv": "e2003dd57fb2ebe313a61adb0d305b8952720fd8949cb5f520ba40f7cb48af64",
+    "data/full.csv": "57eedb6697d2ec2e6acf18a80fa150b7f23b5f707112a834e50611f324cb23ea",
+    "data/full_permutations.csv": "df56215d56bd8e20c2df4bdc389eba47cd49ac5dfd32cf46f027f4097568ff22",
+    "data/stress_permutations.csv": "4afaa6b12a1f096037cb805c9b138f25b52da512d8ee2733cffd8b9cffd10b47",
+    "MedicalProhrust/scripts/norm_gcpa.py": "91148c10c6b8d5d1c4f961f452a4c84c41aba43345797686ffc682daf8352d98",
+    "MedicalProhrust/scripts/norm_stats.py": "679a96aee5de11a61e89c11ccc4129d7c9507dd4b963038d624643d114f6c88c",
+    "MedicalProhrust/docs/norm_gcpa_protocol.md": "42e816ffe7a4c4e76f41b270b47083e1ad043502fd740d79ba159c26bff69e33",
+    "MedicalProhrust/medicalprohrust/experiments/alignment.py": "23842adcce230042169f7bc254bf66510db5aaede9f2bbb5c2b3ea409fd7d552"
+  }
+}
